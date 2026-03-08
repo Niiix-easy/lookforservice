@@ -19,38 +19,53 @@ export const CATS = [
   {id:'c11',n:'Manutenção'},
 ];
 
+// 4 formatos de anúncio com preços diferenciados por formato e duração
 export const AD_FORMATS = [
-  {id:'banner',n:'Banner Lateral',ico:'🖼️',tag:'Display · Sidebar',
-   d:'Exibido na barra lateral de todas as páginas. Alta visibilidade durante toda a navegação.',
-   specs:[{k:'Tamanho',v:'300×250px'},{k:'Formato',v:'JPG/PNG/GIF'},{k:'Peso',v:'≤150KB'},{k:'CPM ref.',v:'R$8–18'}],
-   prices:{h12:20,h24:35,d3:70,d7:100,q15:180,sem2:200,sem3:300,mes:250} as Record<string,number>,ctype:'image'},
-  {id:'banner_top',n:'Banner Topo',ico:'📢',tag:'Leaderboard · 728×90',
-   d:'Banner horizontal no topo das páginas de vagas. Primeira coisa vista ao acessar a listagem.',
-   specs:[{k:'Tamanho',v:'728×90px'},{k:'Formato',v:'JPG/PNG/GIF'},{k:'Peso',v:'≤200KB'},{k:'CPM ref.',v:'R$12–25'}],
-   prices:{h12:30,h24:55,d3:100,d7:150,q15:280,sem2:280,sem3:390,mes:350} as Record<string,number>,ctype:'image'},
+  {id:'banner',n:'Banner',ico:'🖼️',tag:'Display · Sidebar + Topo',
+   d:'Banners exibidos na barra lateral (300×250) e topo das páginas de vagas (728×90). Máxima visibilidade durante toda a navegação.',
+   specs:[
+     {k:'Sidebar',v:'300×250px'},{k:'Topo',v:'728×90px'},
+     {k:'Formato',v:'JPG / PNG / GIF'},{k:'Peso máx.',v:'150KB'},
+     {k:'CTR médio',v:'0.35–0.80%'},{k:'Viewability',v:'~70%'}
+   ],
+   prices:{sem1:100,sem2:200,sem3:300,sem4:400,mes:250} as Record<string,number>,
+   ctype:'image'},
   {id:'video_vast',n:'Vídeo VAST',ico:'🎬',tag:'Pre-roll · VAST 2.0/3.0',
-   d:'Vídeo exibido antes do conteúdo. Formato VAST compatível. Maior engajamento e atenção.',
-   specs:[{k:'Duração',v:'15–30 seg'},{k:'Formato',v:'MP4 / VAST URL'},{k:'Resolução',v:'1280×720+'},{k:'CPM ref.',v:'R$20–45'}],
-   prices:{h12:50,h24:90,d3:180,d7:200,q15:380,sem2:380,sem3:540,mes:520} as Record<string,number>,ctype:'video'},
-  {id:'inpage',n:'In-Page Push',ico:'🔔',tag:'Notificação nativa',
-   d:'Aparece como notificação no canto da tela. Alto CTR sem interromper a experiência do usuário.',
-   specs:[{k:'Ícone',v:'96×96px'},{k:'Título',v:'≤30 chars'},{k:'Descrição',v:'≤80 chars'},{k:'CPM ref.',v:'R$5–12'}],
-   prices:{h12:15,h24:25,d3:50,d7:80,q15:150,sem2:150,sem3:210,mes:200} as Record<string,number>,ctype:'push'},
-  {id:'popunder',n:'Popunder',ico:'🪟',tag:'Janela sobreposta',
-   d:'Abre janela de alta visibilidade sobre a página. 100% de viewability na primeira interação.',
-   specs:[{k:'Disparo',v:'1× por sessão'},{k:'Logo',v:'≤100KB'},{k:'Tipo',v:'Modal overlay'},{k:'CPM ref.',v:'R$3–8'}],
-   prices:{h12:12,h24:20,d3:40,d7:70,q15:130,sem2:130,sem3:185,mes:175} as Record<string,number>,ctype:'popunder'},
+   d:'Vídeo exibido antes do conteúdo principal. Formato VAST compatível com qualquer ad server. Maior engajamento e retenção de marca.',
+   specs:[
+     {k:'Duração',v:'15–30 segundos'},{k:'Formato',v:'MP4 / VAST URL'},
+     {k:'Resolução mín.',v:'1280×720 (HD)'},{k:'Peso máx.',v:'10MB'},
+     {k:'CTR médio',v:'1.5–3.0%'},{k:'Completion rate',v:'~65%'}
+   ],
+   prices:{sem1:180,sem2:340,sem3:480,sem4:600,mes:420} as Record<string,number>,
+   ctype:'video'},
+  {id:'inpage',n:'In-Page Push',ico:'🔔',tag:'Notificação nativa · Alto CTR',
+   d:'Aparece como notificação no canto inferior da tela. Não requer permissão do navegador. Alto CTR sem interromper a experiência do usuário.',
+   specs:[
+     {k:'Ícone',v:'96×96px'},{k:'Título',v:'≤30 caracteres'},
+     {k:'Descrição',v:'≤80 caracteres'},{k:'Frequência',v:'1× por sessão'},
+     {k:'CTR médio',v:'2.0–6.0%'},{k:'Viewability',v:'~95%'}
+   ],
+   prices:{sem1:80,sem2:150,sem3:220,sem4:280,mes:200} as Record<string,number>,
+   ctype:'push'},
+  {id:'popunder',n:'Popunder',ico:'🪟',tag:'Modal overlay · 100% viewability',
+   d:'Abre janela de alta visibilidade sobre a página na primeira interação do usuário. 100% de viewability garantida.',
+   specs:[
+     {k:'Disparo',v:'1× por sessão'},{k:'Logo',v:'200×200px ≤100KB'},
+     {k:'Tipo',v:'Modal overlay full'},{k:'Viewability',v:'100%'},
+     {k:'CTR médio',v:'0.5–1.5%'},{k:'Conversão',v:'Alta'}
+   ],
+   prices:{sem1:70,sem2:130,sem3:190,sem4:240,mes:175} as Record<string,number>,
+   ctype:'popunder'},
 ];
 
+// Durações simplificadas conforme solicitado
 export const DURATIONS = [
-  {id:'h12',lbl:'12 horas',note:'Teste rápido',days:0.5},
-  {id:'h24',lbl:'24 horas',note:'1 dia completo',days:1},
-  {id:'d3',lbl:'3 dias',note:'72 horas',days:3},
-  {id:'d7',lbl:'1 semana',note:'7 dias',days:7},
-  {id:'q15',lbl:'Quinzena',note:'15 dias',days:15},
+  {id:'sem1',lbl:'1 semana',note:'7 dias',days:7},
   {id:'sem2',lbl:'2 semanas',note:'14 dias',days:14},
   {id:'sem3',lbl:'3 semanas',note:'21 dias',days:21},
-  {id:'mes',lbl:'1 mês',note:'30 dias — melhor custo',days:30,promo:true,badge:'🔥 Melhor custo'},
+  {id:'sem4',lbl:'4 semanas',note:'28 dias',days:28},
+  {id:'mes',lbl:'Mês fechado',note:'30 dias — melhor custo',days:30,promo:true,badge:'🔥 Melhor custo-benefício'},
 ];
 
 export const DEMO_JOBS = [
@@ -69,9 +84,9 @@ export const DEMO_REFS = [
 ];
 
 export const DEMO_ADS = [
-  {id:'ad1',fmt:'banner',co:'Escola de Idiomas MT',email:'contato@idiomas.mt',url:'https://idiomas.mt',logo:null as string|null,title:'Aprenda inglês no MT',desc:'Presencial e online para toda a família.',cta:'Saiba mais',status:'active',dur:'d7',created:new Date(Date.now()-3*864e5).toISOString(),expires:new Date(Date.now()+4*864e5).toISOString(),vastUrl:null as string|null},
-  {id:'ad2',fmt:'inpage',co:'Atacadão Sinop',email:'rh@atacadao.mt',url:'https://atacadao.com.br',logo:null as string|null,title:'Vagas Atacadão Sinop',desc:'Oportunidades com crescimento e benefícios.',cta:'Candidatar',status:'pending',dur:'q15',created:new Date(Date.now()-864e5).toISOString(),expires:null as string|null,vastUrl:null as string|null},
-  {id:'ad3',fmt:'popunder',co:'CrédiMT',email:'ads@credimt.com.br',url:'https://credimt.com.br',logo:null as string|null,title:'Empréstimo sem consulta',desc:'Dinheiro em 24h. Para MEI e CLT.',cta:'Simular agora',status:'pending',dur:'h24',created:new Date().toISOString(),expires:null as string|null,vastUrl:null as string|null},
+  {id:'ad1',fmt:'banner',co:'Escola de Idiomas MT',email:'contato@idiomas.mt',url:'https://idiomas.mt',logo:null as string|null,title:'Aprenda inglês no MT',desc:'Presencial e online para toda a família.',cta:'Saiba mais',status:'active',dur:'sem1',created:new Date(Date.now()-3*864e5).toISOString(),expires:new Date(Date.now()+4*864e5).toISOString(),vastUrl:null as string|null},
+  {id:'ad2',fmt:'inpage',co:'Atacadão Sinop',email:'rh@atacadao.mt',url:'https://atacadao.com.br',logo:null as string|null,title:'Vagas Atacadão Sinop',desc:'Oportunidades com crescimento e benefícios.',cta:'Candidatar',status:'pending',dur:'sem2',created:new Date(Date.now()-864e5).toISOString(),expires:null as string|null,vastUrl:null as string|null},
+  {id:'ad3',fmt:'popunder',co:'CrédiMT',email:'ads@credimt.com.br',url:'https://credimt.com.br',logo:null as string|null,title:'Empréstimo sem consulta',desc:'Dinheiro em 24h. Para MEI e CLT.',cta:'Simular agora',status:'pending',dur:'sem1',created:new Date().toISOString(),expires:null as string|null,vastUrl:null as string|null},
 ];
 
 export const DEMO_USERS = [
