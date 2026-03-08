@@ -35,6 +35,8 @@ const App = () => (
               <Route path="/vagas" element={<Jobs />} />
               <Route path="/login" element={<Login />} />
               <Route path="/cadastro" element={<Register />} />
+              <Route path="/esqueci-senha" element={<ForgotPassword />} />
+              <Route path="/redefinir-senha" element={<ResetPassword />} />
               <Route path="/candidato" element={<CandidateDashboard />} />
               <Route path="/empresa" element={<CompanyDashboard />} />
               <Route path="/anunciar" element={<Advertise />} />
