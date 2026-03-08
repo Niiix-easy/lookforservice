@@ -4,6 +4,7 @@ import { useApp } from '@/contexts/AppContext';
 import { MT_CITIES, CATS, catN, payL, brl, sBadgeData } from '@/lib/constants';
 import JobModal from '@/components/JobModal';
 import SidebarAd from '@/components/SidebarAd';
+import MobileTabs from '@/components/MobileTabs';
 
 const CandidateDashboard = () => {
   const { user, cProfile, setCProfile, cCats, setCCats, cRefs, coJobs, cfg } = useApp();
@@ -58,6 +59,15 @@ const CandidateDashboard = () => {
           <SidebarAd />
         </aside>
         <main className="main">
+          <MobileTabs
+            tabs={[
+              { id: 'profile', icon: '👤', label: 'Perfil' },
+              { id: 'jobs', icon: '🔍', label: 'Vagas' },
+              { id: 'referrals', icon: '📨', label: 'Encaminhamentos' },
+            ]}
+            active={tab}
+            onChange={setTab}
+          />
           {tab === 'profile' && (
             <div>
               <div className="card-h"><div className="card-t" style={{ margin: 0 }}>Meu perfil</div></div>

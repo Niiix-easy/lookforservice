@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '@/contexts/AppContext';
 import { AD_FORMATS, DURATIONS, catN, payL, brl, sBadgeData } from '@/lib/constants';
+import MobileTabs from '@/components/MobileTabs';
 
 const AdminPanel = () => {
   const { user, ads, setAds, users, coJobs, coRefs, cfg, setCfg, logout } = useApp();
@@ -90,6 +91,11 @@ const AdminPanel = () => {
           </div>
         </aside>
         <main className="main">
+          <MobileTabs
+            tabs={tabs.map(t => ({ id: t.id, icon: t.icon, label: t.label, badge: t.badge }))}
+            active={tab}
+            onChange={setTab}
+          />
           {tab === 'overview' && (
             <>
               <div className="stats">

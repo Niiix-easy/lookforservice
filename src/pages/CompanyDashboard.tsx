@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useApp } from '@/contexts/AppContext';
 import { MT_CITIES, CATS, catN, payL, brl, sBadgeData } from '@/lib/constants';
 import SidebarAd from '@/components/SidebarAd';
+import MobileTabs from '@/components/MobileTabs';
 
 const CompanyDashboard = () => {
   const {
@@ -131,6 +132,18 @@ const CompanyDashboard = () => {
           <SidebarAd />
         </aside>
         <main className="main">
+          <MobileTabs
+            tabs={[
+              { id: 'dash', icon: '📊', label: 'Dashboard' },
+              { id: 'profile', icon: '🏢', label: 'Perfil' },
+              { id: 'contacts', icon: '👥', label: 'RH' },
+              { id: 'jobs', icon: '📋', label: 'Vagas' },
+              { id: 'referrals', icon: '📨', label: 'Encam.' },
+              { id: 'audit', icon: '🔍', label: 'Auditoria' },
+            ]}
+            active={tab}
+            onChange={setTab}
+          />
           {tab === 'dash' && (
             <>
               <div className="stats">
