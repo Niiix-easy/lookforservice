@@ -53,10 +53,10 @@ const Home = () => {
         </div>
       </div>
       <div className="sup-bar">
-        <span>Suporte:</span>
+        <span>Contato:</span>
         <a href="mailto:neersoftwarebr@gmail.com">neersoftwarebr@gmail.com</a>
         <span>|</span>
-        <a href="mailto:neersoftwarebr@gmail.com">Contato Comercial</a>
+        <a href="https://wa.me/5566999999999" target="_blank" rel="noreferrer">WhatsApp Comercial</a>
         <span>|</span>
         <Link to="/anunciar">Anunciar na plataforma</Link>
       </div>
