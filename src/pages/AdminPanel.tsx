@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '@/contexts/AppContext';
 import { AD_FORMATS, DURATIONS, catN, payL, brl, sBadgeData } from '@/lib/constants';
+import MobileTabs from '@/components/MobileTabs';
 
 const AdminPanel = () => {
   const { user, ads, setAds, users, coJobs, coRefs, cfg, setCfg, logout } = useApp();
