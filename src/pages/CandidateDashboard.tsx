@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
 import { useApp } from '@/contexts/AppContext';
 import { MT_CITIES, CATS, catN, payL, brl, sBadgeData } from '@/lib/constants';
 import JobModal from '@/components/JobModal';
@@ -7,7 +8,8 @@ import SidebarAd from '@/components/SidebarAd';
 import MobileTabs from '@/components/MobileTabs';
 
 const CandidateDashboard = () => {
-  const { user, cProfile, setCProfile, cCats, setCCats, cRefs, coJobs, cfg } = useApp();
+  const { user, signOut } = useAuth();
+  const { cProfile, setCProfile, cCats, setCCats, cRefs, allJobs, cfg, saveProfileToDB } = useApp();
   const [tab, setTab] = useState('profile');
   const [alert, setAlert] = useState<{ type: string; msg: string } | null>(null);
   const [name, setName] = useState(cProfile?.name || '');
@@ -18,29 +20,29 @@ const CandidateDashboard = () => {
   const [selectedJob, setSelectedJob] = useState<string | null>(null);
   const navigate = useNavigate();
 
-  if (!user || user.role !== 'candidate') { navigate('/login'); return null; }
+  if (!user) { navigate('/login'); return null; }
 
   const toggleCat = (id: string) => {
-    if (cCats.includes(id)) {
-      setCCats(cCats.filter(x => x !== id));
-    } else {
+    if (cCats.includes(id)) { setCCats(cCats.filter(x => x !== id)); }
+    else {
       if (cCats.length >= cfg.maxCats) { setAlert({ type: 'a-err', msg: `Máximo de ${cfg.maxCats} categorias.` }); return; }
       setCCats([...cCats, id]);
     }
     setAlert(null);
   };
 
-  const saveProfile = () => {
+  const saveProfile = async () => {
     const waClean = wa.replace(/\D/g, '');
     if (!name.trim() || !waClean || !city || isNaN(parseFloat(pv))) { setAlert({ type: 'a-err', msg: 'Preencha todos os campos obrigatórios.' }); return; }
     if (waClean.length < 10 || waClean.length > 11) { setAlert({ type: 'a-err', msg: 'WhatsApp inválido (DDD + número, 10-11 dígitos).' }); return; }
     if (cCats.length === 0) { setAlert({ type: 'a-err', msg: 'Selecione pelo menos 1 categoria.' }); return; }
     setCProfile({ name: name.trim(), wa: waClean, city, pt, pv: parseFloat(pv) });
+    await saveProfileToDB();
     setAlert({ type: 'a-ok', msg: '✅ Perfil salvo com sucesso!' });
     setTimeout(() => setAlert(null), 4000);
   };
 
-  const candJobs = coJobs.filter(j => j.status === 'active' && (cCats.length === 0 || cCats.includes(j.cat)));
+  const candJobs = allJobs.filter(j => j.status === 'active' && (cCats.length === 0 || cCats.includes(j.cat)));
   const candRefs = cRefs.filter(r => r.cid === user.id);
 
   return (
@@ -54,7 +56,7 @@ const CandidateDashboard = () => {
             <button className={`sb-item ${tab === 'referrals' ? 'on' : ''}`} onClick={() => setTab('referrals')}><span className="sb-icon">📨</span>Encaminhamentos</button>
             <div className="sb-div" />
             <Link to="/anunciar" className="sb-item"><span className="sb-icon">📣</span>Anunciar</Link>
-            <button className="sb-item" onClick={() => { navigate('/'); }}><span className="sb-icon">🚪</span>Sair</button>
+            <button className="sb-item" onClick={async () => { await signOut(); navigate('/'); }}><span className="sb-icon">🚪</span>Sair</button>
           </div>
           <SidebarAd />
         </aside>
@@ -127,7 +129,7 @@ const CandidateDashboard = () => {
               {!candRefs.length ? (
                 <div className="card"><p style={{ color: 'hsl(var(--ink3))', fontSize: 13 }}>Nenhum encaminhamento ainda.</p></div>
               ) : [...candRefs].reverse().map(r => {
-                const job = coJobs.find(j => j.id === r.jid);
+                const job = allJobs.find(j => j.id === r.jid);
                 const [bc, bl] = sBadgeData(r.status);
                 const msg = encodeURIComponent(`Olá, ${r.rh}. Sobre o protocolo ${r.prot}.`);
                 return (

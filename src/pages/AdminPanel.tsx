@@ -1,17 +1,19 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
 import { useApp } from '@/contexts/AppContext';
 import { AD_FORMATS, DURATIONS, catN, payL, brl, sBadgeData } from '@/lib/constants';
 import MobileTabs from '@/components/MobileTabs';
 
 const AdminPanel = () => {
-  const { user, ads, setAds, users, coJobs, coRefs, cfg, setCfg, logout } = useApp();
+  const { user, userRole, signOut } = useAuth();
+  const { ads, setAds, allUsers, coJobs, coRefs, cfg, setCfg } = useApp();
   const [tab, setTab] = useState('overview');
   const [adFilter, setAdFilter] = useState('');
   const [cfgAlert, setCfgAlert] = useState<{ type: string; msg: string } | null>(null);
   const navigate = useNavigate();
 
-  if (!user || user.role !== 'admin') { navigate('/login'); return null; }
+  if (!user || userRole !== 'admin') { navigate('/login'); return null; }
 
   const pending = ads.filter(a => a.status === 'pending');
   const active = ads.filter(a => a.status === 'active');
@@ -45,7 +47,6 @@ const AdminPanel = () => {
     const price = fmt ? fmt.prices[ad.dur] || '—' : '—';
     const sc: Record<string, string> = { pending: 'b-amber', active: 'b-green', rejected: 'b-red', expired: 'b-gray' };
     const sl: Record<string, string> = { pending: '⏳ Pendente', active: '✅ Ativo', rejected: '❌ Rejeitado', expired: '⌛ Expirado' };
-
     return (
       <div className="adm-row">
         <div className="adm-thumb">{ad.logo ? <img src={ad.logo} alt="logo" /> : (fmt?.ico || '📣')}</div>
@@ -87,19 +88,15 @@ const AdminPanel = () => {
               </button>
             ))}
             <div className="sb-div" />
-            <button className="sb-item" onClick={() => { logout(); navigate('/'); }}><span className="sb-icon">🚪</span>Sair</button>
+            <button className="sb-item" onClick={async () => { await signOut(); navigate('/'); }}><span className="sb-icon">🚪</span>Sair</button>
           </div>
         </aside>
         <main className="main">
-          <MobileTabs
-            tabs={tabs.map(t => ({ id: t.id, icon: t.icon, label: t.label, badge: t.badge }))}
-            active={tab}
-            onChange={setTab}
-          />
+          <MobileTabs tabs={tabs.map(t => ({ id: t.id, icon: t.icon, label: t.label, badge: t.badge }))} active={tab} onChange={setTab} />
           {tab === 'overview' && (
             <>
               <div className="stats">
-                <div className="stat dark"><div className="stat-n">{users.length}</div><div className="stat-l">Usuários</div></div>
+                <div className="stat dark"><div className="stat-n">{allUsers.length}</div><div className="stat-l">Usuários</div></div>
                 <div className="stat blue"><div className="stat-n">{coJobs.filter(j => j.status === 'active').length}</div><div className="stat-l">Vagas ativas</div></div>
                 <div className="stat green"><div className="stat-n">{coRefs.length}</div><div className="stat-l">Encaminhamentos</div></div>
                 <div className="stat"><div className="stat-n">{active.length}</div><div className="stat-l">Anúncios ativos</div></div>
@@ -112,9 +109,9 @@ const AdminPanel = () => {
               <div className="card">
                 <div className="card-t">💰 Resumo financeiro — anúncios</div>
                 <div className="stats" style={{ gridTemplateColumns: 'repeat(3,1fr)' }}>
-                  <div className="stat blue"><div className="stat-n">R${total}</div><div className="stat-l">Receita total (anúncios)</div></div>
-                  <div className="stat"><div className="stat-n">{active.length}</div><div className="stat-l">Anúncios ativos</div></div>
-                  <div className="stat dark"><div className="stat-n">{pending.length}</div><div className="stat-l">Aguardando aprovação</div></div>
+                  <div className="stat blue"><div className="stat-n">R${total}</div><div className="stat-l">Receita total</div></div>
+                  <div className="stat"><div className="stat-n">{active.length}</div><div className="stat-l">Ativos</div></div>
+                  <div className="stat dark"><div className="stat-n">{pending.length}</div><div className="stat-l">Pendentes</div></div>
                 </div>
               </div>
             </>
@@ -136,11 +133,11 @@ const AdminPanel = () => {
             <div className="card">
               <div className="card-t">Todos os usuários</div>
               <table className="tbl">
-                <thead><tr><th>E-mail</th><th>Tipo</th><th>Desde</th><th>Status</th></tr></thead>
+                <thead><tr><th>Nome</th><th>Tipo</th><th>Desde</th><th>Status</th></tr></thead>
                 <tbody>
-                  {users.map(u => (
+                  {allUsers.map(u => (
                     <tr key={u.id}>
-                      <td>{u.email}</td>
+                      <td>{u.name || u.email}</td>
                       <td><span className={`badge ${u.role === 'admin' ? 'b-red' : u.role === 'company' ? 'b-blue' : 'b-green'}`}>{u.role}</span></td>
                       <td>{u.created || '—'}</td>
                       <td><span className="badge b-green">Ativo</span></td>
@@ -186,7 +183,7 @@ const AdminPanel = () => {
                   <div className="fg"><label className="fl">Limite diário de encaminhamentos</label><input className="fi" type="number" value={cfg.dailyLimit} onChange={e => setCfg({ ...cfg, dailyLimit: parseInt(e.target.value) || 3 })} min={1} /></div>
                   <div className="fg"><label className="fl">Aprovação automática de anúncios</label>
                     <select className="fi" value={cfg.autoApprove ? '1' : '0'} onChange={e => setCfg({ ...cfg, autoApprove: e.target.value === '1' })}>
-                      <option value="0">Não (aprovação manual)</option><option value="1">Sim (aprovação automática)</option>
+                      <option value="0">Não (aprovação manual)</option><option value="1">Sim</option>
                     </select>
                   </div>
                   <div className="fg"><label className="fl">Máx. categorias por candidato</label><input className="fi" type="number" value={cfg.maxCats} onChange={e => setCfg({ ...cfg, maxCats: parseInt(e.target.value) || 3 })} min={1} max={11} /></div>
@@ -194,7 +191,7 @@ const AdminPanel = () => {
                 <button className="btn-p" onClick={saveConfig}>Salvar configurações</button>
               </div>
               <div className="card">
-                <div className="card-t">📊 Tabela de preços de anúncios (vigente)</div>
+                <div className="card-t">📊 Tabela de preços de anúncios</div>
                 <div style={{ overflowX: 'auto' }}>
                   <table className="tbl" style={{ fontSize: 11, minWidth: 700 }}>
                     <thead>

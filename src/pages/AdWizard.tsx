@@ -4,7 +4,7 @@ import { useApp } from '@/contexts/AppContext';
 import { AD_FORMATS, DURATIONS } from '@/lib/constants';
 
 const AdWizard = () => {
-  const { selFmt, selDur, ads, setAds, cfg, wData, setWData, wLogo, setWLogo } = useApp();
+  const { selFmt, selDur, ads, setAds, cfg, wData, setWData, wLogo, setWLogo, submitAdToDB } = useApp();
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [co, setCo] = useState('');
@@ -23,7 +23,6 @@ const AdWizard = () => {
   const dur = DURATIONS.find(d => d.id === selDur);
 
   if (!fmt || !dur) { navigate('/anunciar'); return null; }
-
   const price = fmt.prices[dur.id];
 
   const handleUp = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -39,8 +38,7 @@ const AdWizard = () => {
     if (!em.includes('@')) { setAlert1('E-mail inválido.'); return; }
     if (!url.startsWith('http')) { setAlert1('URL deve começar com http:// ou https://'); return; }
     setWData({ co: co.trim(), em: em.trim(), wa: wa.replace(/\D/g, ''), url: url.trim() });
-    setAlert1('');
-    setStep(2);
+    setAlert1(''); setStep(2);
   };
 
   const goStep3 = () => {
@@ -50,13 +48,12 @@ const AdWizard = () => {
       if (!adTitle.trim()) { setAlert2('Preencha o título do anúncio.'); return; }
       if (!adDesc.trim()) { setAlert2('Preencha a descrição do anúncio.'); return; }
     }
-    setAlert2('');
-    setStep(3);
+    setAlert2(''); setStep(3);
   };
 
-  const submit = () => {
+  const submit = async () => {
     const ad = {
-      id: 'ad_' + Date.now(), fmt: selFmt!, co: wData.co || co, email: wData.em || em,
+      fmt: selFmt!, co: wData.co || co, email: wData.em || em,
       wa: wData.wa || wa || null, url: wData.url || url, logo: wLogo,
       title: adTitle || wData.co || co, desc: adDesc || '',
       cta: adCta || 'Saiba mais', status: cfg.autoApprove ? 'active' : 'pending',
@@ -64,7 +61,8 @@ const AdWizard = () => {
       expires: cfg.autoApprove ? new Date(Date.now() + dur.days * 864e5).toISOString() : null,
       vastUrl: vastUrl || null,
     };
-    setAds([...ads, ad]);
+    await submitAdToDB(ad);
+    setAds([...ads, { ...ad, id: 'ad_' + Date.now() }]);
     setDone(true);
   };
 
@@ -78,7 +76,7 @@ const AdWizard = () => {
             <div className="sc-ico">🎉</div>
             <div className="sc-t">Anúncio enviado com sucesso!</div>
             <div className="sc-d">
-              Seu anúncio foi recebido e está aguardando aprovação. Você receberá confirmação por e-mail em breve.<br /><br />
+              Seu anúncio foi recebido e está aguardando aprovação.<br /><br />
               Dúvidas? <a href="mailto:neersoftwarebr@gmail.com" style={{ color: 'hsl(var(--blue))' }}>neersoftwarebr@gmail.com</a>
             </div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -97,7 +95,6 @@ const AdWizard = () => {
         <button className="btn-sm" onClick={() => navigate('/anunciar')} style={{ marginBottom: 22 }}>← Voltar</button>
         <h2 className="s-t" style={{ marginBottom: 4 }}>Criar anúncio</h2>
         <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', marginBottom: 28 }}>Preencha os dados. O anúncio passará por aprovação antes de ir ao ar.</p>
-
         <div className="wiz-bar">
           {[1, 2, 3].map(n => (
             <div key={n} className={`wiz-step ${stepClass(n)}`}>
@@ -136,7 +133,6 @@ const AdWizard = () => {
             <div className="card">
               <div className="card-t">Criativo — {fmt.n}</div>
               {alert2 && <div className="alert a-err">{alert2}</div>}
-
               {(fmt.ctype === 'image' || fmt.ctype === 'video') && (
                 <>
                   <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', marginBottom: 14 }}>
@@ -157,7 +153,6 @@ const AdWizard = () => {
                   )}
                 </>
               )}
-
               {(fmt.ctype === 'push' || fmt.ctype === 'popunder') && (
                 <>
                   <div className="upz" style={{ marginBottom: 16 }}>
@@ -167,7 +162,7 @@ const AdWizard = () => {
                     <div className="upz-s">PNG · Max 50-100KB</div>
                   </div>
                   {wLogo && <div style={{ marginBottom: 14 }}><img src={wLogo} style={{ maxHeight: 70, borderRadius: 7, objectFit: 'contain', background: 'hsl(var(--paper))', padding: 3 }} alt="preview" /></div>}
-                  <div className="fg"><label className="fl">Título *</label><input className="fi" value={adTitle} onChange={e => setAdTitle(e.target.value)} maxLength={fmt.ctype === 'push' ? 30 : 60} placeholder="Vagas em Sinop — Inscreva-se" /></div>
+                  <div className="fg"><label className="fl">Título *</label><input className="fi" value={adTitle} onChange={e => setAdTitle(e.target.value)} maxLength={fmt.ctype === 'push' ? 30 : 60} placeholder="Vagas em Sinop" /></div>
                   <div className="fg"><label className="fl">Descrição *</label><textarea className="fi" value={adDesc} onChange={e => setAdDesc(e.target.value)} maxLength={fmt.ctype === 'push' ? 80 : 120} rows={2} placeholder="Oportunidades com benefícios." /></div>
                   <div className="fg"><label className="fl">CTA (botão)</label><input className="fi" value={adCta} onChange={e => setAdCta(e.target.value)} placeholder="Saiba mais" maxLength={25} /></div>
                   {fmt.ctype === 'push' && (
@@ -208,21 +203,17 @@ const AdWizard = () => {
               <div className="fgrid" style={{ marginBottom: 14 }}>
                 <div><div style={{ fontSize: 11, color: 'hsl(var(--ink3))' }}>Formato</div><div style={{ fontWeight: 700, marginTop: 3 }}>{fmt.ico} {fmt.n}</div></div>
                 <div><div style={{ fontSize: 11, color: 'hsl(var(--ink3))' }}>Período</div><div style={{ fontWeight: 700, marginTop: 3 }}>{dur.lbl} ({dur.note})</div></div>
-                {adTitle && <div><div style={{ fontSize: 11, color: 'hsl(var(--ink3))' }}>Título</div><div style={{ fontWeight: 700, marginTop: 3 }}>{adTitle}</div></div>}
               </div>
-              {wLogo && <div style={{ marginBottom: 14 }}><div style={{ fontSize: 11, color: 'hsl(var(--ink3))' }}>Criativo</div><img src={wLogo} style={{ maxHeight: 70, borderRadius: 7, marginTop: 6, objectFit: 'contain', background: 'hsl(var(--paper))', padding: 3 }} alt="" /></div>}
               <div className="ord">
                 <div className="ord-t">Resumo do pedido</div>
                 <div className="ord-row"><span className="ord-k">Formato</span><span className="ord-v">{fmt.n}</span></div>
-                <div className="ord-row"><span className="ord-k">Duração</span><span className="ord-v">{dur.lbl} ({dur.note})</span></div>
-                <div className="ord-row"><span className="ord-k">Contato</span><span className="ord-v">{wData.em || em}</span></div>
-                <div className="ord-row"><span className="ord-k">Investimento total</span><span className="ord-v" style={{ fontSize: 18, color: '#4ade80' }}>R$ {price}</span></div>
+                <div className="ord-row"><span className="ord-k">Duração</span><span className="ord-v">{dur.lbl}</span></div>
+                <div className="ord-row"><span className="ord-k">Investimento</span><span className="ord-v" style={{ fontSize: 18, color: '#4ade80' }}>R$ {price}</span></div>
               </div>
             </div>
             <div className="card" style={{ background: 'hsl(var(--ink))' }}>
               <div style={{ fontFamily: 'var(--fd)', fontWeight: 800, fontSize: 15, color: '#fff', marginBottom: 12 }}>💳 Pagamento</div>
-              <p style={{ fontSize: 13, color: 'rgba(255,255,255,.6)', marginBottom: 14 }}>Após enviar, você receberá as instruções de pagamento por e-mail. O anúncio entra em análise e vai ao ar em até 24h após confirmação do pagamento.</p>
-              <p style={{ fontSize: 13, color: 'rgba(255,255,255,.6)', marginBottom: 14 }}>Dúvidas: <a href="mailto:neersoftwarebr@gmail.com" style={{ color: '#fff' }}>neersoftwarebr@gmail.com</a></p>
+              <p style={{ fontSize: 13, color: 'rgba(255,255,255,.6)', marginBottom: 14 }}>Após enviar, você receberá instruções de pagamento por e-mail.</p>
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 <button className="btn-sm" onClick={() => setStep(2)} style={{ background: 'rgba(255,255,255,.1)', borderColor: 'rgba(255,255,255,.2)', color: '#fff' }}>← Voltar</button>
                 <button className="btn-p" onClick={submit}>✓ Enviar anúncio</button>

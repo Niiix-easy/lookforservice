@@ -1,14 +1,17 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
 import { useApp } from '@/contexts/AppContext';
 import { MT_CITIES, CATS, catN, payL, brl, sBadgeData } from '@/lib/constants';
 import SidebarAd from '@/components/SidebarAd';
 import MobileTabs from '@/components/MobileTabs';
 
 const CompanyDashboard = () => {
+  const { user, signOut } = useAuth();
   const {
-    user, coProfile, setCoProfile, coContacts, setCoContacts,
-    coJobs, setCoJobs, coRefs, setCoRefs, coAudit, setCoAudit, logout
+    coProfile, setCoProfile, coContacts, setCoContacts,
+    coJobs, setCoJobs, coRefs, setCoRefs, coAudit, setCoAudit,
+    saveProfileToDB, saveJobToDB, deleteJobFromDB,
   } = useApp();
   const [tab, setTab] = useState('dash');
   const [alert, setAlert] = useState<{ type: string; msg: string } | null>(null);
@@ -16,7 +19,6 @@ const CompanyDashboard = () => {
   const [editJobId, setEditJobId] = useState<string | null>(null);
   const navigate = useNavigate();
 
-  // Job form state
   const [jfTitle, setJfTitle] = useState('');
   const [jfCat, setJfCat] = useState(CATS[0].id);
   const [jfCity, setJfCity] = useState(MT_CITIES[0]);
@@ -25,19 +27,17 @@ const CompanyDashboard = () => {
   const [jfDesc, setJfDesc] = useState('');
   const [jfAlert, setJfAlert] = useState('');
 
-  // Profile state
   const [coName, setCoName] = useState(coProfile?.name || '');
   const [coWa, setCoWa] = useState(coProfile?.wa || '');
   const [coCity, setCoCity] = useState(coProfile?.city || MT_CITIES[0]);
 
-  // Contacts state
   const [pName, setPName] = useState(coContacts.p?.name || '');
   const [pWa, setPWa] = useState(coContacts.p?.wa || '');
   const [sName, setSName] = useState(coContacts.s?.name || '');
   const [sWa, setSWa] = useState(coContacts.s?.wa || '');
   const [coAlert, setCoAlert] = useState<{ type: string; msg: string } | null>(null);
 
-  if (!user || user.role !== 'company') { navigate('/login'); return null; }
+  if (!user) { navigate('/login'); return null; }
 
   const activeJobs = coJobs.filter(j => j.status === 'active').length;
   const pausedJobs = coJobs.filter(j => j.status === 'paused').length;
@@ -47,70 +47,57 @@ const CompanyDashboard = () => {
   const openJobForm = (jid: string | null) => {
     const j = jid ? coJobs.find(x => x.id === jid) : null;
     setEditJobId(jid);
-    setJfTitle(j ? j.title : '');
-    setJfCat(j ? j.cat : CATS[0].id);
-    setJfCity(j ? j.city : MT_CITIES[0]);
-    setJfType(j ? j.pt : 'monthly');
-    setJfVal(j ? String(j.pv) : '');
-    setJfDesc(j ? j.desc || '' : '');
-    setJfAlert('');
-    setJfOpen(true);
+    setJfTitle(j ? j.title : ''); setJfCat(j ? j.cat : CATS[0].id);
+    setJfCity(j ? j.city : MT_CITIES[0]); setJfType(j ? j.pt : 'monthly');
+    setJfVal(j ? String(j.pv) : ''); setJfDesc(j ? j.desc || '' : '');
+    setJfAlert(''); setJfOpen(true);
   };
 
-  const saveJob = () => {
+  const saveJob = async () => {
     if (!jfTitle.trim() || !jfCat || !jfCity || isNaN(parseFloat(jfVal))) { setJfAlert('Preencha título, categoria, cidade e valor.'); return; }
-    if (!coContacts.p) { setJfAlert('Configure o RH principal antes de publicar vagas.'); return; }
+    const jobData = {
+      id: editJobId, title: jfTitle.trim(), cat: jfCat, city: jfCity,
+      pt: jfType, pv: parseFloat(jfVal), desc: jfDesc.trim() || '',
+      status: 'active', co: coProfile?.name || 'Empresa', uid: user!.id,
+    };
+    const newId = await saveJobToDB(jobData);
     if (editJobId) {
-      setCoJobs(coJobs.map(j => j.id === editJobId ? { ...j, title: jfTitle.trim(), cat: jfCat, city: jfCity, pt: jfType, pv: parseFloat(jfVal), desc: jfDesc.trim() || '' } : j));
-    } else {
-      setCoJobs([...coJobs, { id: 'j_' + Date.now(), uid: user.id, title: jfTitle.trim(), cat: jfCat, city: jfCity, pt: jfType, pv: parseFloat(jfVal), desc: jfDesc.trim() || '', status: 'active', co: coProfile?.name || 'Empresa' }]);
+      setCoJobs(coJobs.map(j => j.id === editJobId ? { ...j, ...jobData } : j));
+    } else if (newId) {
+      setCoJobs([...coJobs, { ...jobData, id: newId }]);
     }
     setJfOpen(false);
   };
 
-  const toggleJob = (jid: string) => {
-    setCoJobs(coJobs.map(j => j.id === jid ? { ...j, status: j.status === 'active' ? 'paused' : 'active' } : j));
+  const toggleJob = async (jid: string) => {
+    const j = coJobs.find(x => x.id === jid);
+    if (!j) return;
+    const newStatus = j.status === 'active' ? 'paused' : 'active';
+    await saveJobToDB({ ...j, status: newStatus });
+    setCoJobs(coJobs.map(x => x.id === jid ? { ...x, status: newStatus } : x));
   };
 
-  const delJob = (jid: string) => {
+  const delJob = async (jid: string) => {
     if (!confirm('Excluir esta vaga permanentemente?')) return;
+    await deleteJobFromDB(jid);
     setCoJobs(coJobs.filter(j => j.id !== jid));
   };
 
   const updRef = (rid: string, status: string) => {
     const r = coRefs.find(x => x.id === rid);
     if (!r) return;
-    const old = r.status;
     setCoRefs(coRefs.map(x => x.id === rid ? { ...x, status } : x));
-    setCoAudit([...coAudit, { id: 'a_' + Date.now(), rid, old, nw: status, at: new Date().toISOString() }]);
+    setCoAudit([...coAudit, { id: 'a_' + Date.now(), rid, old: r.status, nw: status, at: new Date().toISOString() }]);
   };
 
-  const saveCoProfile = () => {
+  const saveCoProfile = async () => {
     if (!coName.trim() || !coCity) { setAlert({ type: 'a-err', msg: 'Preencha nome e cidade.' }); return; }
     setCoProfile({ name: coName.trim(), city: coCity, wa: coWa.replace(/\D/g, '') });
+    await saveProfileToDB();
     setAlert({ type: 'a-ok', msg: '✅ Perfil salvo!' });
     setTimeout(() => setAlert(null), 4000);
   };
 
-  const savePrimary = () => {
-    const cleanWa = pWa.replace(/\D/g, '');
-    if (!pName.trim() || !cleanWa) { setCoAlert({ type: 'a-err', msg: 'Nome e WhatsApp são obrigatórios.' }); return; }
-    if (cleanWa.length < 10) { setCoAlert({ type: 'a-err', msg: 'WhatsApp inválido.' }); return; }
-    setCoContacts({ ...coContacts, p: { id: 'cp_' + Date.now(), name: pName.trim(), wa: cleanWa } });
-    setCoAlert({ type: 'a-ok', msg: '✅ RH principal salvo!' });
-    setTimeout(() => setCoAlert(null), 4000);
-  };
-
-  const saveSecondary = () => {
-    const cleanWa = sWa.replace(/\D/g, '');
-    if (!sName.trim() && !cleanWa) { setCoContacts({ ...coContacts, s: null }); setCoAlert({ type: 'a-ok', msg: 'RH alternativo removido.' }); return; }
-    if (cleanWa.length < 10) { setCoAlert({ type: 'a-err', msg: 'WhatsApp inválido.' }); return; }
-    setCoContacts({ ...coContacts, s: { id: 'cs_' + Date.now(), name: sName.trim(), wa: cleanWa } });
-    setCoAlert({ type: 'a-ok', msg: '✅ RH alternativo salvo!' });
-    setTimeout(() => setCoAlert(null), 4000);
-  };
-
-  // Top jobs by referrals
   const cnt: Record<string, number> = {};
   coRefs.forEach(r => { cnt[r.jid] = (cnt[r.jid] || 0) + 1; });
 
@@ -127,7 +114,7 @@ const CompanyDashboard = () => {
             })}
             <div className="sb-div" />
             <Link to="/anunciar" className="sb-item"><span className="sb-icon">📣</span>Anunciar</Link>
-            <button className="sb-item" onClick={() => { logout(); navigate('/'); }}><span className="sb-icon">🚪</span>Sair</button>
+            <button className="sb-item" onClick={async () => { await signOut(); navigate('/'); }}><span className="sb-icon">🚪</span>Sair</button>
           </div>
           <SidebarAd />
         </aside>
@@ -160,15 +147,6 @@ const CompanyDashboard = () => {
                     return <div key={jid} className="li"><div className="li-t">{j ? j.title : jid}</div><span className="badge b-blue">{n} enc.</span></div>;
                   })}
               </div>
-              <div className="card">
-                <div className="card-t">Atividade recente</div>
-                {!coRefs.length ? <p style={{ fontSize: 13, color: 'hsl(var(--ink3))' }}>Sem atividade.</p> :
-                  [...coRefs].reverse().slice(0, 5).map(r => {
-                    const j = coJobs.find(x => x.id === r.jid);
-                    const [bc, bl] = sBadgeData(r.status);
-                    return <div key={r.id} className="li"><div><div className="li-t">{j ? j.title : 'Vaga'}</div><div className="li-s">Protocolo {r.prot} · {new Date(r.at).toLocaleDateString('pt-BR')}</div></div><span className={`badge ${bc}`}>{bl}</span></div>;
-                  })}
-              </div>
             </>
           )}
           {tab === 'profile' && (
@@ -179,9 +157,7 @@ const CompanyDashboard = () => {
                 <div className="fg fc"><label className="fl">Nome da empresa *</label><input className="fi" value={coName} onChange={e => setCoName(e.target.value)} placeholder="Empresa Ltda." /></div>
                 <div className="fg"><label className="fl">WhatsApp</label><input className="fi" value={coWa} onChange={e => setCoWa(e.target.value)} placeholder="66999999999" /></div>
                 <div className="fg"><label className="fl">Cidade (MT)</label>
-                  <select className="fi" value={coCity} onChange={e => setCoCity(e.target.value)}>
-                    {MT_CITIES.map(c => <option key={c}>{c}</option>)}
-                  </select>
+                  <select className="fi" value={coCity} onChange={e => setCoCity(e.target.value)}>{MT_CITIES.map(c => <option key={c}>{c}</option>)}</select>
                 </div>
               </div>
               <button className="btn-p" onClick={saveCoProfile}>Salvar perfil</button>
@@ -196,7 +172,13 @@ const CompanyDashboard = () => {
                   <div className="fg"><label className="fl">Nome</label><input className="fi" value={pName} onChange={e => setPName(e.target.value)} placeholder="Maria RH" /></div>
                   <div className="fg"><label className="fl">WhatsApp</label><input className="fi" value={pWa} onChange={e => setPWa(e.target.value)} placeholder="66999999999" /></div>
                 </div>
-                <button className="btn-p" onClick={savePrimary}>Salvar RH principal</button>
+                <button className="btn-p" onClick={() => {
+                  const cleanWa = pWa.replace(/\D/g, '');
+                  if (!pName.trim() || !cleanWa) { setCoAlert({ type: 'a-err', msg: 'Nome e WhatsApp são obrigatórios.' }); return; }
+                  setCoContacts({ ...coContacts, p: { id: 'cp_' + Date.now(), name: pName.trim(), wa: cleanWa } });
+                  setCoAlert({ type: 'a-ok', msg: '✅ RH principal salvo!' });
+                  setTimeout(() => setCoAlert(null), 4000);
+                }}>Salvar RH principal</button>
               </div>
               <div className="card">
                 <div className="card-t">RH Alternativo <span className="badge b-gray" style={{ verticalAlign: 'middle' }}>Opcional</span></div>
@@ -204,7 +186,12 @@ const CompanyDashboard = () => {
                   <div className="fg"><label className="fl">Nome</label><input className="fi" value={sName} onChange={e => setSName(e.target.value)} placeholder="João RH" /></div>
                   <div className="fg"><label className="fl">WhatsApp</label><input className="fi" value={sWa} onChange={e => setSWa(e.target.value)} placeholder="66999999999" /></div>
                 </div>
-                <button className="btn-sm" onClick={saveSecondary}>Salvar alternativo</button>
+                <button className="btn-sm" onClick={() => {
+                  const cleanWa = sWa.replace(/\D/g, '');
+                  if (!sName.trim() && !cleanWa) { setCoContacts({ ...coContacts, s: null }); return; }
+                  setCoContacts({ ...coContacts, s: { id: 'cs_' + Date.now(), name: sName.trim(), wa: cleanWa } });
+                  setCoAlert({ type: 'a-ok', msg: '✅ RH alternativo salvo!' });
+                }}>Salvar alternativo</button>
               </div>
             </>
           )}
@@ -274,8 +261,6 @@ const CompanyDashboard = () => {
           )}
         </main>
       </div>
-
-      {/* Job Form Modal */}
       {jfOpen && (
         <div className="ov open" onClick={e => { if (e.target === e.currentTarget) setJfOpen(false); }}>
           <div className="modal">
