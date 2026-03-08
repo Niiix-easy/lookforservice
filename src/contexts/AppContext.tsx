@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
-import { DEMO_JOBS, DEMO_REFS, DEMO_ADS, DEMO_USERS } from '@/lib/constants';
+
 
 export interface Job {
   id: string; uid: string; title: string; cat: string; city: string;
