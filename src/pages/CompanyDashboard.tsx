@@ -132,6 +132,18 @@ const CompanyDashboard = () => {
           <SidebarAd />
         </aside>
         <main className="main">
+          <MobileTabs
+            tabs={[
+              { id: 'dash', icon: '📊', label: 'Dashboard' },
+              { id: 'profile', icon: '🏢', label: 'Perfil' },
+              { id: 'contacts', icon: '👥', label: 'RH' },
+              { id: 'jobs', icon: '📋', label: 'Vagas' },
+              { id: 'referrals', icon: '📨', label: 'Encam.' },
+              { id: 'audit', icon: '🔍', label: 'Auditoria' },
+            ]}
+            active={tab}
+            onChange={setTab}
+          />
           {tab === 'dash' && (
             <>
               <div className="stats">

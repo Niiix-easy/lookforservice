@@ -59,6 +59,15 @@ const CandidateDashboard = () => {
           <SidebarAd />
         </aside>
         <main className="main">
+          <MobileTabs
+            tabs={[
+              { id: 'profile', icon: '👤', label: 'Perfil' },
+              { id: 'jobs', icon: '🔍', label: 'Vagas' },
+              { id: 'referrals', icon: '📨', label: 'Encaminhamentos' },
+            ]}
+            active={tab}
+            onChange={setTab}
+          />
           {tab === 'profile' && (
             <div>
               <div className="card-h"><div className="card-t" style={{ margin: 0 }}>Meu perfil</div></div>
