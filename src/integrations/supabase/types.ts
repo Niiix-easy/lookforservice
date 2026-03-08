@@ -14,16 +14,307 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      ads: {
+        Row: {
+          company_name: string
+          created_at: string
+          cta: string | null
+          description: string | null
+          duration: string
+          email: string
+          expires_at: string | null
+          format: string
+          id: string
+          logo_url: string | null
+          status: string
+          title: string
+          url: string
+          user_id: string | null
+          vast_url: string | null
+          whatsapp: string | null
+        }
+        Insert: {
+          company_name: string
+          created_at?: string
+          cta?: string | null
+          description?: string | null
+          duration: string
+          email: string
+          expires_at?: string | null
+          format: string
+          id?: string
+          logo_url?: string | null
+          status?: string
+          title: string
+          url: string
+          user_id?: string | null
+          vast_url?: string | null
+          whatsapp?: string | null
+        }
+        Update: {
+          company_name?: string
+          created_at?: string
+          cta?: string | null
+          description?: string | null
+          duration?: string
+          email?: string
+          expires_at?: string | null
+          format?: string
+          id?: string
+          logo_url?: string | null
+          status?: string
+          title?: string
+          url?: string
+          user_id?: string | null
+          vast_url?: string | null
+          whatsapp?: string | null
+        }
+        Relationships: []
+      }
+      audit_log: {
+        Row: {
+          created_at: string
+          id: string
+          new_status: string
+          old_status: string
+          referral_id: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          new_status: string
+          old_status: string
+          referral_id: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          new_status?: string
+          old_status?: string
+          referral_id?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "audit_log_referral_id_fkey"
+            columns: ["referral_id"]
+            isOneToOne: false
+            referencedRelation: "referrals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      company_contacts: {
+        Row: {
+          contact_type: string
+          created_at: string
+          id: string
+          name: string
+          user_id: string
+          whatsapp: string
+        }
+        Insert: {
+          contact_type: string
+          created_at?: string
+          id?: string
+          name: string
+          user_id: string
+          whatsapp: string
+        }
+        Update: {
+          contact_type?: string
+          created_at?: string
+          id?: string
+          name?: string
+          user_id?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
+      jobs: {
+        Row: {
+          category: string
+          city: string
+          company_name: string | null
+          created_at: string
+          description: string | null
+          id: string
+          pay_type: string
+          pay_value: number
+          status: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category: string
+          city: string
+          company_name?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          pay_type?: string
+          pay_value?: number
+          status?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          city?: string
+          company_name?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          pay_type?: string
+          pay_value?: number
+          status?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      platform_config: {
+        Row: {
+          id: string
+          key: string
+          updated_at: string
+          value: string
+        }
+        Insert: {
+          id?: string
+          key: string
+          updated_at?: string
+          value: string
+        }
+        Update: {
+          id?: string
+          key?: string
+          updated_at?: string
+          value?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          categories: string[] | null
+          city: string | null
+          created_at: string
+          id: string
+          name: string
+          pay_type: string | null
+          pay_value: number | null
+          profile_type: string
+          updated_at: string
+          user_id: string
+          whatsapp: string | null
+        }
+        Insert: {
+          categories?: string[] | null
+          city?: string | null
+          created_at?: string
+          id?: string
+          name?: string
+          pay_type?: string | null
+          pay_value?: number | null
+          profile_type: string
+          updated_at?: string
+          user_id: string
+          whatsapp?: string | null
+        }
+        Update: {
+          categories?: string[] | null
+          city?: string | null
+          created_at?: string
+          id?: string
+          name?: string
+          pay_type?: string | null
+          pay_value?: number | null
+          profile_type?: string
+          updated_at?: string
+          user_id?: string
+          whatsapp?: string | null
+        }
+        Relationships: []
+      }
+      referrals: {
+        Row: {
+          candidate_id: string
+          created_at: string
+          id: string
+          job_id: string
+          protocol: string
+          rh_name: string
+          rh_whatsapp: string
+          status: string
+        }
+        Insert: {
+          candidate_id: string
+          created_at?: string
+          id?: string
+          job_id: string
+          protocol: string
+          rh_name: string
+          rh_whatsapp: string
+          status?: string
+        }
+        Update: {
+          candidate_id?: string
+          created_at?: string
+          id?: string
+          job_id?: string
+          protocol?: string
+          rh_name?: string
+          rh_whatsapp?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referrals_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +441,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const
