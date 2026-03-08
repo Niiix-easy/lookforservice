@@ -158,7 +158,7 @@ const Advertise = () => {
       </div>
 
       <div className="sup-bar">
-        <span>Dúvidas comerciais:</span>
+        <span>Contato:</span>
         <a href="mailto:neersoftwarebr@gmail.com">neersoftwarebr@gmail.com</a>
         <span>|</span>
         <a href="https://wa.me/5566999999999" target="_blank" rel="noreferrer">WhatsApp Comercial</a>
