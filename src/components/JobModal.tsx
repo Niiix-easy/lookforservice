@@ -1,23 +1,23 @@
 import { useApp } from '@/contexts/AppContext';
-import { catN, payL, brl, sBadgeData } from '@/lib/constants';
+import { useAuth } from '@/contexts/AuthContext';
+import { catN, payL, brl } from '@/lib/constants';
 import { Link, useNavigate } from 'react-router-dom';
 
-interface Props {
-  jobId: string;
-  onClose: () => void;
-}
+interface Props { jobId: string; onClose: () => void; }
 
 const JobModal = ({ jobId, onClose }: Props) => {
-  const { user, coJobs, coContacts, cRefs, setCRefs, coRefs, setCoRefs, cRefToday, setCRefToday, cfg } = useApp();
+  const { user } = useAuth();
+  const { allJobs, coJobs, coContacts, cRefs, setCRefs, coRefs, setCoRefs, cRefToday, setCRefToday, cfg, createReferralInDB } = useApp();
   const navigate = useNavigate();
-  const job = coJobs.find(j => j.id === jobId);
+  const jobs = allJobs.length ? allJobs : coJobs;
+  const job = jobs.find(j => j.id === jobId);
   if (!job) return null;
 
-  const isC = user?.role === 'candidate';
+  const isC = user !== null;
   const alr = cRefs.some(r => r.jid === jobId && r.cid === user?.id);
   const rem = Math.max(0, cfg.dailyLimit - cRefToday);
 
-  const doRef = () => {
+  const doRef = async () => {
     if (!user) { onClose(); navigate('/login'); return; }
     if (cRefToday >= cfg.dailyLimit) return;
     const rh = coContacts?.p || { name: 'RH', wa: '66999990001' };
@@ -27,9 +27,13 @@ const JobModal = ({ jobId, onClose }: Props) => {
     setCRefs([...cRefs, ref]);
     setCoRefs([...coRefs, ref]);
     setCRefToday(cRefToday + 1);
+
+    // Save to DB
+    await createReferralInDB({ jid: jobId, rh: rh.name, wa: rh.wa, prot });
+
     window.open(`https://wa.me/55${rh.wa}?text=${msg}`, '_blank');
     onClose();
-    if (user.role === 'candidate') navigate('/candidato');
+    navigate('/candidato');
   };
 
   return (

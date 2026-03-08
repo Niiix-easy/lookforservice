@@ -4,7 +4,7 @@ import { MT_CITIES, CATS, catN, payL, brl } from '@/lib/constants';
 import JobModal from '@/components/JobModal';
 
 const Jobs = () => {
-  const { coJobs, ads } = useApp();
+  const { allJobs, ads } = useApp();
   const [fCity, setFCity] = useState('');
   const [fCat, setFCat] = useState('');
   const [fType, setFType] = useState('');
@@ -12,15 +12,15 @@ const Jobs = () => {
   const [selectedJob, setSelectedJob] = useState<string | null>(null);
 
   const filteredJobs = useMemo(() => {
-    let jobs = coJobs.filter(j => j.status === 'active');
+    let jobs = allJobs.filter(j => j.status === 'active');
     if (fCity) jobs = jobs.filter(j => j.city === fCity);
     if (fCat) jobs = jobs.filter(j => j.cat === fCat);
     if (fType) jobs = jobs.filter(j => j.pt === fType);
     if (fQ) jobs = jobs.filter(j => j.title.toLowerCase().includes(fQ.toLowerCase()) || (j.desc || '').toLowerCase().includes(fQ.toLowerCase()));
     return jobs;
-  }, [coJobs, fCity, fCat, fType, fQ]);
+  }, [allJobs, fCity, fCat, fType, fQ]);
 
-  const topBanner = ads.find(a => a.status === 'active' && a.fmt === 'banner_top');
+  const topBanner = ads.find(a => a.status === 'active' && a.fmt === 'banner');
 
   return (
     <div>

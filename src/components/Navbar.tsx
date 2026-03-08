@@ -1,21 +1,24 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useApp } from '@/contexts/AppContext';
+import { useAuth } from '@/contexts/AuthContext';
+import { usePWAInstall } from '@/hooks/usePWAInstall';
 
 const Navbar = () => {
-  const { user, logout } = useApp();
+  const { user, profile, userRole, signOut } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const { canInstall, install } = usePWAInstall();
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await signOut();
     navigate('/');
     setOpen(false);
   };
 
-  const roleLabel: Record<string, string> = { candidate: 'Candidato', company: 'Empresa', admin: '⚙ Admin' };
-
-  const panelPath = user?.role === 'admin' ? '/admin' : user?.role === 'candidate' ? '/candidato' : '/empresa';
+  const isAdmin = userRole === 'admin';
+  const profileType = profile?.profile_type || 'candidate';
+  const panelPath = isAdmin ? '/admin' : profileType === 'company' ? '/empresa' : '/candidato';
+  const roleLabel = isAdmin ? '⚙ Admin' : profileType === 'company' ? 'Empresa' : 'Candidato';
 
   return (
     <nav className="nav">
@@ -25,7 +28,6 @@ const Navbar = () => {
           Look For Service
         </Link>
 
-        {/* Hamburger */}
         <button className="nav-ham" onClick={() => setOpen(!open)} aria-label="Menu">
           <span className={`ham-line ${open ? 'open' : ''}`} />
           <span className={`ham-line ${open ? 'open' : ''}`} />
@@ -35,6 +37,11 @@ const Navbar = () => {
         <div className={`nav-links ${open ? 'open' : ''}`}>
           <Link to="/vagas" className="nav-link" onClick={() => setOpen(false)}>Vagas</Link>
           <Link to="/anunciar" className="nav-adv" onClick={() => setOpen(false)}>📣 Anunciar</Link>
+          {canInstall && (
+            <button className="nav-link" onClick={() => { install(); setOpen(false); }} style={{ fontWeight: 600, color: 'hsl(var(--green))' }}>
+              📲 Instalar App
+            </button>
+          )}
           {user && (
             <Link to={panelPath} className="nav-link" onClick={() => setOpen(false)}>Painel</Link>
           )}
@@ -45,8 +52,8 @@ const Navbar = () => {
             </>
           ) : (
             <>
-              <span className="nav-role">{roleLabel[user.role]}</span>
-              {user.role === 'admin' && (
+              <span className="nav-role">{roleLabel}</span>
+              {isAdmin && (
                 <Link to="/admin" className="nav-link" style={{ fontWeight: 700, color: 'hsl(var(--red))' }} onClick={() => setOpen(false)}>
                   ⚙ Admin
                 </Link>
