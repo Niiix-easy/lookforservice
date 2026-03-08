@@ -19,9 +19,16 @@ const Login = () => {
     const { error: err } = await signIn(email.trim(), pass);
     setLoading(false);
     if (err) { setError('Credenciais inválidas. Verifique e-mail e senha.'); return; }
-    // Redirect based on role — will be resolved after auth state loads
-    // For now navigate to home, AuthContext will have the profile loaded
-    navigate('/');
+    // Fetch profile to determine redirect
+    const { data: { user: u } } = await supabase.auth.getUser();
+    if (u) {
+      const { data: roleData } = await supabase.from('user_roles').select('role').eq('user_id', u.id).maybeSingle();
+      if (roleData?.role === 'admin') { navigate('/admin'); return; }
+      const { data: prof } = await supabase.from('profiles').select('profile_type').eq('user_id', u.id).maybeSingle();
+      if (prof?.profile_type === 'company') { navigate('/empresa'); return; }
+    }
+    navigate('/candidato');
+  };
   };
 
   const doGoogle = async () => {
