@@ -19,7 +19,9 @@ const Login = () => {
     const { error: err } = await signIn(email.trim(), pass);
     setLoading(false);
     if (err) { setError('Credenciais inválidas. Verifique e-mail e senha.'); return; }
-    navigate('/candidato');
+    // Redirect based on role — will be resolved after auth state loads
+    // For now navigate to home, AuthContext will have the profile loaded
+    navigate('/');
   };
 
   const doGoogle = async () => {
