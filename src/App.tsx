@@ -10,6 +10,8 @@ import Home from "./pages/Home";
 import Jobs from "./pages/Jobs";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 import CandidateDashboard from "./pages/CandidateDashboard";
 import CompanyDashboard from "./pages/CompanyDashboard";
 import Advertise from "./pages/Advertise";
@@ -33,6 +35,8 @@ const App = () => (
               <Route path="/vagas" element={<Jobs />} />
               <Route path="/login" element={<Login />} />
               <Route path="/cadastro" element={<Register />} />
+              <Route path="/esqueci-senha" element={<ForgotPassword />} />
+              <Route path="/redefinir-senha" element={<ResetPassword />} />
               <Route path="/candidato" element={<CandidateDashboard />} />
               <Route path="/empresa" element={<CompanyDashboard />} />
               <Route path="/anunciar" element={<Advertise />} />

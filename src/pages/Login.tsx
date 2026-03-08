@@ -6,6 +6,7 @@ import { lovable } from '@/integrations/lovable/index';
 const Login = () => {
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
+  const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { signIn } = useAuth();
@@ -67,7 +68,15 @@ const Login = () => {
         </div>
         <div className="fg">
           <label className="fl">Senha</label>
-          <input className="fi" type="password" value={pass} onChange={e => setPass(e.target.value)} placeholder="••••••••" onKeyDown={e => e.key === 'Enter' && doLogin()} />
+          <div style={{ position: 'relative' }}>
+            <input className="fi" type={showPass ? 'text' : 'password'} value={pass} onChange={e => setPass(e.target.value)} placeholder="••••••••" onKeyDown={e => e.key === 'Enter' && doLogin()} style={{ paddingRight: 44 }} />
+            <button type="button" onClick={() => setShowPass(!showPass)} style={{ position: 'absolute', right: 8, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: 18, color: 'hsl(var(--ink4))' }}>
+              {showPass ? '🙈' : '👁'}
+            </button>
+          </div>
+        </div>
+        <div style={{ textAlign: 'right', marginBottom: 12 }}>
+          <Link to="/esqueci-senha" style={{ fontSize: 13, color: 'hsl(var(--blue))', fontWeight: 500 }}>Esqueceu a senha?</Link>
         </div>
         <button className="btn-block" onClick={doLogin} disabled={loading}>
           {loading ? 'Entrando…' : 'Entrar →'}

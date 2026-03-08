@@ -6,6 +6,7 @@ import { lovable } from '@/integrations/lovable/index';
 const Register = () => {
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
+  const [showPass, setShowPass] = useState(false);
   const [role, setRole] = useState<'candidate' | 'company'>('candidate');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -60,7 +61,12 @@ const Register = () => {
         </div>
         <div className="fg">
           <label className="fl">Senha</label>
-          <input className="fi" type="password" value={pass} onChange={e => setPass(e.target.value)} placeholder="mínimo 6 caracteres" />
+          <div style={{ position: 'relative' }}>
+            <input className="fi" type={showPass ? 'text' : 'password'} value={pass} onChange={e => setPass(e.target.value)} placeholder="mínimo 6 caracteres" style={{ paddingRight: 44 }} />
+            <button type="button" onClick={() => setShowPass(!showPass)} style={{ position: 'absolute', right: 8, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: 18, color: 'hsl(var(--ink4))' }}>
+              {showPass ? '🙈' : '👁'}
+            </button>
+          </div>
         </div>
         <button className="btn-block" onClick={doRegister} disabled={loading}>
           {loading ? 'Criando…' : 'Criar conta →'}
