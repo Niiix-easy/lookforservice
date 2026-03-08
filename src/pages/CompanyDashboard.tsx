@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useApp } from '@/contexts/AppContext';
 import { MT_CITIES, CATS, catN, payL, brl, sBadgeData } from '@/lib/constants';
 import SidebarAd from '@/components/SidebarAd';
+import MobileTabs from '@/components/MobileTabs';
 
 const CompanyDashboard = () => {
   const {
