@@ -91,6 +91,11 @@ const AdminPanel = () => {
           </div>
         </aside>
         <main className="main">
+          <MobileTabs
+            tabs={tabs.map(t => ({ id: t.id, icon: t.icon, label: t.label, badge: t.badge }))}
+            active={tab}
+            onChange={setTab}
+          />
           {tab === 'overview' && (
             <>
               <div className="stats">
