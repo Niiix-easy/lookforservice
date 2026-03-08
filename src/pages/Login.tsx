@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
 import { lovable } from '@/integrations/lovable/index';
 
 const Login = () => {
@@ -19,7 +20,6 @@ const Login = () => {
     const { error: err } = await signIn(email.trim(), pass);
     setLoading(false);
     if (err) { setError('Credenciais inválidas. Verifique e-mail e senha.'); return; }
-    // Fetch profile to determine redirect
     const { data: { user: u } } = await supabase.auth.getUser();
     if (u) {
       const { data: roleData } = await supabase.from('user_roles').select('role').eq('user_id', u.id).maybeSingle();
@@ -28,7 +28,6 @@ const Login = () => {
       if (prof?.profile_type === 'company') { navigate('/empresa'); return; }
     }
     navigate('/candidato');
-  };
   };
 
   const doGoogle = async () => {
