@@ -10,8 +10,8 @@ const Login = () => {
   const [pass, setPass] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
-  const { user, profile, userRole, loading, signIn } = useAuth();
+  const [submitting, setSubmitting] = useState(false);
+  const { user, profile, userRole, loading: authLoading, signIn } = useAuth();
   const navigate = useNavigate();
 
   // Redirect if already logged in (wait for role to load)
