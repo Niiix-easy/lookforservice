@@ -33,7 +33,6 @@ export const useUnreadNotifications = (userId: string | undefined) => {
         .eq('user_id', userId)
         .eq('read', false);
       const newCount = c || 0;
-      // Play sound only when count increases (new notification arrived)
       if (newCount > prevCount.current && prevCount.current >= 0) {
         playNotifSound();
       }
