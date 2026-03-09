@@ -253,6 +253,7 @@ const CandidateDashboard = () => {
               })}
             </div>
           )}
+          </div>
         </main>
       </div>
       {selectedJob && <JobModal jobId={selectedJob} onClose={() => setSelectedJob(null)} />}
