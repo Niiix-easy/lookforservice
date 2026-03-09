@@ -31,6 +31,7 @@ const App = () => (
         <AuthProvider>
           <AppProvider>
             <Navbar />
+            <NotificationBanner />
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/vagas" element={<Jobs />} />
