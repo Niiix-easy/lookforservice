@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -8,19 +9,27 @@ import { AppProvider } from "@/contexts/AppContext";
 import Navbar from "@/components/Navbar";
 import NotificationBanner from "@/components/NotificationBanner";
 import Home from "./pages/Home";
-import Jobs from "./pages/Jobs";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import ForgotPassword from "./pages/ForgotPassword";
-import ResetPassword from "./pages/ResetPassword";
-import CandidateDashboard from "./pages/CandidateDashboard";
-import CompanyDashboard from "./pages/CompanyDashboard";
-import Advertise from "./pages/Advertise";
-import AdWizard from "./pages/AdWizard";
-import AdminPanel from "./pages/AdminPanel";
-import NotFound from "./pages/NotFound";
+
+// Lazy load non-critical routes
+const Jobs = lazy(() => import("./pages/Jobs"));
+const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
+const CandidateDashboard = lazy(() => import("./pages/CandidateDashboard"));
+const CompanyDashboard = lazy(() => import("./pages/CompanyDashboard"));
+const Advertise = lazy(() => import("./pages/Advertise"));
+const AdWizard = lazy(() => import("./pages/AdWizard"));
+const AdminPanel = lazy(() => import("./pages/AdminPanel"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
+
+const PageLoader = () => (
+  <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh' }}>
+    <div className="ptr-spin" style={{ fontSize: 28, color: 'hsl(var(--ink3))' }}>⟳</div>
+  </div>
+);
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -32,20 +41,22 @@ const App = () => (
           <AppProvider>
             <Navbar />
             <NotificationBanner />
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/vagas" element={<Jobs />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/cadastro" element={<Register />} />
-              <Route path="/esqueci-senha" element={<ForgotPassword />} />
-              <Route path="/redefinir-senha" element={<ResetPassword />} />
-              <Route path="/candidato" element={<CandidateDashboard />} />
-              <Route path="/empresa" element={<CompanyDashboard />} />
-              <Route path="/anunciar" element={<Advertise />} />
-              <Route path="/criar-anuncio" element={<AdWizard />} />
-              <Route path="/admin" element={<AdminPanel />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/vagas" element={<Jobs />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/cadastro" element={<Register />} />
+                <Route path="/esqueci-senha" element={<ForgotPassword />} />
+                <Route path="/redefinir-senha" element={<ResetPassword />} />
+                <Route path="/candidato" element={<CandidateDashboard />} />
+                <Route path="/empresa" element={<CompanyDashboard />} />
+                <Route path="/anunciar" element={<Advertise />} />
+                <Route path="/criar-anuncio" element={<AdWizard />} />
+                <Route path="/admin" element={<AdminPanel />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
           </AppProvider>
         </AuthProvider>
       </BrowserRouter>
