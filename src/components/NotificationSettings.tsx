@@ -8,6 +8,7 @@ interface NotifPrefs {
   job_updates: boolean;
   referral_status: boolean;
   new_referrals: boolean;
+  sound_enabled: boolean;
 }
 
 const defaultPrefs: NotifPrefs = {
@@ -15,6 +16,7 @@ const defaultPrefs: NotifPrefs = {
   job_updates: true,
   referral_status: true,
   new_referrals: true,
+  sound_enabled: true,
 };
 
 const NotificationSettings = () => {
