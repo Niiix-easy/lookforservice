@@ -8,13 +8,14 @@ import SidebarAd from '@/components/SidebarAd';
 import MobileTabs from '@/components/MobileTabs';
 import AvatarUpload from '@/components/AvatarUpload';
 import PullToRefresh from '@/components/PullToRefresh';
+import { SkeletonGrid } from '@/components/SkeletonCard';
 
 const CandidateDashboard = () => {
   const { user, profile, signOut } = useAuth();
   const {
     cProfile, setCProfile, cCats, setCCats, cRefs, allJobs, cfg, saveProfileToDB,
     candidateInterests, setCandidateInterests, saveInterestToDB, deleteInterestFromDB,
-    refreshData,
+    refreshData, dataLoading,
   } = useApp();
   const navigate = useNavigate();
   const [tab, setTab] = useState('profile');
@@ -161,21 +162,23 @@ const CandidateDashboard = () => {
             </div>
           )}
           {tab === 'jobs' && (
-            <div>
-              <div className="card-h"><div className="card-t" style={{ margin: 0 }}>Vagas para você</div></div>
-              <div className="jgrid" style={{ marginTop: 8 }}>
-                {!candJobs.length ? (
-                  <p style={{ color: 'hsl(var(--ink3))', padding: '8px 0' }}>Nenhuma vaga para suas categorias.</p>
-                ) : candJobs.map(j => (
-                  <div key={j.id} className="jcard" onClick={() => setSelectedJob(j.id)}>
-                    <div className="jc-t">{j.title}</div>
-                    <div className="jc-m"><span className="tag">{j.city}</span><span className="tag b">{catN(j.cat)}</span></div>
-                    <div className="jc-sal">{brl(j.pv)}</div><div className="jc-rate">{payL(j.pt)}</div>
-                    <div className="jc-ft"><span className="jc-co">{j.co || 'Empresa'}</span><span className="jc-act">Encaminhar →</span></div>
-                  </div>
-                ))}
-              </div>
-            </div>
+             <div>
+               <div className="card-h"><div className="card-t" style={{ margin: 0 }}>Vagas para você</div></div>
+               {dataLoading ? <SkeletonGrid count={4} type="job" /> : (
+                 <div className="jgrid" style={{ marginTop: 8 }}>
+                   {!candJobs.length ? (
+                     <p style={{ color: 'hsl(var(--ink3))', padding: '8px 0' }}>Nenhuma vaga para suas categorias.</p>
+                   ) : candJobs.map(j => (
+                     <div key={j.id} className="jcard" onClick={() => setSelectedJob(j.id)}>
+                       <div className="jc-t">{j.title}</div>
+                       <div className="jc-m"><span className="tag">{j.city}</span><span className="tag b">{catN(j.cat)}</span></div>
+                       <div className="jc-sal">{brl(j.pv)}</div><div className="jc-rate">{payL(j.pt)}</div>
+                       <div className="jc-ft"><span className="jc-co">{j.co || 'Empresa'}</span><span className="jc-act">Encaminhar →</span></div>
+                     </div>
+                   ))}
+                 </div>
+               )}
+             </div>
           )}
           {tab === 'interests' && (
             <div>

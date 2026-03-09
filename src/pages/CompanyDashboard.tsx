@@ -8,6 +8,7 @@ import SidebarAd from '@/components/SidebarAd';
 import MobileTabs from '@/components/MobileTabs';
 import AvatarUpload from '@/components/AvatarUpload';
 import PullToRefresh from '@/components/PullToRefresh';
+import { SkeletonGrid } from '@/components/SkeletonCard';
 
 const CompanyDashboard = () => {
   const { user, profile, signOut } = useAuth();
@@ -15,7 +16,7 @@ const CompanyDashboard = () => {
     coProfile, setCoProfile, coContacts, setCoContacts,
     coJobs, setCoJobs, coRefs, setCoRefs, coAudit, setCoAudit,
     saveProfileToDB, saveJobToDB, deleteJobFromDB,
-    candidateInterests, cfg, refreshData,
+    candidateInterests, cfg, refreshData, dataLoading,
   } = useApp();
   const [tab, setTab] = useState('dash');
   const [alert, setAlert] = useState<{ type: string; msg: string } | null>(null);

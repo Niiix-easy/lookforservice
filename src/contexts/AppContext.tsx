@@ -33,6 +33,7 @@ export interface AppConfig {
 }
 
 interface AppState {
+  dataLoading: boolean;
   cProfile: CProfile | null; setCProfile: (p: CProfile | null) => void;
   cCats: string[]; setCCats: (c: string[]) => void;
   cRefs: Ref[]; setCRefs: (r: Ref[]) => void;
@@ -86,7 +87,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [selDur, setSelDur] = useState<string | null>(null);
   const [wData, setWData] = useState<any>({});
   const [wLogo, setWLogo] = useState<string | null>(null);
-
+  const [dataLoading, setDataLoading] = useState(true);
   // Load platform config
   useEffect(() => {
     const loadConfig = async () => {
@@ -121,6 +122,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setAllJobs(mapped);
         if (!user) setCoJobs(mapped);
       }
+      setDataLoading(false);
     };
     loadJobs();
   }, [user]);
@@ -382,6 +384,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   return (
     <AppContext.Provider value={{
+      dataLoading,
       cProfile, setCProfile, cCats, setCCats, cRefs, setCRefs,
       cRefToday, setCRefToday, coProfile, setCoProfile,
       coContacts, setCoContacts, coJobs, setCoJobs, coRefs, setCoRefs,
