@@ -6,11 +6,18 @@ interface UsePullToRefreshOptions {
   maxPull?: number;
 }
 
+function haptic() {
+  if ('vibrate' in navigator) {
+    navigator.vibrate(15);
+  }
+}
+
 export function usePullToRefresh({ onRefresh, threshold = 80, maxPull = 140 }: UsePullToRefreshOptions) {
   const [pullDistance, setPullDistance] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
   const startY = useRef(0);
   const pulling = useRef(false);
+  const crossedThreshold = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const handleTouchStart = useCallback((e: TouchEvent) => {
@@ -18,24 +25,34 @@ export function usePullToRefresh({ onRefresh, threshold = 80, maxPull = 140 }: U
     if (!el || el.scrollTop > 0 || refreshing) return;
     startY.current = e.touches[0].clientY;
     pulling.current = true;
+    crossedThreshold.current = false;
   }, [refreshing]);
 
   const handleTouchMove = useCallback((e: TouchEvent) => {
     if (!pulling.current) return;
     const delta = e.touches[0].clientY - startY.current;
     if (delta < 0) { setPullDistance(0); return; }
-    // Resistance curve
     const dist = Math.min(delta * 0.5, maxPull);
     setPullDistance(dist);
     if (dist > 10) e.preventDefault();
-  }, [maxPull]);
+    // Haptic when crossing threshold
+    if (dist >= threshold && !crossedThreshold.current) {
+      crossedThreshold.current = true;
+      haptic();
+    } else if (dist < threshold) {
+      crossedThreshold.current = false;
+    }
+  }, [maxPull, threshold]);
 
   const handleTouchEnd = useCallback(async () => {
     if (!pulling.current) return;
     pulling.current = false;
     if (pullDistance >= threshold) {
       setRefreshing(true);
+      haptic();
       try { await onRefresh(); } catch {}
+      // Success haptic
+      if ('vibrate' in navigator) navigator.vibrate([10, 50, 10]);
       setRefreshing(false);
     }
     setPullDistance(0);
