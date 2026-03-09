@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { lovable } from '@/integrations/lovable/index';
+import logo from '@/assets/logo.png';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -49,6 +50,7 @@ const Login = () => {
   return (
     <div className="auth">
       <div className="auth-c">
+        <img src={logo} alt="Look For Service" style={{ height: 80, margin: '0 auto 16px', display: 'block' }} />
         <h2 className="auth-t">Entrar na plataforma</h2>
         <p className="auth-s">Candidato, empresa ou administração</p>
         {error && <div className="alert a-err">{error}</div>}

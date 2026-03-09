@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import logo from '@/assets/logo.png';
 
 const Home = () => {
   return (
@@ -7,6 +8,7 @@ const Home = () => {
         <div className="hero">
           <div className="hgrid">
             <div>
+              <img src={logo} alt="Look For Service" style={{ height: 72, marginBottom: 16 }} />
               <div className="eyebrow">Mato Grosso — MT</div>
               <h1 className="h1">Vagas que chegam<br />via <em>WhatsApp</em></h1>
               <p className="h-desc">

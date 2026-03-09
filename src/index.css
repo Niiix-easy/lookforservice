@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
 
 @layer base {
   :root {
@@ -14,8 +14,8 @@
     --paper2: 36 12% 91%;
     --paper3: 36 8% 86%;
     --white: 0 0% 100%;
-    --blue: 222 100% 55%;
-    --blue2: 222 100% 43%;
+    --blue: 220 100% 55%;
+    --blue2: 220 100% 43%;
     --blues: 222 100% 96%;
     --green: 157 100% 26%;
     --greens: 157 60% 93%;
@@ -46,8 +46,8 @@
     --ring: var(--blue);
     --radius: 12px;
 
-    --fd: 'Syne', sans-serif;
-    --fb: 'DM Sans', sans-serif;
+    --fd: 'Poppins', sans-serif;
+    --fb: 'Inter', sans-serif;
     --sh: 0 2px 12px rgba(13,15,18,.07), 0 1px 3px rgba(13,15,18,.04);
     --shl: 0 12px 48px rgba(13,15,18,.12), 0 4px 16px rgba(13,15,18,.06);
   }

@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => ({
         name: "Look For Service — Mato Grosso",
         short_name: "LFS-MT",
         description: "Plataforma de vagas de emprego em Mato Grosso com encaminhamento direto via WhatsApp",
-        theme_color: "#1a5cff",
+        theme_color: "#1E6BFF",
         background_color: "#f3f0eb",
         display: "standalone",
         orientation: "portrait",
