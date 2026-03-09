@@ -35,6 +35,18 @@ const CompanyDashboard = () => {
   const [coAlert, setCoAlert] = useState<{ type: string; msg: string } | null>(null);
 
   if (!user) { navigate('/login'); return null; }
+  if (profile?.blocked) {
+    return (
+      <div className="wrap" style={{ textAlign: 'center', padding: '80px 20px' }}>
+        <div style={{ fontSize: 64, marginBottom: 16 }}>🚫</div>
+        <h2 style={{ fontFamily: 'var(--fd)', fontSize: 22, marginBottom: 8 }}>Conta Bloqueada</h2>
+        <p style={{ color: 'hsl(var(--ink3))', maxWidth: 400, margin: '0 auto' }}>
+          Sua conta foi bloqueada por falta de pagamento. Entre em contato com o suporte para regularizar sua situação.
+        </p>
+        <button className="btn-p" style={{ marginTop: 20 }} onClick={async () => { await signOut(); navigate('/'); }}>Sair</button>
+      </div>
+    );
+  }
 
   const activeJobs = coJobs.filter(j => j.status === 'active').length;
   const pausedJobs = coJobs.filter(j => j.status === 'paused').length;
