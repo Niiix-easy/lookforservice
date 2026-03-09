@@ -111,6 +111,7 @@ const CandidateDashboard = () => {
           <SidebarAd />
         </aside>
         <main className="main">
+          <PullToRefresh onRefresh={refreshData}>
           <MobileTabs
             tabs={[
               { id: 'profile', icon: '👤', label: 'Perfil' },
