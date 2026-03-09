@@ -20,6 +20,7 @@ const Navbar = () => {
   const profileType = profile?.profile_type || 'candidate';
   const panelPath = isAdmin ? '/admin' : profileType === 'company' ? '/empresa' : '/candidato';
   const roleLabel = isAdmin ? '⚙ Admin' : profileType === 'company' ? 'Empresa' : 'Candidato';
+  const avatarUrl = (profile as any)?.avatar_url || '';
 
   return (
     <nav className="nav">
