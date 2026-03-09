@@ -301,6 +301,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         pay_type: job.pt, pay_value: job.pv, description: job.desc,
         status: job.status || 'active', company_name: job.co,
       }).select('id').single();
+      
+      // Auto-notify matching candidates via push
+      if (data?.id && (job.status || 'active') === 'active') {
+        supabase.functions.invoke('notify-new-job', { body: { job_id: data.id } }).catch(console.error);
+      }
+      
       return data?.id || null;
     }
   }, [user]);
