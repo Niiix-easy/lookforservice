@@ -47,6 +47,8 @@ self.addEventListener('push', (event) => {
       badge: '/pwa-192.png',
       tag: data.tag || 'default',
       data: { url: data.url || '/' },
+      vibrate: [200, 100, 200],
+      silent: false,
     })
   );
 });
