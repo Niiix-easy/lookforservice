@@ -13,7 +13,7 @@ const InstallBanner = () => {
   if (isStandalone || dismissed) return null;
 
   const dismiss = () => {
-    sessionStorage.setItem('install-banner-dismissed', '1');
+    localStorage.setItem('install-banner-dismissed', String(Date.now()));
     setDismissed(true);
   };
 
