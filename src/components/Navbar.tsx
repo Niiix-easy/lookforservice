@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
-import { supabase } from '@/integrations/supabase/client';
+import { useUnreadNotifications } from '@/hooks/useUnreadNotifications';
+import logo from '@/assets/logo.png';
 import logo from '@/assets/logo.png';
 
 const Navbar = () => {
