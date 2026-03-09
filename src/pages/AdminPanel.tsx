@@ -7,7 +7,7 @@ import { AD_FORMATS, DURATIONS, catN, payL, brl, sBadgeData } from '@/lib/consta
 import MobileTabs from '@/components/MobileTabs';
 
 const AdminPanel = () => {
-  const { user, userRole, signOut } = useAuth();
+  const { user, userRole, loading, signOut } = useAuth();
   const { ads, setAds, allUsers, coJobs, coRefs, cfg, setCfg, refreshData } = useApp();
   const [tab, setTab] = useState('overview');
   const [adFilter, setAdFilter] = useState('');
@@ -15,6 +15,7 @@ const AdminPanel = () => {
   const [billingLoading, setBillingLoading] = useState(false);
   const navigate = useNavigate();
 
+  if (loading || (user && userRole === null)) return <div style={{ padding: 40, textAlign: 'center' }}>Carregando…</div>;
   if (!user || userRole !== 'admin') { navigate('/login'); return null; }
 
   const pending = ads.filter(a => a.status === 'pending');
