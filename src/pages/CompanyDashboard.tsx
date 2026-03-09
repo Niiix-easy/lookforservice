@@ -257,6 +257,40 @@ const CompanyDashboard = () => {
                 ))}
             </>
           )}
+          {tab === 'candidates' && (
+            <div>
+              <div className="card-h"><div className="card-t" style={{ margin: 0 }}>⭐ Candidatos interessados</div></div>
+              {cfg.profileVisibility === 'paid' ? (
+                <div className="card" style={{ textAlign: 'center', padding: '40px 20px' }}>
+                  <div style={{ fontSize: 48, marginBottom: 12 }}>🔒</div>
+                  <h3 style={{ fontFamily: 'var(--fd)', fontSize: 18, fontWeight: 700, marginBottom: 8 }}>Recurso pago</h3>
+                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', maxWidth: 400, margin: '0 auto' }}>
+                    A visualização de perfis de candidatos é um recurso pago. Entre em contato com o suporte para ativar.
+                  </p>
+                  <a href={`mailto:${cfg.support}`} className="btn-p" style={{ marginTop: 16, display: 'inline-block' }}>Entrar em contato</a>
+                </div>
+              ) : (
+                <>
+                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', marginBottom: 12 }}>
+                    Veja candidatos que publicaram seus interesses de vaga na plataforma.
+                  </p>
+                  {!candidateInterests.length ? (
+                    <div className="card"><p style={{ fontSize: 13, color: 'hsl(var(--ink3))' }}>Nenhum candidato publicou interesses ainda.</p></div>
+                  ) : candidateInterests.filter(i => i.status === 'active').map(i => (
+                    <div key={i.id} className="li">
+                      <div>
+                        <div className="li-t">{catN(i.cat)}</div>
+                        <div className="li-s">{i.city} · {payL(i.pt)} {brl(i.pv)}</div>
+                        {i.desc && <div className="li-s" style={{ marginTop: 4 }}>{i.desc}</div>}
+                        <div className="li-s" style={{ fontSize: 11, marginTop: 4 }}>Publicado: {new Date(i.created).toLocaleDateString('pt-BR')}</div>
+                      </div>
+                      <span className="badge b-green">Disponível</span>
+                    </div>
+                  ))}
+                </>
+              )}
+            </div>
+          )}
           {tab === 'referrals' && (
             <>
               <div className="card-h"><div className="card-t" style={{ margin: 0 }}>Encaminhamentos recebidos</div></div>
