@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useApp } from '@/contexts/AppContext';
+import { supabase } from '@/integrations/supabase/client';
 import { MT_CITIES, CATS, catN, payL, brl, sBadgeData } from '@/lib/constants';
 import SidebarAd from '@/components/SidebarAd';
 import MobileTabs from '@/components/MobileTabs';
@@ -92,9 +93,14 @@ const CompanyDashboard = () => {
     setCoJobs(coJobs.filter(j => j.id !== jid));
   };
 
-  const updRef = (rid: string, status: string) => {
+  const updRef = async (rid: string, status: string) => {
     const r = coRefs.find(x => x.id === rid);
     if (!r) return;
+    // Persist to DB
+    await supabase.from('referrals').update({ status }).eq('id', rid);
+    await supabase.from('audit_log').insert({
+      referral_id: rid, old_status: r.status, new_status: status, user_id: user!.id,
+    });
     setCoRefs(coRefs.map(x => x.id === rid ? { ...x, status } : x));
     setCoAudit([...coAudit, { id: 'a_' + Date.now(), rid, old: r.status, nw: status, at: new Date().toISOString() }]);
   };
@@ -181,10 +187,17 @@ const CompanyDashboard = () => {
                   <div className="fg"><label className="fl">Nome</label><input className="fi" value={pName} onChange={e => setPName(e.target.value)} placeholder="Maria RH" /></div>
                   <div className="fg"><label className="fl">WhatsApp</label><input className="fi" value={pWa} onChange={e => setPWa(e.target.value)} placeholder="66999999999" /></div>
                 </div>
-                <button className="btn-p" onClick={() => {
+                <button className="btn-p" onClick={async () => {
                   const cleanWa = pWa.replace(/\D/g, '');
                   if (!pName.trim() || !cleanWa) { setCoAlert({ type: 'a-err', msg: 'Nome e WhatsApp são obrigatórios.' }); return; }
-                  setCoContacts({ ...coContacts, p: { id: 'cp_' + Date.now(), name: pName.trim(), wa: cleanWa } });
+                  // Persist to DB
+                  const existing = coContacts.p;
+                  if (existing?.id && !existing.id.startsWith('cp_')) {
+                    await supabase.from('company_contacts').update({ name: pName.trim(), whatsapp: cleanWa }).eq('id', existing.id);
+                  } else {
+                    await supabase.from('company_contacts').insert({ user_id: user!.id, contact_type: 'primary', name: pName.trim(), whatsapp: cleanWa });
+                  }
+                  setCoContacts({ ...coContacts, p: { id: existing?.id || 'cp_' + Date.now(), name: pName.trim(), wa: cleanWa } });
                   setCoAlert({ type: 'a-ok', msg: '✅ RH principal salvo!' });
                   setTimeout(() => setCoAlert(null), 4000);
                 }}>Salvar RH principal</button>
@@ -195,10 +208,16 @@ const CompanyDashboard = () => {
                   <div className="fg"><label className="fl">Nome</label><input className="fi" value={sName} onChange={e => setSName(e.target.value)} placeholder="João RH" /></div>
                   <div className="fg"><label className="fl">WhatsApp</label><input className="fi" value={sWa} onChange={e => setSWa(e.target.value)} placeholder="66999999999" /></div>
                 </div>
-                <button className="btn-sm" onClick={() => {
+                <button className="btn-sm" onClick={async () => {
                   const cleanWa = sWa.replace(/\D/g, '');
                   if (!sName.trim() && !cleanWa) { setCoContacts({ ...coContacts, s: null }); return; }
-                  setCoContacts({ ...coContacts, s: { id: 'cs_' + Date.now(), name: sName.trim(), wa: cleanWa } });
+                  const existing = coContacts.s;
+                  if (existing?.id && !existing.id.startsWith('cs_')) {
+                    await supabase.from('company_contacts').update({ name: sName.trim(), whatsapp: cleanWa }).eq('id', existing.id);
+                  } else {
+                    await supabase.from('company_contacts').insert({ user_id: user!.id, contact_type: 'secondary', name: sName.trim(), whatsapp: cleanWa });
+                  }
+                  setCoContacts({ ...coContacts, s: { id: existing?.id || 'cs_' + Date.now(), name: sName.trim(), wa: cleanWa } });
                   setCoAlert({ type: 'a-ok', msg: '✅ RH alternativo salvo!' });
                 }}>Salvar alternativo</button>
               </div>
