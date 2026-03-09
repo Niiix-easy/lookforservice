@@ -4,12 +4,16 @@ import { usePWAInstall } from '@/hooks/usePWAInstall';
 
 const InstallBanner = () => {
   const { canInstall, install, isStandalone } = usePWAInstall();
-  const [dismissed, setDismissed] = useState(() => sessionStorage.getItem('install-banner-dismissed') === '1');
+  const [dismissed, setDismissed] = useState(() => {
+    const ts = localStorage.getItem('install-banner-dismissed');
+    if (!ts) return false;
+    return Date.now() - Number(ts) < 24 * 60 * 60 * 1000;
+  });
 
   if (isStandalone || dismissed) return null;
 
   const dismiss = () => {
-    sessionStorage.setItem('install-banner-dismissed', '1');
+    localStorage.setItem('install-banner-dismissed', String(Date.now()));
     setDismissed(true);
   };
 
