@@ -3,15 +3,35 @@ import { useAuth } from '@/contexts/AuthContext';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { supabase } from '@/integrations/supabase/client';
 
+interface NotifPrefs {
+  new_jobs: boolean;
+  job_updates: boolean;
+  referral_status: boolean;
+  new_referrals: boolean;
+}
+
+const defaultPrefs: NotifPrefs = {
+  new_jobs: true,
+  job_updates: true,
+  referral_status: true,
+  new_referrals: true,
+};
+
 const NotificationSettings = () => {
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
   const { permission, isSubscribed, subscribe, loading } = usePushNotifications();
   const [notifications, setNotifications] = useState<any[]>([]);
   const [loadingNotifs, setLoadingNotifs] = useState(true);
+  const [prefs, setPrefs] = useState<NotifPrefs>(defaultPrefs);
+  const [prefsLoading, setPrefsLoading] = useState(true);
+  const [prefsSaving, setPrefsSaving] = useState(false);
+
+  const isCompany = profile?.profile_type === 'company';
 
   useEffect(() => {
     if (!user) return;
     fetchNotifications();
+    fetchPrefs();
   }, [user]);
 
   const fetchNotifications = async () => {
@@ -24,6 +44,39 @@ const NotificationSettings = () => {
       .limit(20);
     setNotifications(data || []);
     setLoadingNotifs(false);
+  };
+
+  const fetchPrefs = async () => {
+    setPrefsLoading(true);
+    const { data } = await (supabase as any)
+      .from('notification_preferences')
+      .select('*')
+      .eq('user_id', user!.id)
+      .maybeSingle();
+    if (data) {
+      setPrefs({
+        new_jobs: data.new_jobs,
+        job_updates: data.job_updates,
+        referral_status: data.referral_status,
+        new_referrals: data.new_referrals,
+      });
+    }
+    setPrefsLoading(false);
+  };
+
+  const togglePref = async (key: keyof NotifPrefs) => {
+    const newVal = !prefs[key];
+    const updated = { ...prefs, [key]: newVal };
+    setPrefs(updated);
+    setPrefsSaving(true);
+    await (supabase as any)
+      .from('notification_preferences')
+      .upsert({
+        user_id: user!.id,
+        ...updated,
+        updated_at: new Date().toISOString(),
+      }, { onConflict: 'user_id' });
+    setPrefsSaving(false);
   };
 
   const markAllRead = async () => {
@@ -55,6 +108,17 @@ const NotificationSettings = () => {
   if (!user) return null;
 
   const pushSupported = typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
+
+  const prefItems = isCompany
+    ? [
+        { key: 'new_referrals' as keyof NotifPrefs, icon: '📨', label: 'Novos encaminhamentos', desc: 'Quando um candidato se encaminha para sua vaga' },
+        { key: 'job_updates' as keyof NotifPrefs, icon: '📝', label: 'Atualizações de vagas', desc: 'Mudanças relevantes em vagas do sistema' },
+      ]
+    : [
+        { key: 'new_jobs' as keyof NotifPrefs, icon: '🆕', label: 'Novas vagas', desc: 'Vagas compatíveis com seu perfil e interesses' },
+        { key: 'job_updates' as keyof NotifPrefs, icon: '📝', label: 'Atualizações de vagas', desc: 'Quando uma vaga que você se candidatou é alterada' },
+        { key: 'referral_status' as keyof NotifPrefs, icon: '📋', label: 'Status de encaminhamentos', desc: 'Quando o status da sua candidatura muda' },
+      ];
 
   return (
     <div className="animate-fade-in">
@@ -102,6 +166,59 @@ const NotificationSettings = () => {
             >
               {loading ? 'Ativando...' : '🔔 Ativar notificações'}
             </button>
+          </div>
+        )}
+      </div>
+
+      {/* Granular Preferences */}
+      <div className="card" style={{ marginBottom: 16 }}>
+        <div style={{ fontFamily: 'var(--fd)', fontWeight: 700, fontSize: 16, marginBottom: 12 }}>
+          ⚙️ Preferências de Notificação
+        </div>
+        {prefsLoading ? (
+          <div style={{ padding: 12, color: 'hsl(var(--ink3))', fontSize: 13 }}>Carregando...</div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {prefItems.map((item) => (
+              <div
+                key={item.key}
+                style={{
+                  display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                  padding: '10px 14px', borderRadius: 10,
+                  border: '1px solid hsl(var(--paper3))',
+                  background: prefs[item.key] ? 'hsl(var(--blue) / 0.04)' : 'transparent',
+                  transition: 'all 0.2s',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1 }}>
+                  <span style={{ fontSize: 18 }}>{item.icon}</span>
+                  <div>
+                    <div style={{ fontSize: 14, fontWeight: 600 }}>{item.label}</div>
+                    <div style={{ fontSize: 12, color: 'hsl(var(--ink3))' }}>{item.desc}</div>
+                  </div>
+                </div>
+                <button
+                  onClick={() => togglePref(item.key)}
+                  disabled={prefsSaving}
+                  style={{
+                    width: 44, height: 24, borderRadius: 12, border: 'none',
+                    background: prefs[item.key] ? 'hsl(var(--blue))' : 'hsl(var(--paper3))',
+                    position: 'relative', cursor: 'pointer', transition: 'background 0.2s',
+                    flexShrink: 0,
+                  }}
+                >
+                  <span style={{
+                    position: 'absolute', top: 2, left: prefs[item.key] ? 22 : 2,
+                    width: 20, height: 20, borderRadius: '50%',
+                    background: 'white', transition: 'left 0.2s',
+                    boxShadow: '0 1px 3px rgba(0,0,0,0.2)',
+                  }} />
+                </button>
+              </div>
+            ))}
+            {prefsSaving && (
+              <div style={{ fontSize: 11, color: 'hsl(var(--ink3))', textAlign: 'right' }}>Salvando...</div>
+            )}
           </div>
         )}
       </div>

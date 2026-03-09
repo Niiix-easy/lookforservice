@@ -70,8 +70,24 @@ Deno.serve(async (req) => {
       });
     }
 
+    // Check notification preferences — filter out users who disabled new_jobs
+    const { data: prefs } = await supabase
+      .from('notification_preferences')
+      .select('user_id')
+      .in('user_id', Array.from(targetUsers))
+      .eq('new_jobs', false);
+
+    const disabledUsers = new Set(prefs?.map((p: any) => p.user_id) || []);
+    const filteredUsers = Array.from(targetUsers).filter(u => !disabledUsers.has(u));
+
+    if (filteredUsers.length === 0) {
+      return new Response(JSON.stringify({ notified: 0, reason: 'all opted out' }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     // Create in-app notifications + send push for each user
-    const notifications = Array.from(targetUsers).map((userId) => ({
+    const notifications = filteredUsers.map((userId) => ({
       user_id: userId,
       title: '🆕 Nova vaga na sua área!',
       message: `${job.title} em ${job.city} — ${job.category}`,
@@ -82,7 +98,7 @@ Deno.serve(async (req) => {
 
     // Send push notifications via send-push function
     let pushSent = 0;
-    for (const userId of targetUsers) {
+    for (const userId of filteredUsers) {
       try {
         const { data } = await supabase.functions.invoke('send-push', {
           body: {
@@ -100,7 +116,7 @@ Deno.serve(async (req) => {
     }
 
     return new Response(JSON.stringify({
-      notified: targetUsers.size,
+      notified: filteredUsers.length,
       pushSent,
     }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },

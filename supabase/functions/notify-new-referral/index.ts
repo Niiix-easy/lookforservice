@@ -42,6 +42,19 @@ Deno.serve(async (req) => {
     const name = candidate_name || 'Um candidato';
     const prot = protocol || '';
 
+    // Check if company has new_referrals preference disabled
+    const { data: pref } = await supabase
+      .from('notification_preferences')
+      .select('new_referrals')
+      .eq('user_id', companyUserId)
+      .maybeSingle();
+
+    if (pref && pref.new_referrals === false) {
+      return new Response(JSON.stringify({ notified: false, reason: 'opted out' }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     // Create in-app notification
     await supabase.from('notifications').insert({
       user_id: companyUserId,
