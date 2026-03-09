@@ -97,6 +97,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           maxCats: parseInt(cfgMap['max_categories'] || '3'),
           subscriptionMode: cfgMap['subscription_mode'] || 'free',
           pixKey: cfgMap['pix_key'] || '',
+          profileVisibility: cfgMap['profile_visibility'] || 'free',
         });
       }
     };
