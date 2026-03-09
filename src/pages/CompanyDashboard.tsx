@@ -109,8 +109,9 @@ const CompanyDashboard = () => {
 
   const saveCoProfile = async () => {
     if (!coName.trim() || !coCity) { setAlert({ type: 'a-err', msg: 'Preencha nome e cidade.' }); return; }
-    setCoProfile({ name: coName.trim(), city: coCity, wa: coWa.replace(/\D/g, '') });
-    await saveProfileToDB();
+    const newProfile = { name: coName.trim(), city: coCity, wa: coWa.replace(/\D/g, '') };
+    setCoProfile(newProfile);
+    await saveProfileToDB({ name: newProfile.name, wa: newProfile.wa, city: newProfile.city, pt: 'monthly', pv: 0 });
     setAlert({ type: 'a-ok', msg: '✅ Perfil salvo!' });
     setTimeout(() => setAlert(null), 4000);
   };
