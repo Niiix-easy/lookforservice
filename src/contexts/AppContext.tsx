@@ -25,6 +25,7 @@ export interface Contact { id: string; name: string; wa: string; }
 export interface AuditEntry { id: string; rid: string; old: string; nw: string; at: string; }
 export interface AppConfig {
   support: string; dailyLimit: number; autoApprove: boolean; maxCats: number;
+  subscriptionMode: string; pixKey: string;
 }
 
 interface AppState {
@@ -72,7 +73,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [allUsers, setAllUsers] = useState<any[]>([]);
   const [allJobs, setAllJobs] = useState<Job[]>([]);
   const [allRefs, setAllRefs] = useState<Ref[]>([]);
-  const [cfg, setCfg] = useState<AppConfig>({ support: 'neersoftwarebr@gmail.com', dailyLimit: 3, autoApprove: false, maxCats: 3 });
+  const [cfg, setCfg] = useState<AppConfig>({ support: 'neersoftwarebr@gmail.com', dailyLimit: 3, autoApprove: false, maxCats: 3, subscriptionMode: 'free', pixKey: '' });
   const [selFmt, setSelFmt] = useState<string | null>(null);
   const [selDur, setSelDur] = useState<string | null>(null);
   const [wData, setWData] = useState<any>({});
@@ -90,6 +91,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           dailyLimit: parseInt(cfgMap['daily_limit'] || '3'),
           autoApprove: cfgMap['auto_approve'] === 'true',
           maxCats: parseInt(cfgMap['max_categories'] || '3'),
+          subscriptionMode: cfgMap['subscription_mode'] || 'free',
+          pixKey: cfgMap['pix_key'] || '',
         });
       }
     };

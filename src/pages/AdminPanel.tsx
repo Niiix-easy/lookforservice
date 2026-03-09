@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { supabase } from '@/integrations/supabase/client';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useApp } from '@/contexts/AppContext';
@@ -36,7 +37,24 @@ const AdminPanel = () => {
   const deact = (id: string) => setAds(ads.map(a => a.id === id ? { ...a, status: 'expired' } : a));
   const delAd = (id: string) => { if (confirm('Excluir este anúncio?')) setAds(ads.filter(a => a.id !== id)); };
 
-  const saveConfig = () => {
+  const saveConfig = async () => {
+    // Save all config to platform_config table
+    const configs = [
+      { key: 'support_email', value: cfg.support },
+      { key: 'daily_limit', value: String(cfg.dailyLimit) },
+      { key: 'auto_approve', value: String(cfg.autoApprove) },
+      { key: 'max_categories', value: String(cfg.maxCats) },
+      { key: 'subscription_mode', value: cfg.subscriptionMode },
+      { key: 'pix_key', value: cfg.pixKey },
+    ];
+    for (const c of configs) {
+      const { data } = await supabase.from('platform_config').select('id').eq('key', c.key).maybeSingle();
+      if (data) {
+        await supabase.from('platform_config').update({ value: c.value }).eq('key', c.key);
+      } else {
+        await supabase.from('platform_config').insert({ key: c.key, value: c.value });
+      }
+    }
     setCfgAlert({ type: 'a-ok', msg: '✅ Configurações salvas com sucesso!' });
     setTimeout(() => setCfgAlert(null), 4000);
   };
@@ -188,6 +206,35 @@ const AdminPanel = () => {
                   </div>
                   <div className="fg"><label className="fl">Máx. categorias por candidato</label><input className="fi" type="number" value={cfg.maxCats} onChange={e => setCfg({ ...cfg, maxCats: parseInt(e.target.value) || 3 })} min={1} max={11} /></div>
                 </div>
+                <button className="btn-p" onClick={saveConfig}>Salvar configurações</button>
+              </div>
+              <div className="card">
+                <div className="card-t">💳 Cobrança de Assinatura (PIX)</div>
+                <div className="fgrid">
+                  <div className="fg">
+                    <label className="fl">Modo de cobrança</label>
+                    <select className="fi" value={cfg.subscriptionMode} onChange={e => setCfg({ ...cfg, subscriptionMode: e.target.value })}>
+                      <option value="free">🆓 Grátis (sem cobrança)</option>
+                      <option value="manual">✋ Manual (cobrar individualmente)</option>
+                      <option value="automatic">⚡ Automático (enviar cobrança por e-mail a todos)</option>
+                    </select>
+                  </div>
+                  {cfg.subscriptionMode !== 'free' && (
+                    <div className="fg">
+                      <label className="fl">Chave PIX</label>
+                      <input className="fi" placeholder="CPF, CNPJ, e-mail ou chave aleatória" value={cfg.pixKey} onChange={e => setCfg({ ...cfg, pixKey: e.target.value })} />
+                    </div>
+                  )}
+                </div>
+                {cfg.subscriptionMode === 'free' && (
+                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>A plataforma está funcionando no modo gratuito. Nenhuma cobrança será feita.</p>
+                )}
+                {cfg.subscriptionMode === 'manual' && (
+                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>No modo manual, você envia a cobrança PIX individualmente para cada usuário pela aba de Usuários.</p>
+                )}
+                {cfg.subscriptionMode === 'automatic' && (
+                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>No modo automático, todos os usuários receberão um e-mail com a cobrança PIX automaticamente.</p>
+                )}
                 <button className="btn-p" onClick={saveConfig}>Salvar configurações</button>
               </div>
               <div className="card">
