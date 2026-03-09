@@ -122,6 +122,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setAllJobs(mapped);
         if (!user) setCoJobs(mapped);
       }
+      setDataLoading(false);
     };
     loadJobs();
   }, [user]);
