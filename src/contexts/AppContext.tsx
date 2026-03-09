@@ -25,6 +25,7 @@ export interface Contact { id: string; name: string; wa: string; }
 export interface AuditEntry { id: string; rid: string; old: string; nw: string; at: string; }
 export interface AppConfig {
   support: string; dailyLimit: number; autoApprove: boolean; maxCats: number;
+  subscriptionMode: string; pixKey: string;
 }
 
 interface AppState {
