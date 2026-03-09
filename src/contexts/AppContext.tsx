@@ -46,7 +46,7 @@ interface AppState {
   selDur: string | null; setSelDur: (d: string | null) => void;
   wData: any; setWData: (d: any) => void;
   wLogo: string | null; setWLogo: (l: string | null) => void;
-  saveProfileToDB: () => Promise<void>;
+  saveProfileToDB: (overrideProfile?: CProfile, overrideCats?: string[]) => Promise<void>;
   saveJobToDB: (job: any) => Promise<string | null>;
   deleteJobFromDB: (id: string) => Promise<void>;
   createReferralInDB: (ref: any) => Promise<void>;

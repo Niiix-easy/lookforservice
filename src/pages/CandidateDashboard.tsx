@@ -50,8 +50,9 @@ const CandidateDashboard = () => {
     if (!name.trim() || !waClean || !city || isNaN(parseFloat(pv))) { setAlert({ type: 'a-err', msg: 'Preencha todos os campos obrigatórios.' }); return; }
     if (waClean.length < 10 || waClean.length > 11) { setAlert({ type: 'a-err', msg: 'WhatsApp inválido (DDD + número, 10-11 dígitos).' }); return; }
     if (cCats.length === 0) { setAlert({ type: 'a-err', msg: 'Selecione pelo menos 1 categoria.' }); return; }
-    setCProfile({ name: name.trim(), wa: waClean, city, pt, pv: parseFloat(pv) });
-    await saveProfileToDB();
+    const newProfile = { name: name.trim(), wa: waClean, city, pt, pv: parseFloat(pv) };
+    setCProfile(newProfile);
+    await saveProfileToDB(newProfile, cCats);
     setAlert({ type: 'a-ok', msg: '✅ Perfil salvo com sucesso!' });
     setTimeout(() => setAlert(null), 4000);
   };
