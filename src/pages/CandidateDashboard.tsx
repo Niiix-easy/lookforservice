@@ -123,7 +123,7 @@ const CandidateDashboard = () => {
               { id: 'jobs', icon: '🔍', label: 'Vagas' },
               { id: 'interests', icon: '⭐', label: 'Interesses' },
               { id: 'referrals', icon: '📨', label: 'Encaminhamentos' },
-              { id: 'notifications', icon: '🔔', label: 'Notificações' },
+              { id: 'notifications', icon: '🔔', label: 'Notificações', badge: unreadCount || undefined },
             ]}
             active={tab}
             onChange={setTab}

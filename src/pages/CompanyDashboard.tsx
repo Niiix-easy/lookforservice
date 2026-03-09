@@ -167,7 +167,7 @@ const CompanyDashboard = () => {
               { id: 'candidates', icon: '⭐', label: 'Candidatos' },
               { id: 'referrals', icon: '📨', label: 'Encam.' },
               { id: 'audit', icon: '🔍', label: 'Auditoria' },
-              { id: 'notifs', icon: '🔔', label: 'Notificações' },
+              { id: 'notifs', icon: '🔔', label: 'Notificações', badge: unreadCount || undefined },
             ]}
             active={tab}
             onChange={setTab}
