@@ -7,6 +7,7 @@ import { MT_CITIES, CATS, catN, payL, brl, sBadgeData } from '@/lib/constants';
 import SidebarAd from '@/components/SidebarAd';
 import MobileTabs from '@/components/MobileTabs';
 import AvatarUpload from '@/components/AvatarUpload';
+import PullToRefresh from '@/components/PullToRefresh';
 
 const CompanyDashboard = () => {
   const { user, profile, signOut } = useAuth();
@@ -14,7 +15,7 @@ const CompanyDashboard = () => {
     coProfile, setCoProfile, coContacts, setCoContacts,
     coJobs, setCoJobs, coRefs, setCoRefs, coAudit, setCoAudit,
     saveProfileToDB, saveJobToDB, deleteJobFromDB,
-    candidateInterests, cfg,
+    candidateInterests, cfg, refreshData,
   } = useApp();
   const [tab, setTab] = useState('dash');
   const [alert, setAlert] = useState<{ type: string; msg: string } | null>(null);
@@ -138,6 +139,7 @@ const CompanyDashboard = () => {
           <SidebarAd />
         </aside>
         <main className="main">
+          <PullToRefresh onRefresh={refreshData}>
           <MobileTabs
             tabs={[
               { id: 'dash', icon: '📊', label: 'Dashboard' },
@@ -334,6 +336,7 @@ const CompanyDashboard = () => {
             </div>
           )}
           </div>
+          </PullToRefresh>
         </main>
       </div>
       {jfOpen && (

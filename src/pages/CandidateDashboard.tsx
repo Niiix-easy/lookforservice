@@ -7,12 +7,14 @@ import JobModal from '@/components/JobModal';
 import SidebarAd from '@/components/SidebarAd';
 import MobileTabs from '@/components/MobileTabs';
 import AvatarUpload from '@/components/AvatarUpload';
+import PullToRefresh from '@/components/PullToRefresh';
 
 const CandidateDashboard = () => {
   const { user, profile, signOut } = useAuth();
   const {
     cProfile, setCProfile, cCats, setCCats, cRefs, allJobs, cfg, saveProfileToDB,
     candidateInterests, setCandidateInterests, saveInterestToDB, deleteInterestFromDB,
+    refreshData,
   } = useApp();
   const navigate = useNavigate();
   const [tab, setTab] = useState('profile');
@@ -109,6 +111,7 @@ const CandidateDashboard = () => {
           <SidebarAd />
         </aside>
         <main className="main">
+          <PullToRefresh onRefresh={refreshData}>
           <MobileTabs
             tabs={[
               { id: 'profile', icon: '👤', label: 'Perfil' },
@@ -254,6 +257,7 @@ const CandidateDashboard = () => {
             </div>
           )}
           </div>
+          </PullToRefresh>
         </main>
       </div>
       {selectedJob && <JobModal jobId={selectedJob} onClose={() => setSelectedJob(null)} />}
