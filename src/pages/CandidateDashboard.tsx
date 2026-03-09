@@ -119,6 +119,7 @@ const CandidateDashboard = () => {
             active={tab}
             onChange={setTab}
           />
+          <div key={tab} className="mob-content-enter">
           {tab === 'profile' && (
             <div>
               <div className="card-h"><div className="card-t" style={{ margin: 0 }}>Meu perfil</div></div>
