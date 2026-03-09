@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
+import logo from '@/assets/logo.png';
 
 const Navbar = () => {
   const { user, profile, userRole, signOut } = useAuth();
@@ -24,8 +25,7 @@ const Navbar = () => {
     <nav className="nav">
       <div className="nav-in">
         <Link to="/" className="logo" onClick={() => setOpen(false)}>
-          <span className="logo-dot" />
-          Look For Service
+          <img src={logo} alt="Look For Service" style={{ height: 36 }} />
         </Link>
 
         <button className="nav-ham" onClick={() => setOpen(!open)} aria-label="Menu">
