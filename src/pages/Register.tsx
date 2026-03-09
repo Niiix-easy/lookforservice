@@ -37,6 +37,7 @@ const Register = () => {
   return (
     <div className="auth">
       <div className="auth-c">
+        <img src={logo} alt="Look For Service" style={{ height: 70, margin: '0 auto 16px', display: 'block' }} />
         <h2 className="auth-t">Criar conta</h2>
         <p className="auth-s">Escolha seu tipo de acesso</p>
 
