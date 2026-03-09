@@ -58,6 +58,7 @@ const Home = () => {
             <div className="feat"><div className="feat-ico">⚡</div><div className="feat-t">Limite inteligente</div><div className="feat-d">3 encaminhamentos por dia para evitar spam às empresas.</div></div>
           </div>
         </div>
+        <HomeAds />
         <div className="sec">
           <div className="cta-band">
             <div>

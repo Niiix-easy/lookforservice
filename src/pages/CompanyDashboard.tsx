@@ -157,6 +157,11 @@ const CompanyDashboard = () => {
                 <div className="stat"><div className="stat-n">{coRefs.length}</div><div className="stat-l">Encaminhamentos</div></div>
                 <div className="stat green"><div className="stat-n">{todayRefs}</div><div className="stat-l">Hoje</div></div>
               </div>
+              <div style={{ marginBottom: 16 }}>
+                <button className="btn-p" style={{ fontSize: 15, padding: '12px 24px' }} onClick={() => { setTab('jobs'); setTimeout(() => openJobForm(null), 100); }}>
+                  + Publicar nova vaga
+                </button>
+              </div>
               <div className="card">
                 <div className="card-t">Top vagas por encaminhamentos</div>
                 {!Object.keys(cnt).length ? <p style={{ fontSize: 13, color: 'hsl(var(--ink3))' }}>Sem dados ainda.</p> :
