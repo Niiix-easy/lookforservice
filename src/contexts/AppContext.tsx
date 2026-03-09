@@ -155,6 +155,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     };
     loadInterests();
+  }, []);
 
   // Load user-specific data when authenticated
   useEffect(() => {
