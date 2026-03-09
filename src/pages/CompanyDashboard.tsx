@@ -139,6 +139,7 @@ const CompanyDashboard = () => {
           <SidebarAd />
         </aside>
         <main className="main">
+          <PullToRefresh onRefresh={refreshData}>
           <MobileTabs
             tabs={[
               { id: 'dash', icon: '📊', label: 'Dashboard' },
