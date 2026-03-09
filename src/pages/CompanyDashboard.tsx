@@ -92,9 +92,14 @@ const CompanyDashboard = () => {
     setCoJobs(coJobs.filter(j => j.id !== jid));
   };
 
-  const updRef = (rid: string, status: string) => {
+  const updRef = async (rid: string, status: string) => {
     const r = coRefs.find(x => x.id === rid);
     if (!r) return;
+    // Persist to DB
+    await supabase.from('referrals').update({ status }).eq('id', rid);
+    await supabase.from('audit_log').insert({
+      referral_id: rid, old_status: r.status, new_status: status, user_id: user!.id,
+    });
     setCoRefs(coRefs.map(x => x.id === rid ? { ...x, status } : x));
     setCoAudit([...coAudit, { id: 'a_' + Date.now(), rid, old: r.status, nw: status, at: new Date().toISOString() }]);
   };
