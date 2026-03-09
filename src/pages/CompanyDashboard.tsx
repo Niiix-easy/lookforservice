@@ -170,6 +170,7 @@ const CompanyDashboard = () => {
             <div className="card">
               <div className="card-t">Perfil da empresa</div>
               {alert && <div className={`alert ${alert.type}`}>{alert.msg}</div>}
+              <AvatarUpload userId={user!.id} currentUrl={avatarUrl} onUploaded={setAvatarUrl} />
               <div className="fgrid">
                 <div className="fg fc"><label className="fl">Nome da empresa *</label><input className="fi" value={coName} onChange={e => setCoName(e.target.value)} placeholder="Empresa Ltda." /></div>
                 <div className="fg"><label className="fl">WhatsApp</label><input className="fi" value={coWa} onChange={e => setCoWa(e.target.value)} placeholder="66999999999" /></div>
