@@ -321,7 +321,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       candidate_id: user.id, job_id: ref.jid, rh_name: ref.rh,
       rh_whatsapp: ref.wa, protocol: ref.prot, status: 'sent',
     });
-  }, [user]);
+    // Notify the company owner via push + in-app
+    supabase.functions.invoke('notify-new-referral', {
+      body: {
+        job_id: ref.jid,
+        candidate_name: cProfile?.name || 'Um candidato',
+        protocol: ref.prot,
+      },
+    }).catch(console.error);
+  }, [user, cProfile]);
 
   const submitAdToDB = useCallback(async (ad: any) => {
     await supabase.from('ads').insert({

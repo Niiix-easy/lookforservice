@@ -322,6 +322,7 @@ const CompanyDashboard = () => {
                 })}
             </>
           )}
+          {tab === 'notifs' && <NotificationSettings />}
           {tab === 'audit' && (
             <div className="card">
               <div className="card-t">Auditoria de alterações de status</div>
