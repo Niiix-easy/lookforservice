@@ -11,7 +11,7 @@ const Navbar = () => {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const { canInstall, install, isStandalone } = usePWAInstall();
-  const [unreadCount, setUnreadCount] = useState(0);
+  const unreadCount = useUnreadNotifications(user?.id);
 
   const isAdmin = userRole === 'admin';
   const profileType = profile?.profile_type || 'candidate';
