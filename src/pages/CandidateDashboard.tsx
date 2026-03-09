@@ -7,6 +7,7 @@ import JobModal from '@/components/JobModal';
 import SidebarAd from '@/components/SidebarAd';
 import MobileTabs from '@/components/MobileTabs';
 import AvatarUpload from '@/components/AvatarUpload';
+import PullToRefresh from '@/components/PullToRefresh';
 
 const CandidateDashboard = () => {
   const { user, profile, signOut } = useAuth();
