@@ -46,7 +46,7 @@ interface AppState {
   selDur: string | null; setSelDur: (d: string | null) => void;
   wData: any; setWData: (d: any) => void;
   wLogo: string | null; setWLogo: (l: string | null) => void;
-  saveProfileToDB: () => Promise<void>;
+  saveProfileToDB: (overrideProfile?: CProfile, overrideCats?: string[]) => Promise<void>;
   saveJobToDB: (job: any) => Promise<string | null>;
   deleteJobFromDB: (id: string) => Promise<void>;
   createReferralInDB: (ref: any) => Promise<void>;
@@ -247,11 +247,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     loadUserData();
   }, [user, profile, userRole]);
 
-  const saveProfileToDB = useCallback(async () => {
-    if (!user || !cProfile) return;
+  const saveProfileToDB = useCallback(async (overrideProfile?: CProfile, overrideCats?: string[]) => {
+    if (!user) return;
+    const p = overrideProfile || cProfile;
+    const cats = overrideCats || cCats;
+    if (!p) return;
     await supabase.from('profiles').update({
-      name: cProfile.name, whatsapp: cProfile.wa, city: cProfile.city,
-      pay_type: cProfile.pt, pay_value: cProfile.pv, categories: cCats,
+      name: p.name, whatsapp: p.wa, city: p.city,
+      pay_type: p.pt, pay_value: p.pv, categories: cats,
     }).eq('user_id', user.id);
   }, [user, cProfile, cCats]);
 
