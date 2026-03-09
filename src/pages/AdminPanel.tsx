@@ -209,6 +209,35 @@ const AdminPanel = () => {
                 <button className="btn-p" onClick={saveConfig}>Salvar configurações</button>
               </div>
               <div className="card">
+                <div className="card-t">💳 Cobrança de Assinatura (PIX)</div>
+                <div className="fgrid">
+                  <div className="fg">
+                    <label className="fl">Modo de cobrança</label>
+                    <select className="fi" value={cfg.subscriptionMode} onChange={e => setCfg({ ...cfg, subscriptionMode: e.target.value })}>
+                      <option value="free">🆓 Grátis (sem cobrança)</option>
+                      <option value="manual">✋ Manual (cobrar individualmente)</option>
+                      <option value="automatic">⚡ Automático (enviar cobrança por e-mail a todos)</option>
+                    </select>
+                  </div>
+                  {cfg.subscriptionMode !== 'free' && (
+                    <div className="fg">
+                      <label className="fl">Chave PIX</label>
+                      <input className="fi" placeholder="CPF, CNPJ, e-mail ou chave aleatória" value={cfg.pixKey} onChange={e => setCfg({ ...cfg, pixKey: e.target.value })} />
+                    </div>
+                  )}
+                </div>
+                {cfg.subscriptionMode === 'free' && (
+                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>A plataforma está funcionando no modo gratuito. Nenhuma cobrança será feita.</p>
+                )}
+                {cfg.subscriptionMode === 'manual' && (
+                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>No modo manual, você envia a cobrança PIX individualmente para cada usuário pela aba de Usuários.</p>
+                )}
+                {cfg.subscriptionMode === 'automatic' && (
+                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>No modo automático, todos os usuários receberão um e-mail com a cobrança PIX automaticamente.</p>
+                )}
+                <button className="btn-p" onClick={saveConfig}>Salvar configurações</button>
+              </div>
+              <div className="card">
                 <div className="card-t">📊 Tabela de preços de anúncios</div>
                 <div style={{ overflowX: 'auto' }}>
                   <table className="tbl" style={{ fontSize: 11, minWidth: 700 }}>
