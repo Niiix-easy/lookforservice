@@ -33,6 +33,7 @@ export interface AppConfig {
 }
 
 interface AppState {
+  dataLoading: boolean;
   cProfile: CProfile | null; setCProfile: (p: CProfile | null) => void;
   cCats: string[]; setCCats: (c: string[]) => void;
   cRefs: Ref[]; setCRefs: (r: Ref[]) => void;
