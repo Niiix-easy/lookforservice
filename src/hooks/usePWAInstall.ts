@@ -4,8 +4,10 @@ let deferredPrompt: any = null;
 
 export const usePWAInstall = () => {
   const [canInstall, setCanInstall] = useState(false);
+  const isStandalone = typeof window !== 'undefined' && window.matchMedia('(display-mode: standalone)').matches;
 
   useEffect(() => {
+    if (isStandalone) return;
     const handler = (e: Event) => {
       e.preventDefault();
       deferredPrompt = e;
