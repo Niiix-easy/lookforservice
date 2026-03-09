@@ -79,6 +79,10 @@ const CompanyDashboard = () => {
     const newId = await saveJobToDB(jobData);
     if (editJobId) {
       setCoJobs(coJobs.map(j => j.id === editJobId ? { ...j, ...jobData } : j));
+      // Notify candidates about the job update
+      supabase.functions.invoke('notify-job-update', {
+        body: { job_id: editJobId, changes: 'dados da vaga atualizados' },
+      }).catch(console.error);
     } else if (newId) {
       setCoJobs([...coJobs, { ...jobData, id: newId }]);
     }
