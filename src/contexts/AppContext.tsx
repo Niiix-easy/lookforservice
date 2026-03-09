@@ -45,6 +45,7 @@ interface AppState {
   coAudit: AuditEntry[]; setCoAudit: (a: AuditEntry[]) => void;
   ads: Ad[]; setAds: (a: Ad[]) => void;
   allUsers: any[]; allJobs: Job[]; allRefs: Ref[];
+  candidateInterests: CandidateInterest[]; setCandidateInterests: (i: CandidateInterest[]) => void;
   cfg: AppConfig; setCfg: (c: AppConfig) => void;
   selFmt: string | null; setSelFmt: (f: string | null) => void;
   selDur: string | null; setSelDur: (d: string | null) => void;
@@ -55,6 +56,8 @@ interface AppState {
   deleteJobFromDB: (id: string) => Promise<void>;
   createReferralInDB: (ref: any) => Promise<void>;
   submitAdToDB: (ad: any) => Promise<void>;
+  saveInterestToDB: (interest: any) => Promise<string | null>;
+  deleteInterestFromDB: (id: string) => Promise<void>;
   refreshData: () => Promise<void>;
 }
 
