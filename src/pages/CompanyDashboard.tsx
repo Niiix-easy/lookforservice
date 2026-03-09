@@ -208,10 +208,16 @@ const CompanyDashboard = () => {
                   <div className="fg"><label className="fl">Nome</label><input className="fi" value={sName} onChange={e => setSName(e.target.value)} placeholder="João RH" /></div>
                   <div className="fg"><label className="fl">WhatsApp</label><input className="fi" value={sWa} onChange={e => setSWa(e.target.value)} placeholder="66999999999" /></div>
                 </div>
-                <button className="btn-sm" onClick={() => {
+                <button className="btn-sm" onClick={async () => {
                   const cleanWa = sWa.replace(/\D/g, '');
                   if (!sName.trim() && !cleanWa) { setCoContacts({ ...coContacts, s: null }); return; }
-                  setCoContacts({ ...coContacts, s: { id: 'cs_' + Date.now(), name: sName.trim(), wa: cleanWa } });
+                  const existing = coContacts.s;
+                  if (existing?.id && !existing.id.startsWith('cs_')) {
+                    await supabase.from('company_contacts').update({ name: sName.trim(), whatsapp: cleanWa }).eq('id', existing.id);
+                  } else {
+                    await supabase.from('company_contacts').insert({ user_id: user!.id, contact_type: 'secondary', name: sName.trim(), whatsapp: cleanWa });
+                  }
+                  setCoContacts({ ...coContacts, s: { id: existing?.id || 'cs_' + Date.now(), name: sName.trim(), wa: cleanWa } });
                   setCoAlert({ type: 'a-ok', msg: '✅ RH alternativo salvo!' });
                 }}>Salvar alternativo</button>
               </div>
