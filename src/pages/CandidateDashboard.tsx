@@ -106,6 +106,7 @@ const CandidateDashboard = () => {
             <button className={`sb-item ${tab === 'jobs' ? 'on' : ''}`} onClick={() => setTab('jobs')}><span className="sb-icon">🔍</span>Buscar Vagas</button>
             <button className={`sb-item ${tab === 'interests' ? 'on' : ''}`} onClick={() => setTab('interests')}><span className="sb-icon">⭐</span>Meus Interesses</button>
             <button className={`sb-item ${tab === 'referrals' ? 'on' : ''}`} onClick={() => setTab('referrals')}><span className="sb-icon">📨</span>Encaminhamentos</button>
+            <button className={`sb-item ${tab === 'notifications' ? 'on' : ''}`} onClick={() => setTab('notifications')}><span className="sb-icon">🔔</span>Notificações</button>
             <div className="sb-div" />
             <Link to="/anunciar" className="sb-item"><span className="sb-icon">📣</span>Anunciar</Link>
             <button className="sb-item" onClick={async () => { await signOut(); navigate('/'); }}><span className="sb-icon">🚪</span>Sair</button>
