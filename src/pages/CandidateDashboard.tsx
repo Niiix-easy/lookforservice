@@ -29,6 +29,7 @@ const CandidateDashboard = () => {
   const [pv, setPv] = useState(cProfile?.pv?.toString() || '');
   const [selectedJob, setSelectedJob] = useState<string | null>(null);
   const [avatarUrl, setAvatarUrl] = useState((profile as any)?.avatar_url || '');
+  const unreadCount = useUnreadNotifications(user?.id);
 
   // Interest form state
   const [intOpen, setIntOpen] = useState(false);

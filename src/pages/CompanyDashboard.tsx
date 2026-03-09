@@ -41,6 +41,7 @@ const CompanyDashboard = () => {
   const [sWa, setSWa] = useState(coContacts.s?.wa || '');
   const [coAlert, setCoAlert] = useState<{ type: string; msg: string } | null>(null);
   const [avatarUrl, setAvatarUrl] = useState((profile as any)?.avatar_url || '');
+  const unreadCount = useUnreadNotifications(user?.id);
 
   if (!user) { navigate('/login'); return null; }
   if (profile?.blocked) {
