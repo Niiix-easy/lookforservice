@@ -91,6 +91,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           dailyLimit: parseInt(cfgMap['daily_limit'] || '3'),
           autoApprove: cfgMap['auto_approve'] === 'true',
           maxCats: parseInt(cfgMap['max_categories'] || '3'),
+          subscriptionMode: cfgMap['subscription_mode'] || 'free',
+          pixKey: cfgMap['pix_key'] || '',
         });
       }
     };
