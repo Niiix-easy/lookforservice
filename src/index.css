@@ -58,7 +58,7 @@ html { font-size: 16px; scroll-behavior: smooth; }
 body { font-family: var(--fb); background: hsl(var(--paper)); color: hsl(var(--ink)); min-height: 100vh; -webkit-font-smoothing: antialiased; }
 
 /* NAV */
-.nav { position: sticky; top: 0; z-index: 100; height: 64px; background: hsla(40,11%,95%,.94); backdrop-filter: blur(16px); border-bottom: 1px solid hsl(var(--paper3)); }
+.nav { position: sticky; top: 0; z-index: 100; height: 64px; background: hsla(40,11%,95%,.94); backdrop-filter: blur(16px); border-bottom: 1px solid hsl(var(--paper3)); overflow: visible; }
 .nav-in { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .logo { font-family: var(--fd); font-weight: 800; font-size: 18px; letter-spacing: -0.5px; color: hsl(var(--ink)); cursor: pointer; display: flex; align-items: center; gap: 7px; border: none; background: none; text-decoration: none; }
 .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: hsl(var(--blue)); flex-shrink: 0; }
