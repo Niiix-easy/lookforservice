@@ -151,6 +151,7 @@ const CompanyDashboard = () => {
             active={tab}
             onChange={setTab}
           />
+          <div key={tab} className="mob-content-enter">
           {tab === 'dash' && (
             <>
               <div className="stats">
@@ -332,6 +333,7 @@ const CompanyDashboard = () => {
                 })}
             </div>
           )}
+          </div>
         </main>
       </div>
       {jfOpen && (
