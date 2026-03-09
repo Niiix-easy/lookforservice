@@ -231,7 +231,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const { data: profiles } = await supabase.from('profiles').select('*');
         if (profiles) {
           setAllUsers(profiles.map(p => ({
-            id: p.id, email: p.user_id, role: p.profile_type, created: p.created_at.slice(0, 10), name: p.name,
+            id: p.id, uid: p.user_id, email: (p as any).email || p.user_id, role: p.profile_type, created: p.created_at.slice(0, 10), name: p.name,
             blocked: (p as any).blocked || false,
           })));
         }
