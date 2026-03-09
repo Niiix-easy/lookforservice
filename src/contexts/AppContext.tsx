@@ -229,9 +229,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           setAllRefs(mapped);
         }
         const { data: profiles } = await supabase.from('profiles').select('*');
+        const { data: roles } = await supabase.from('user_roles').select('*');
         if (profiles) {
+          const roleMap: Record<string, string> = {};
+          roles?.forEach(r => { roleMap[r.user_id] = r.role; });
           setAllUsers(profiles.map(p => ({
-            id: p.id, uid: p.user_id, email: (p as any).email || p.user_id, role: p.profile_type, created: p.created_at.slice(0, 10), name: p.name,
+            id: p.id, uid: p.user_id, email: (p as any).email || p.user_id, 
+            role: roleMap[p.user_id] || p.profile_type,
+            profileType: p.profile_type,
+            created: p.created_at.slice(0, 10), name: p.name,
             blocked: (p as any).blocked || false,
           })));
         }
