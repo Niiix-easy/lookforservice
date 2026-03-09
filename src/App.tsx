@@ -55,6 +55,7 @@ const App = () => (
                 <Route path="/anunciar" element={<Advertise />} />
                 <Route path="/criar-anuncio" element={<AdWizard />} />
                 <Route path="/admin" element={<AdminPanel />} />
+                <Route path="/instalar" element={<Install />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
