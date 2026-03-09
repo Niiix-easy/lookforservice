@@ -262,6 +262,7 @@ const CandidateDashboard = () => {
               })}
             </div>
           )}
+          {tab === 'notifications' && <NotificationSettings />}
           </div>
           </PullToRefresh>
         </main>
