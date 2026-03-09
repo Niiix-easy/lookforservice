@@ -257,6 +257,7 @@ const CandidateDashboard = () => {
             </div>
           )}
           </div>
+          </PullToRefresh>
         </main>
       </div>
       {selectedJob && <JobModal jobId={selectedJob} onClose={() => setSelectedJob(null)} />}
