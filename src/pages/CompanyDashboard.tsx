@@ -336,6 +336,7 @@ const CompanyDashboard = () => {
             </div>
           )}
           </div>
+          </PullToRefresh>
         </main>
       </div>
       {jfOpen && (
