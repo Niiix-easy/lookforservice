@@ -23,9 +23,13 @@ export interface CProfile {
 export interface CoProfile { name: string; city: string; wa: string; }
 export interface Contact { id: string; name: string; wa: string; }
 export interface AuditEntry { id: string; rid: string; old: string; nw: string; at: string; }
+export interface CandidateInterest {
+  id: string; uid: string; cat: string; city: string; desc: string;
+  pt: string; pv: number; status: string; created: string; userName?: string;
+}
 export interface AppConfig {
   support: string; dailyLimit: number; autoApprove: boolean; maxCats: number;
-  subscriptionMode: string; pixKey: string;
+  subscriptionMode: string; pixKey: string; profileVisibility: string;
 }
 
 interface AppState {
