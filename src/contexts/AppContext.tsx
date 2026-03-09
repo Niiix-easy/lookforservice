@@ -142,6 +142,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     loadAds();
   }, [user]);
 
+  // Load candidate interests for public listing
+  useEffect(() => {
+    const loadInterests = async () => {
+      const { data } = await supabase.from('candidate_interests').select('*').eq('status', 'active');
+      if (data) {
+        setCandidateInterests((data as any[]).map(i => ({
+          id: i.id, uid: i.user_id, cat: i.category, city: i.city,
+          desc: i.description || '', pt: i.pay_type, pv: Number(i.pay_value),
+          status: i.status, created: i.created_at,
+        })));
+      }
+    };
+    loadInterests();
+
   // Load user-specific data when authenticated
   useEffect(() => {
     if (!user || !profile) return;
