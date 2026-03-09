@@ -8,6 +8,7 @@ interface NotifPrefs {
   job_updates: boolean;
   referral_status: boolean;
   new_referrals: boolean;
+  sound_enabled: boolean;
 }
 
 const defaultPrefs: NotifPrefs = {
@@ -15,6 +16,7 @@ const defaultPrefs: NotifPrefs = {
   job_updates: true,
   referral_status: true,
   new_referrals: true,
+  sound_enabled: true,
 };
 
 const NotificationSettings = () => {
@@ -59,6 +61,7 @@ const NotificationSettings = () => {
         job_updates: data.job_updates,
         referral_status: data.referral_status,
         new_referrals: data.new_referrals,
+        sound_enabled: data.sound_enabled ?? true,
       });
     }
     setPrefsLoading(false);
@@ -109,16 +112,19 @@ const NotificationSettings = () => {
 
   const pushSupported = typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
 
-  const prefItems = isCompany
-    ? [
-        { key: 'new_referrals' as keyof NotifPrefs, icon: '📨', label: 'Novos encaminhamentos', desc: 'Quando um candidato se encaminha para sua vaga' },
-        { key: 'job_updates' as keyof NotifPrefs, icon: '📝', label: 'Atualizações de vagas', desc: 'Mudanças relevantes em vagas do sistema' },
-      ]
-    : [
-        { key: 'new_jobs' as keyof NotifPrefs, icon: '🆕', label: 'Novas vagas', desc: 'Vagas compatíveis com seu perfil e interesses' },
-        { key: 'job_updates' as keyof NotifPrefs, icon: '📝', label: 'Atualizações de vagas', desc: 'Quando uma vaga que você se candidatou é alterada' },
-        { key: 'referral_status' as keyof NotifPrefs, icon: '📋', label: 'Status de encaminhamentos', desc: 'Quando o status da sua candidatura muda' },
-      ];
+  const prefItems = [
+    ...(isCompany
+      ? [
+          { key: 'new_referrals' as keyof NotifPrefs, icon: '📨', label: 'Novos encaminhamentos', desc: 'Quando um candidato se encaminha para sua vaga' },
+          { key: 'job_updates' as keyof NotifPrefs, icon: '📝', label: 'Atualizações de vagas', desc: 'Mudanças relevantes em vagas do sistema' },
+        ]
+      : [
+          { key: 'new_jobs' as keyof NotifPrefs, icon: '🆕', label: 'Novas vagas', desc: 'Vagas compatíveis com seu perfil e interesses' },
+          { key: 'job_updates' as keyof NotifPrefs, icon: '📝', label: 'Atualizações de vagas', desc: 'Quando uma vaga que você se candidatou é alterada' },
+          { key: 'referral_status' as keyof NotifPrefs, icon: '📋', label: 'Status de encaminhamentos', desc: 'Quando o status da sua candidatura muda' },
+        ]),
+    { key: 'sound_enabled' as keyof NotifPrefs, icon: '🔊', label: 'Som de notificação', desc: 'Tocar som e vibrar ao receber novas notificações' },
+  ];
 
   return (
     <div className="animate-fade-in">
