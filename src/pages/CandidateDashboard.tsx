@@ -10,8 +10,16 @@ import MobileTabs from '@/components/MobileTabs';
 const CandidateDashboard = () => {
   const { user, profile, signOut } = useAuth();
   const { cProfile, setCProfile, cCats, setCCats, cRefs, allJobs, cfg, saveProfileToDB } = useApp();
-
   const navigate = useNavigate();
+  const [tab, setTab] = useState('profile');
+  const [alert, setAlert] = useState<{ type: string; msg: string } | null>(null);
+  const [name, setName] = useState(cProfile?.name || '');
+  const [wa, setWa] = useState(cProfile?.wa || '');
+  const [city, setCity] = useState(cProfile?.city || MT_CITIES[0]);
+  const [pt, setPt] = useState(cProfile?.pt || 'monthly');
+  const [pv, setPv] = useState(cProfile?.pv?.toString() || '');
+  const [selectedJob, setSelectedJob] = useState<string | null>(null);
+
   if (!user) { navigate('/login'); return null; }
   if (profile?.blocked) {
     return (
@@ -25,17 +33,6 @@ const CandidateDashboard = () => {
       </div>
     );
   }
-  const [tab, setTab] = useState('profile');
-  const [alert, setAlert] = useState<{ type: string; msg: string } | null>(null);
-  const [name, setName] = useState(cProfile?.name || '');
-  const [wa, setWa] = useState(cProfile?.wa || '');
-  const [city, setCity] = useState(cProfile?.city || MT_CITIES[0]);
-  const [pt, setPt] = useState(cProfile?.pt || 'monthly');
-  const [pv, setPv] = useState(cProfile?.pv?.toString() || '');
-  const [selectedJob, setSelectedJob] = useState<string | null>(null);
-  const navigate = useNavigate();
-
-  if (!user) { navigate('/login'); return null; }
 
   const toggleCat = (id: string) => {
     if (cCats.includes(id)) { setCCats(cCats.filter(x => x !== id)); }
