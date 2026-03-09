@@ -15,7 +15,7 @@ const AdminPanel = () => {
   const [billingLoading, setBillingLoading] = useState(false);
   const navigate = useNavigate();
 
-  if (loading) return <div style={{ padding: 40, textAlign: 'center' }}>Carregando…</div>;
+  if (loading || (user && userRole === null)) return <div style={{ padding: 40, textAlign: 'center' }}>Carregando…</div>;
   if (!user || userRole !== 'admin') { navigate('/login'); return null; }
 
   const pending = ads.filter(a => a.status === 'pending');

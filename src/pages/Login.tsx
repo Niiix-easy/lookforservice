@@ -11,16 +11,17 @@ const Login = () => {
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const { user, profile, userRole, signIn } = useAuth();
+  const { user, profile, userRole, loading, signIn } = useAuth();
   const navigate = useNavigate();
 
-  // Redirect if already logged in
+  // Redirect if already logged in (wait for role to load)
   useEffect(() => {
-    if (!user) return;
+    if (loading || !user) return;
+    if (userRole === null) return; // still loading role
     if (userRole === 'admin') { navigate('/admin', { replace: true }); return; }
     if (profile?.profile_type === 'company') { navigate('/empresa', { replace: true }); return; }
     if (profile) { navigate('/candidato', { replace: true }); }
-  }, [user, profile, userRole, navigate]);
+  }, [user, profile, userRole, loading, navigate]);
 
   const doLogin = async () => {
     if (!email || !pass) { setError('Preencha e-mail e senha.'); return; }
