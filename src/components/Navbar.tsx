@@ -4,7 +4,6 @@ import { useAuth } from '@/contexts/AuthContext';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 import { useUnreadNotifications } from '@/hooks/useUnreadNotifications';
 import logo from '@/assets/logo.png';
-import logo from '@/assets/logo.png';
 
 const Navbar = () => {
   const { user, profile, userRole, signOut } = useAuth();
