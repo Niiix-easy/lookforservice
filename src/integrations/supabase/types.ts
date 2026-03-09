@@ -222,6 +222,7 @@ export type Database = {
           new_jobs: boolean
           new_referrals: boolean
           referral_status: boolean
+          sound_enabled: boolean
           updated_at: string
           user_id: string
         }
@@ -232,6 +233,7 @@ export type Database = {
           new_jobs?: boolean
           new_referrals?: boolean
           referral_status?: boolean
+          sound_enabled?: boolean
           updated_at?: string
           user_id: string
         }
@@ -242,6 +244,7 @@ export type Database = {
           new_jobs?: boolean
           new_referrals?: boolean
           referral_status?: boolean
+          sound_enabled?: boolean
           updated_at?: string
           user_id?: string
         }
