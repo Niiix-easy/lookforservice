@@ -8,7 +8,9 @@ const HomeAds = () => {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchStart = useRef<number | null>(null);
-  const touchDelta = useRef<number>(0);
+  const [dragOffset, setDragOffset] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
 
   const count = active.length;
 
@@ -22,12 +24,13 @@ const HomeAds = () => {
     setCurrent(c => (c - 1 + count) % count);
   }, [count]);
 
-  // Auto-advance every 5s
   useEffect(() => {
     if (paused || count <= 1) return;
     const id = setInterval(next, 5000);
     return () => clearInterval(id);
   }, [paused, count, next]);
+
+  const getWrapperWidth = () => wrapperRef.current?.offsetWidth || 1;
 
   if (!count) return null;
 
@@ -42,21 +45,22 @@ const HomeAds = () => {
         onMouseLeave={() => setPaused(false)}
         onTouchStart={(e) => {
           touchStart.current = e.touches[0].clientX;
-          touchDelta.current = 0;
+          setDragOffset(0);
           setPaused(true);
         }}
         onTouchMove={(e) => {
           if (touchStart.current !== null) {
-            touchDelta.current = e.touches[0].clientX - touchStart.current;
+            const delta = e.touches[0].clientX - touchStart.current;
+            setDragOffset(delta);
           }
         }}
         onTouchEnd={() => {
-          if (Math.abs(touchDelta.current) > 50) {
-            if (touchDelta.current < 0) next();
+          if (Math.abs(dragOffset) > 50) {
+            if (dragOffset < 0) next();
             else prev();
           }
           touchStart.current = null;
-          touchDelta.current = 0;
+          setDragOffset(0);
           setPaused(false);
         }}
       >
@@ -66,10 +70,14 @@ const HomeAds = () => {
           </button>
         )}
 
-        <div className="ads-track-wrapper">
+        <div className="ads-track-wrapper" ref={wrapperRef}>
           <div
             className="ads-track"
-            style={{ transform: `translateX(-${current * 100}%)` }}
+            ref={trackRef}
+            style={{
+              transform: `translateX(calc(-${current * 100}% + ${dragOffset}px))`,
+              transition: dragOffset !== 0 ? 'none' : 'transform .4s cubic-bezier(.4,0,.2,1)',
+            }}
           >
             {active.map(ad => (
               <a

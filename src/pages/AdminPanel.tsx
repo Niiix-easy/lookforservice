@@ -3,17 +3,29 @@ import { supabase } from '@/integrations/supabase/client';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useApp } from '@/contexts/AppContext';
-import { AD_FORMATS, DURATIONS, catN, payL, brl, sBadgeData } from '@/lib/constants';
+import { AD_FORMATS, DURATIONS, MT_CITIES, CATS, catN, payL, brl, sBadgeData } from '@/lib/constants';
 import MobileTabs from '@/components/MobileTabs';
 
 const AdminPanel = () => {
   const { user, userRole, loading, signOut } = useAuth();
-  const { ads, setAds, allUsers, coJobs, coRefs, cfg, setCfg, refreshData } = useApp();
+  const { ads, setAds, allUsers, coJobs, setCoJobs, coRefs, cfg, setCfg, refreshData, saveJobToDB, deleteJobFromDB } = useApp();
   const [tab, setTab] = useState('overview');
   const [adFilter, setAdFilter] = useState('');
   const [cfgAlert, setCfgAlert] = useState<{ type: string; msg: string } | null>(null);
   const [billingLoading, setBillingLoading] = useState(false);
   const navigate = useNavigate();
+
+  // Job form state
+  const [jfOpen, setJfOpen] = useState(false);
+  const [editJobId, setEditJobId] = useState<string | null>(null);
+  const [jfTitle, setJfTitle] = useState('');
+  const [jfCat, setJfCat] = useState(CATS[0].id);
+  const [jfCity, setJfCity] = useState(MT_CITIES[0]);
+  const [jfType, setJfType] = useState('monthly');
+  const [jfVal, setJfVal] = useState('');
+  const [jfDesc, setJfDesc] = useState('');
+  const [jfCo, setJfCo] = useState('');
+  const [jfAlert, setJfAlert] = useState('');
 
   if (loading || (user && userRole === null)) return <div style={{ padding: 40, textAlign: 'center' }}>Carregando…</div>;
   if (!user || userRole !== 'admin') { navigate('/login'); return null; }
@@ -56,20 +68,15 @@ const AdminPanel = () => {
     const action = currentlyBlocked ? 'desbloquear' : 'bloquear';
     if (!confirm(`Tem certeza que deseja ${action} este usuário?`)) return;
     await supabase.from('profiles').update({ blocked: !currentlyBlocked }).eq('user_id', userId);
-    // Send notification to user
     if (!currentlyBlocked) {
       await supabase.from('notifications').insert({
-        user_id: userId,
-        title: '🚫 Conta bloqueada',
-        message: 'Sua conta foi bloqueada por falta de pagamento. Entre em contato com o suporte.',
-        type: 'warning',
+        user_id: userId, title: '🚫 Conta bloqueada',
+        message: 'Sua conta foi bloqueada por falta de pagamento. Entre em contato com o suporte.', type: 'warning',
       });
     } else {
       await supabase.from('notifications').insert({
-        user_id: userId,
-        title: '✅ Conta desbloqueada',
-        message: 'Sua conta foi desbloqueada. Você pode usar a plataforma normalmente.',
-        type: 'success',
+        user_id: userId, title: '✅ Conta desbloqueada',
+        message: 'Sua conta foi desbloqueada. Você pode usar a plataforma normalmente.', type: 'success',
       });
     }
     await refreshData();
@@ -78,20 +85,14 @@ const AdminPanel = () => {
   };
 
   const sendBillingToAll = async () => {
-    if (!cfg.pixKey) {
-      setCfgAlert({ type: 'a-err', msg: '❌ Configure a chave PIX antes de enviar cobranças.' });
-      setTimeout(() => setCfgAlert(null), 4000);
-      return;
-    }
+    if (!cfg.pixKey) { setCfgAlert({ type: 'a-err', msg: '❌ Configure a chave PIX antes de enviar cobranças.' }); setTimeout(() => setCfgAlert(null), 4000); return; }
     if (!confirm('Enviar notificação de cobrança PIX para TODOS os usuários?')) return;
     setBillingLoading(true);
     try {
-      // Get all non-admin users
       const { data: profiles } = await supabase.from('profiles').select('user_id, name');
       if (profiles) {
         const notifications = profiles.map(p => ({
-          user_id: p.user_id,
-          title: '💳 Cobrança de Assinatura',
+          user_id: p.user_id, title: '💳 Cobrança de Assinatura',
           message: `Olá ${p.name || 'usuário'}! Sua assinatura da plataforma Look For Service está pendente. Realize o pagamento via PIX: ${cfg.pixKey}. Em caso de dúvidas, entre em contato: ${cfg.support}`,
           type: 'billing',
         }));
@@ -106,19 +107,60 @@ const AdminPanel = () => {
   };
 
   const sendBillingToUser = async (userId: string, userName: string) => {
-    if (!cfg.pixKey) {
-      setCfgAlert({ type: 'a-err', msg: '❌ Configure a chave PIX primeiro.' });
-      setTimeout(() => setCfgAlert(null), 3000);
-      return;
-    }
+    if (!cfg.pixKey) { setCfgAlert({ type: 'a-err', msg: '❌ Configure a chave PIX primeiro.' }); setTimeout(() => setCfgAlert(null), 3000); return; }
     await supabase.from('notifications').insert({
-      user_id: userId,
-      title: '💳 Cobrança de Assinatura',
+      user_id: userId, title: '💳 Cobrança de Assinatura',
       message: `Olá ${userName || 'usuário'}! Sua assinatura está pendente. Realize o pagamento via PIX: ${cfg.pixKey}. Contato: ${cfg.support}`,
       type: 'billing',
     });
     setCfgAlert({ type: 'a-ok', msg: `✅ Cobrança enviada para ${userName}!` });
     setTimeout(() => setCfgAlert(null), 3000);
+  };
+
+  // Admin job management
+  const openJobForm = (jid: string | null) => {
+    const j = jid ? coJobs.find(x => x.id === jid) : null;
+    setEditJobId(jid);
+    setJfTitle(j ? j.title : ''); setJfCat(j ? j.cat : CATS[0].id);
+    setJfCity(j ? j.city : MT_CITIES[0]); setJfType(j ? j.pt : 'monthly');
+    setJfVal(j ? String(j.pv) : ''); setJfDesc(j ? j.desc || '' : '');
+    setJfCo(j ? j.co : ''); setJfAlert(''); setJfOpen(true);
+  };
+
+  const saveAdminJob = async () => {
+    if (!jfTitle.trim() || !jfCat || !jfCity || isNaN(parseFloat(jfVal)) || !jfCo.trim()) {
+      setJfAlert('Preencha título, empresa, categoria, cidade e valor.'); return;
+    }
+    const jobData = {
+      id: editJobId, title: jfTitle.trim(), cat: jfCat, city: jfCity,
+      pt: jfType, pv: parseFloat(jfVal), desc: jfDesc.trim() || '',
+      status: 'active', co: jfCo.trim(), uid: user!.id,
+    };
+    const newId = await saveJobToDB(jobData);
+    if (editJobId) {
+      setCoJobs(coJobs.map(j => j.id === editJobId ? { ...j, ...jobData } : j));
+    } else if (newId) {
+      setCoJobs([...coJobs, { ...jobData, id: newId }]);
+    }
+    setJfOpen(false);
+    setCfgAlert({ type: 'a-ok', msg: editJobId ? '✅ Vaga atualizada!' : '✅ Vaga criada!' });
+    setTimeout(() => setCfgAlert(null), 3000);
+  };
+
+  const delJob = async (jid: string) => {
+    if (!confirm('Excluir esta vaga permanentemente?')) return;
+    await deleteJobFromDB(jid);
+    setCoJobs(coJobs.filter(j => j.id !== jid));
+    setCfgAlert({ type: 'a-ok', msg: '✅ Vaga excluída!' });
+    setTimeout(() => setCfgAlert(null), 3000);
+  };
+
+  const toggleJob = async (jid: string) => {
+    const j = coJobs.find(x => x.id === jid);
+    if (!j) return;
+    const newStatus = j.status === 'active' ? 'paused' : 'active';
+    await saveJobToDB({ ...j, status: newStatus });
+    setCoJobs(coJobs.map(x => x.id === jid ? { ...x, status: newStatus } : x));
   };
 
   const saveConfig = async () => {
@@ -129,6 +171,7 @@ const AdminPanel = () => {
       { key: 'max_categories', value: String(cfg.maxCats) },
       { key: 'subscription_mode', value: cfg.subscriptionMode },
       { key: 'pix_key', value: cfg.pixKey },
+      { key: 'profile_visibility', value: cfg.profileVisibility || 'free' },
     ];
     for (const c of configs) {
       const { data } = await supabase.from('platform_config').select('id').eq('key', c.key).maybeSingle();
@@ -261,16 +304,11 @@ const AdminPanel = () => {
                       <td style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                         {u.role !== 'admin' && (
                           <>
-                            <button
-                              className={`btn-sm ${u.blocked ? 'ok' : 'del'}`}
-                              onClick={() => toggleBlock(u.uid, u.blocked)}
-                            >
+                            <button className={`btn-sm ${u.blocked ? 'ok' : 'del'}`} onClick={() => toggleBlock(u.uid, u.blocked)}>
                               {u.blocked ? '✅ Desbloquear' : '🚫 Bloquear'}
                             </button>
                             {cfg.subscriptionMode === 'manual' && (
-                              <button className="btn-sm" onClick={() => sendBillingToUser(u.uid, u.name)}>
-                                💳 Cobrar
-                              </button>
+                              <button className="btn-sm" onClick={() => sendBillingToUser(u.uid, u.name)}>💳 Cobrar</button>
                             )}
                           </>
                         )}
@@ -283,15 +321,27 @@ const AdminPanel = () => {
           )}
 
           {tab === 'jobs' && (
-            <div className="card">
-              <div className="card-t">Todas as vagas</div>
-              {coJobs.map(j => (
-                <div key={j.id} className="li">
-                  <div><div className="li-t">{j.title}</div><div className="li-s">{j.city} · {catN(j.cat)} · {payL(j.pt)} {brl(j.pv)}</div></div>
-                  {j.status === 'active' ? <span className="badge b-green">Ativa</span> : <span className="badge b-amber">Pausada</span>}
-                </div>
-              ))}
-            </div>
+            <>
+              <div className="card-h">
+                <div className="card-t" style={{ margin: 0 }}>Todas as vagas</div>
+                <button className="btn-p" style={{ fontSize: 14, padding: '9px 16px' }} onClick={() => openJobForm(null)}>+ Nova vaga</button>
+              </div>
+              {!coJobs.length ? <div className="card"><p style={{ fontSize: 13, color: 'hsl(var(--ink3))' }}>Nenhuma vaga cadastrada.</p></div> :
+                coJobs.map(j => (
+                  <div key={j.id} className="li">
+                    <div>
+                      <div className="li-t">{j.title}</div>
+                      <div className="li-s">{j.co} · {j.city} · {catN(j.cat)} · {payL(j.pt)} {brl(j.pv)}</div>
+                      <div style={{ marginTop: 5 }}>{j.status === 'active' ? <span className="badge b-green">Ativa</span> : <span className="badge b-amber">Pausada</span>}</div>
+                    </div>
+                    <div className="li-acts">
+                      <button className="btn-sm" onClick={() => openJobForm(j.id)}>✏️ Editar</button>
+                      <button className="btn-sm" onClick={() => toggleJob(j.id)}>{j.status === 'active' ? '⏸ Pausar' : '▶ Ativar'}</button>
+                      <button className="btn-sm del" onClick={() => delJob(j.id)}>🗑 Excluir</button>
+                    </div>
+                  </div>
+                ))}
+            </>
           )}
 
           {tab === 'refs' && (
@@ -330,17 +380,13 @@ const AdminPanel = () => {
                     </div>
                   )}
                 </div>
-                {cfg.subscriptionMode === 'free' && (
-                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>A plataforma está no modo gratuito. Nenhuma cobrança será feita.</p>
-                )}
-                {cfg.subscriptionMode === 'manual' && (
-                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>No modo manual, use o botão "💳 Cobrar" na aba Usuários para enviar cobrança individual.</p>
-                )}
+                {cfg.subscriptionMode === 'free' && <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>A plataforma está no modo gratuito.</p>}
+                {cfg.subscriptionMode === 'manual' && <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>Use o botão "💳 Cobrar" na aba Usuários para enviar cobrança individual.</p>}
                 {cfg.subscriptionMode === 'automatic' && (
                   <div>
-                    <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>No modo automático, envie notificação de cobrança para todos os usuários de uma vez.</p>
+                    <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>Envie notificação de cobrança para todos de uma vez.</p>
                     <button className="btn-p" onClick={sendBillingToAll} disabled={billingLoading} style={{ marginTop: 8 }}>
-                      {billingLoading ? '⏳ Enviando...' : '📨 Enviar cobrança para todos os usuários'}
+                      {billingLoading ? '⏳ Enviando...' : '📨 Enviar cobrança para todos'}
                     </button>
                   </div>
                 )}
@@ -349,17 +395,11 @@ const AdminPanel = () => {
               <div className="card">
                 <div className="card-t">🚫 Bloqueio por inadimplência</div>
                 <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>
-                  Usuários bloqueados não conseguem acessar os painéis da plataforma. Use a aba "Usuários" para bloquear/desbloquear individualmente.
+                  Usuários bloqueados não conseguem acessar os painéis. Use a aba "Usuários" para bloquear/desbloquear.
                 </p>
                 <div className="stats" style={{ gridTemplateColumns: 'repeat(2,1fr)' }}>
-                  <div className="stat green">
-                    <div className="stat-n">{allUsers.filter(u => !u.blocked).length}</div>
-                    <div className="stat-l">Ativos</div>
-                  </div>
-                  <div className="stat" style={{ background: 'hsl(var(--reds))' }}>
-                    <div className="stat-n">{allUsers.filter(u => u.blocked).length}</div>
-                    <div className="stat-l">Bloqueados</div>
-                  </div>
+                  <div className="stat green"><div className="stat-n">{allUsers.filter(u => !u.blocked).length}</div><div className="stat-l">Ativos</div></div>
+                  <div className="stat" style={{ background: 'hsl(var(--reds))' }}><div className="stat-n">{allUsers.filter(u => u.blocked).length}</div><div className="stat-l">Bloqueados</div></div>
                 </div>
               </div>
             </>
@@ -378,6 +418,12 @@ const AdminPanel = () => {
                     </select>
                   </div>
                   <div className="fg"><label className="fl">Máx. categorias por candidato</label><input className="fi" type="number" value={cfg.maxCats} onChange={e => setCfg({ ...cfg, maxCats: parseInt(e.target.value) || 3 })} min={1} max={11} /></div>
+                  <div className="fg"><label className="fl">👁️ Visualização de perfis por empresas</label>
+                    <select className="fi" value={cfg.profileVisibility || 'free'} onChange={e => setCfg({ ...cfg, profileVisibility: e.target.value })}>
+                      <option value="free">🆓 Grátis — empresas veem perfis de candidatos</option>
+                      <option value="paid">💰 Pago — empresas precisam pagar para ver perfis</option>
+                    </select>
+                  </div>
                 </div>
                 <button className="btn-p" onClick={saveConfig}>Salvar configurações</button>
               </div>
@@ -406,6 +452,39 @@ const AdminPanel = () => {
           )}
         </main>
       </div>
+
+      {jfOpen && (
+        <div className="ov open" onClick={e => { if (e.target === e.currentTarget) setJfOpen(false); }}>
+          <div className="modal">
+            <button className="modal-x" onClick={() => setJfOpen(false)}>×</button>
+            <h3 style={{ fontFamily: 'var(--fd)', fontSize: 20, fontWeight: 800, marginBottom: 14 }}>{editJobId ? 'Editar vaga' : 'Nova vaga (Admin)'}</h3>
+            {jfAlert && <div className="alert a-err">{jfAlert}</div>}
+            <div className="fg"><label className="fl">Nome da empresa *</label><input className="fi" value={jfCo} onChange={e => setJfCo(e.target.value)} placeholder="Empresa Ltda." /></div>
+            <div className="fg"><label className="fl">Título *</label><input className="fi" value={jfTitle} onChange={e => setJfTitle(e.target.value)} placeholder="Ex.: Auxiliar de Produção" /></div>
+            <div className="fgrid">
+              <div className="fg"><label className="fl">Categoria *</label>
+                <select className="fi" value={jfCat} onChange={e => setJfCat(e.target.value)}>{CATS.map(c => <option key={c.id} value={c.id}>{c.n}</option>)}</select>
+              </div>
+              <div className="fg"><label className="fl">Cidade *</label>
+                <select className="fi" value={jfCity} onChange={e => setJfCity(e.target.value)}>{MT_CITIES.map(c => <option key={c}>{c}</option>)}</select>
+              </div>
+            </div>
+            <div className="fgrid">
+              <div className="fg"><label className="fl">Tipo pgto</label>
+                <select className="fi" value={jfType} onChange={e => setJfType(e.target.value)}>
+                  <option value="monthly">Mensal</option><option value="daily">Diária</option><option value="hourly">Por hora</option>
+                </select>
+              </div>
+              <div className="fg"><label className="fl">Valor (R$) *</label><input className="fi" type="number" value={jfVal} onChange={e => setJfVal(e.target.value)} step="0.01" /></div>
+            </div>
+            <div className="fg"><label className="fl">Descrição</label><textarea className="fi" rows={3} value={jfDesc} onChange={e => setJfDesc(e.target.value)} placeholder="Detalhes da vaga…" /></div>
+            <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+              <button className="btn-p" onClick={saveAdminJob}>💾 Salvar</button>
+              <button className="btn-s" onClick={() => setJfOpen(false)}>Cancelar</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
