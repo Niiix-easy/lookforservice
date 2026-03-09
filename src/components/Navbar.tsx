@@ -66,10 +66,14 @@ const Navbar = () => {
         <div className={`nav-links ${open ? 'open' : ''}`}>
           <Link to="/vagas" className="nav-link" onClick={() => setOpen(false)}>Vagas</Link>
           <Link to="/anunciar" className="nav-adv" onClick={() => setOpen(false)}>📣 Anunciar</Link>
-          {canInstall && (
+          {canInstall ? (
             <button className="nav-link" onClick={() => { install(); setOpen(false); }} style={{ fontWeight: 600, color: 'hsl(var(--green))' }}>
               📲 Instalar App
             </button>
+          ) : (
+            <Link to="/instalar" className="nav-link" onClick={() => setOpen(false)} style={{ fontWeight: 600, color: 'hsl(var(--green))' }}>
+              📲 Instalar App
+            </Link>
           )}
           {user && (
             <Link to={panelPath} className="nav-link" onClick={() => setOpen(false)}>Painel</Link>
