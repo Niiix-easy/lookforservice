@@ -8,6 +8,7 @@ import SidebarAd from '@/components/SidebarAd';
 import MobileTabs from '@/components/MobileTabs';
 import AvatarUpload from '@/components/AvatarUpload';
 import PullToRefresh from '@/components/PullToRefresh';
+import { SkeletonGrid } from '@/components/SkeletonCard';
 
 const CandidateDashboard = () => {
   const { user, profile, signOut } = useAuth();
