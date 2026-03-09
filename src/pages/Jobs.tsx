@@ -2,9 +2,10 @@ import { useState, useMemo } from 'react';
 import { useApp } from '@/contexts/AppContext';
 import { MT_CITIES, CATS, catN, payL, brl } from '@/lib/constants';
 import JobModal from '@/components/JobModal';
+import { SkeletonGrid } from '@/components/SkeletonCard';
 
 const Jobs = () => {
-  const { allJobs, ads } = useApp();
+  const { allJobs, ads, dataLoading } = useApp();
   const [fCity, setFCity] = useState('');
   const [fCat, setFCat] = useState('');
   const [fType, setFType] = useState('');
