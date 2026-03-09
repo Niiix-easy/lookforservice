@@ -386,6 +386,7 @@ textarea.fi { resize: vertical; }
     position: fixed; top: 0; left: 0; right: 0; bottom: 0;
     height: 100vh; z-index: 9999;
     background: hsl(var(--paper)); backdrop-filter: none;
+    animation: menuFadeIn .25s ease-out;
   }
   .nav.menu-open .nav-in {
     flex-direction: column; justify-content: flex-start; align-items: stretch;
@@ -397,15 +398,31 @@ textarea.fi { resize: vertical; }
     padding: 0; gap: 4px; display: none;
   }
   .nav-links.open { display: flex; flex: 1; }
+  .nav-links.open .nav-link,
+  .nav-links.open .nav-adv,
+  .nav-links.open .nav-btn,
+  .nav-links.open button {
+    animation: menuItemSlide .3s ease-out both;
+  }
+  .nav-links.open > :nth-child(1) { animation-delay: .04s; }
+  .nav-links.open > :nth-child(2) { animation-delay: .08s; }
+  .nav-links.open > :nth-child(3) { animation-delay: .12s; }
+  .nav-links.open > :nth-child(4) { animation-delay: .16s; }
+  .nav-links.open > :nth-child(5) { animation-delay: .20s; }
+  .nav-links.open > :nth-child(6) { animation-delay: .24s; }
+  .nav-links.open > :nth-child(7) { animation-delay: .28s; }
+  .nav-links.open > :nth-child(8) { animation-delay: .32s; }
   .nav-links .nav-link,
   .nav-links .nav-adv,
   .nav-links .nav-btn,
   .nav-links button {
     font-size: 17px; padding: 14px 20px; width: 100%; max-width: 320px;
-    text-align: center; border-radius: 12px;
+    text-align: center; border-radius: 12px; transition: background .15s, transform .15s;
   }
   .nav-links .nav-link:hover,
   .nav-links button:hover { background: hsl(var(--paper2)); }
+  .nav-links .nav-link:active,
+  .nav-links button:active { transform: scale(0.97); }
   .nav-links .nav-btn { margin-top: 8px; }
   .nav-links .nav-adv { margin-bottom: 4px; }
 }
@@ -415,6 +432,8 @@ textarea.fi { resize: vertical; }
 @media(max-width:620px) { .fgrid3 { grid-template-columns: 1fr; } .jgrid { grid-template-columns: 1fr; } .cta-band { flex-direction: column; text-align: center; } .dur-grid { grid-template-columns: repeat(3,1fr); } .inpage { width: 280px; bottom: 10px; right: 10px; } .stats { grid-template-columns: 1fr 1fr; } }
 
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes menuFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes menuItemSlide { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 .page-enter .eyebrow { animation: fadeUp .35s ease both; }
 .page-enter .h1 { animation: fadeUp .35s .05s ease both; }
 .page-enter .h-desc { animation: fadeUp .35s .09s ease both; }
