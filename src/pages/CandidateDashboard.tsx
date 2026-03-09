@@ -20,6 +20,7 @@ const CandidateDashboard = () => {
   const [pt, setPt] = useState(cProfile?.pt || 'monthly');
   const [pv, setPv] = useState(cProfile?.pv?.toString() || '');
   const [selectedJob, setSelectedJob] = useState<string | null>(null);
+  const [avatarUrl, setAvatarUrl] = useState((profile as any)?.avatar_url || '');
 
   if (!user) { navigate('/login'); return null; }
   if (profile?.blocked) {
