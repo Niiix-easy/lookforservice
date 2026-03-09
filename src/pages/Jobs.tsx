@@ -76,28 +76,30 @@ const Jobs = () => {
             <button className="btn-sm" onClick={() => { setFCity(''); setFCat(''); setFType(''); setFQ(''); }}>Limpar</button>
           </div>
         </div>
-        <div className="jgrid">
-          {!filteredJobs.length ? (
-            <p style={{ color: 'hsl(var(--ink3))', gridColumn: '1/-1', padding: '20px 0' }}>Nenhuma vaga encontrada. Tente outros filtros.</p>
-          ) : (
-            filteredJobs.map(j => (
-              <div key={j.id} className="jcard" onClick={() => setSelectedJob(j.id)}>
-                <div className="jc-t">{j.title}</div>
-                <div className="jc-m">
-                  <span className="tag">{j.city}</span>
-                  <span className="tag b">{catN(j.cat)}</span>
-                  <span className="tag g">{payL(j.pt)}</span>
+        {dataLoading ? <SkeletonGrid count={6} type="job" /> : (
+          <div className="jgrid">
+            {!filteredJobs.length ? (
+              <p style={{ color: 'hsl(var(--ink3))', gridColumn: '1/-1', padding: '20px 0' }}>Nenhuma vaga encontrada. Tente outros filtros.</p>
+            ) : (
+              filteredJobs.map(j => (
+                <div key={j.id} className="jcard" onClick={() => setSelectedJob(j.id)}>
+                  <div className="jc-t">{j.title}</div>
+                  <div className="jc-m">
+                    <span className="tag">{j.city}</span>
+                    <span className="tag b">{catN(j.cat)}</span>
+                    <span className="tag g">{payL(j.pt)}</span>
+                  </div>
+                  <div className="jc-sal">{brl(j.pv)}</div>
+                  <div className="jc-rate">{payL(j.pt)}</div>
+                  <div className="jc-ft">
+                    <span className="jc-co">{j.co || 'Empresa'}</span>
+                    <span className="jc-act">Ver vaga →</span>
+                  </div>
                 </div>
-                <div className="jc-sal">{brl(j.pv)}</div>
-                <div className="jc-rate">{payL(j.pt)}</div>
-                <div className="jc-ft">
-                  <span className="jc-co">{j.co || 'Empresa'}</span>
-                  <span className="jc-act">Ver vaga →</span>
-                </div>
-              </div>
-            ))
-          )}
-        </div>
+              ))
+            )}
+          </div>
+        )}
       </div>
       <div className="sup-bar" style={{ marginTop: 36 }}>
         <a href="mailto:neersoftwarebr@gmail.com">Suporte: neersoftwarebr@gmail.com</a>
