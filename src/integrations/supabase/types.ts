@@ -178,6 +178,36 @@ export type Database = {
         }
         Relationships: []
       }
+      notifications: {
+        Row: {
+          created_at: string
+          id: string
+          message: string
+          read: boolean
+          title: string
+          type: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          message: string
+          read?: boolean
+          title: string
+          type?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string
+          read?: boolean
+          title?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       platform_config: {
         Row: {
           id: string
@@ -201,6 +231,8 @@ export type Database = {
       }
       profiles: {
         Row: {
+          blocked: boolean
+          blocked_reason: string | null
           categories: string[] | null
           city: string | null
           created_at: string
@@ -214,6 +246,8 @@ export type Database = {
           whatsapp: string | null
         }
         Insert: {
+          blocked?: boolean
+          blocked_reason?: string | null
           categories?: string[] | null
           city?: string | null
           created_at?: string
@@ -227,6 +261,8 @@ export type Database = {
           whatsapp?: string | null
         }
         Update: {
+          blocked?: boolean
+          blocked_reason?: string | null
           categories?: string[] | null
           city?: string | null
           created_at?: string
