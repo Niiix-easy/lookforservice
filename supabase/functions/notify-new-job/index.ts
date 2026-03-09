@@ -116,7 +116,7 @@ Deno.serve(async (req) => {
     }
 
     return new Response(JSON.stringify({
-      notified: targetUsers.size,
+      notified: filteredUsers.length,
       pushSent,
     }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
