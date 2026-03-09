@@ -73,13 +73,18 @@ const Home = () => {
           </div>
         </div>
       </div>
-      <div className="sup-bar">
-        <span>Contato:</span>
-        <a href="mailto:neersoftwarebr@gmail.com">neersoftwarebr@gmail.com</a>
+      <div className="sup-bar" style={{ flexWrap: 'wrap', justifyContent: 'center', gap: '4px 8px' }}>
+        <Link to="/sobre">Sobre</Link>
         <span>|</span>
-        <a href="https://wa.me/5566999999999" target="_blank" rel="noreferrer">WhatsApp Comercial</a>
+        <Link to="/contato">Contato</Link>
         <span>|</span>
-        <Link to="/anunciar">Anunciar na plataforma</Link>
+        <Link to="/termos">Termos</Link>
+        <span>|</span>
+        <Link to="/privacidade">Privacidade</Link>
+        <span>|</span>
+        <Link to="/ajuda-notificacoes">Ajuda — Notificações</Link>
+        <span>|</span>
+        <Link to="/anunciar">Anunciar</Link>
       </div>
     </div>
   );
