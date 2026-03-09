@@ -6,6 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { MT_CITIES, CATS, catN, payL, brl, sBadgeData } from '@/lib/constants';
 import SidebarAd from '@/components/SidebarAd';
 import MobileTabs from '@/components/MobileTabs';
+import AvatarUpload from '@/components/AvatarUpload';
 
 const CompanyDashboard = () => {
   const { user, profile, signOut } = useAuth();
