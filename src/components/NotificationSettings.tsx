@@ -61,6 +61,7 @@ const NotificationSettings = () => {
         job_updates: data.job_updates,
         referral_status: data.referral_status,
         new_referrals: data.new_referrals,
+        sound_enabled: data.sound_enabled ?? true,
       });
     }
     setPrefsLoading(false);
