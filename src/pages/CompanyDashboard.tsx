@@ -102,6 +102,7 @@ const CompanyDashboard = () => {
   const updRef = async (rid: string, status: string) => {
     const r = coRefs.find(x => x.id === rid);
     if (!r) return;
+    const j = coJobs.find(x => x.id === r.jid);
     // Persist to DB
     await supabase.from('referrals').update({ status }).eq('id', rid);
     await supabase.from('audit_log').insert({
@@ -109,6 +110,15 @@ const CompanyDashboard = () => {
     });
     setCoRefs(coRefs.map(x => x.id === rid ? { ...x, status } : x));
     setCoAudit([...coAudit, { id: 'a_' + Date.now(), rid, old: r.status, nw: status, at: new Date().toISOString() }]);
+    // Notify candidate about status change via push
+    supabase.functions.invoke('notify-status-change', {
+      body: {
+        referral_id: rid,
+        old_status: r.status,
+        new_status: status,
+        job_title: j?.title || '',
+      },
+    }).catch(console.error);
   };
 
   const saveCoProfile = async () => {
