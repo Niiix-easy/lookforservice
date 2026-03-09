@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import HomeAds from '@/components/HomeAds';
 import InstallBanner from '@/components/InstallBanner';
+import PushPermission from '@/components/PushPermission';
 import logo from '@/assets/logo.png';
 
 const Home = () => {
@@ -47,6 +48,7 @@ const Home = () => {
           </div>
         </div>
         <InstallBanner />
+        <PushPermission />
         <div className="sec">
           <div className="s-lbl">Como funciona</div>
           <h2 className="s-t">Simples, rápido, direto</h2>
