@@ -231,6 +231,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          avatar_url: string | null
           blocked: boolean
           blocked_reason: string | null
           categories: string[] | null
@@ -247,6 +248,7 @@ export type Database = {
           whatsapp: string | null
         }
         Insert: {
+          avatar_url?: string | null
           blocked?: boolean
           blocked_reason?: string | null
           categories?: string[] | null
@@ -263,6 +265,7 @@ export type Database = {
           whatsapp?: string | null
         }
         Update: {
+          avatar_url?: string | null
           blocked?: boolean
           blocked_reason?: string | null
           categories?: string[] | null
