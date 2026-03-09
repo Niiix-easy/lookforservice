@@ -89,6 +89,7 @@ const CandidateDashboard = () => {
               <div className="card-h"><div className="card-t" style={{ margin: 0 }}>Meu perfil</div></div>
               {alert && <div className={`alert ${alert.type}`}>{alert.msg}</div>}
               <div className="card">
+                <AvatarUpload userId={user.id} currentUrl={avatarUrl} onUploaded={setAvatarUrl} />
                 <div className="fgrid">
                   <div className="fg"><label className="fl">Nome completo *</label><input className="fi" value={name} onChange={e => setName(e.target.value)} placeholder="João da Silva" /></div>
                   <div className="fg"><label className="fl">WhatsApp (DDD+número) *</label><input className="fi" value={wa} onChange={e => setWa(e.target.value)} placeholder="66999999999" /></div>
