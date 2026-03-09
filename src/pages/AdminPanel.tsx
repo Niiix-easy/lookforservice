@@ -246,7 +246,11 @@ const AdminPanel = () => {
                         <div style={{ fontWeight: 500 }}>{u.name || '(sem nome)'}</div>
                         <div style={{ fontSize: 12, color: 'hsl(var(--ink4))' }}>{u.email}</div>
                       </td>
-                      <td><span className={`badge ${u.role === 'admin' ? 'b-red' : u.role === 'company' ? 'b-blue' : 'b-green'}`}>{u.role}</span></td>
+                      <td>
+                        <span className={`badge ${u.role === 'admin' ? 'b-red' : u.profileType === 'company' ? 'b-blue' : 'b-green'}`}>
+                          {u.role === 'admin' ? '⚙ admin' : u.profileType === 'company' ? '🏢 empresa' : '🧑 candidato'}
+                        </span>
+                      </td>
                       <td>{u.created || '—'}</td>
                       <td>
                         {u.blocked
