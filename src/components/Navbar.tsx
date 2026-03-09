@@ -19,32 +19,6 @@ const Navbar = () => {
   const roleLabel = isAdmin ? '⚙ Admin' : profileType === 'company' ? 'Empresa' : 'Candidato';
   const avatarUrl = (profile as any)?.avatar_url || '';
 
-  useEffect(() => {
-    if (!user) { setUnreadCount(0); return; }
-
-    const fetchCount = async () => {
-      const { count } = await supabase
-        .from('notifications')
-        .select('*', { count: 'exact', head: true })
-        .eq('user_id', user.id)
-        .eq('read', false);
-      setUnreadCount(count || 0);
-    };
-    fetchCount();
-
-    const channel = supabase
-      .channel('navbar-notif-count')
-      .on('postgres_changes', {
-        event: '*',
-        schema: 'public',
-        table: 'notifications',
-        filter: `user_id=eq.${user.id}`,
-      }, () => { fetchCount(); })
-      .subscribe();
-
-    return () => { supabase.removeChannel(channel); };
-  }, [user]);
-
   const handleLogout = async () => {
     await signOut();
     navigate('/');
