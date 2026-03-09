@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useApp } from '@/contexts/AppContext';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -7,6 +7,8 @@ const HomeAds = () => {
   const active = ads.filter(a => a.status === 'active');
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
+  const touchStart = useRef<number | null>(null);
+  const touchDelta = useRef<number>(0);
 
   const count = active.length;
 
