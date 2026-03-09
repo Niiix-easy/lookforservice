@@ -18,17 +18,22 @@ const Login = () => {
     if (!email || !pass) { setError('Preencha e-mail e senha.'); return; }
     setLoading(true);
     setError('');
-    const { error: err } = await signIn(email.trim(), pass);
-    setLoading(false);
-    if (err) { setError('Credenciais inválidas. Verifique e-mail e senha.'); return; }
-    const { data: { user: u } } = await supabase.auth.getUser();
-    if (u) {
-      const { data: roleData } = await supabase.from('user_roles').select('role').eq('user_id', u.id).maybeSingle();
-      if (roleData?.role === 'admin') { navigate('/admin'); return; }
-      const { data: prof } = await supabase.from('profiles').select('profile_type').eq('user_id', u.id).maybeSingle();
-      if (prof?.profile_type === 'company') { navigate('/empresa'); return; }
+    try {
+      const { error: err } = await signIn(email.trim(), pass);
+      if (err) { setError('Credenciais inválidas. Verifique e-mail e senha.'); setLoading(false); return; }
+      const { data: { user: u } } = await supabase.auth.getUser();
+      if (u) {
+        const { data: roleData } = await supabase.from('user_roles').select('role').eq('user_id', u.id).maybeSingle();
+        if (roleData?.role === 'admin') { navigate('/admin'); return; }
+        const { data: prof } = await supabase.from('profiles').select('profile_type').eq('user_id', u.id).maybeSingle();
+        if (prof?.profile_type === 'company') { navigate('/empresa'); return; }
+      }
+      navigate('/candidato');
+    } catch {
+      setError('Erro inesperado. Tente novamente.');
+    } finally {
+      setLoading(false);
     }
-    navigate('/candidato');
   };
 
   const doGoogle = async () => {

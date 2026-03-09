@@ -1,7 +1,20 @@
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
 import logo from '@/assets/logo.png';
 
 const Home = () => {
+  const { user, profile, userRole, loading } = useAuth();
+  const navigate = useNavigate();
+
+  // Redirect logged-in users (e.g. after OAuth) to their dashboard
+  useEffect(() => {
+    if (loading || !user) return;
+    if (userRole === 'admin') { navigate('/admin'); return; }
+    if (profile?.profile_type === 'company') { navigate('/empresa'); return; }
+    if (profile) { navigate('/candidato'); }
+  }, [user, profile, userRole, loading, navigate]);
+
   return (
     <div className="page-enter">
       <div className="wrap">
