@@ -187,10 +187,17 @@ const CompanyDashboard = () => {
                   <div className="fg"><label className="fl">Nome</label><input className="fi" value={pName} onChange={e => setPName(e.target.value)} placeholder="Maria RH" /></div>
                   <div className="fg"><label className="fl">WhatsApp</label><input className="fi" value={pWa} onChange={e => setPWa(e.target.value)} placeholder="66999999999" /></div>
                 </div>
-                <button className="btn-p" onClick={() => {
+                <button className="btn-p" onClick={async () => {
                   const cleanWa = pWa.replace(/\D/g, '');
                   if (!pName.trim() || !cleanWa) { setCoAlert({ type: 'a-err', msg: 'Nome e WhatsApp são obrigatórios.' }); return; }
-                  setCoContacts({ ...coContacts, p: { id: 'cp_' + Date.now(), name: pName.trim(), wa: cleanWa } });
+                  // Persist to DB
+                  const existing = coContacts.p;
+                  if (existing?.id && !existing.id.startsWith('cp_')) {
+                    await supabase.from('company_contacts').update({ name: pName.trim(), whatsapp: cleanWa }).eq('id', existing.id);
+                  } else {
+                    await supabase.from('company_contacts').insert({ user_id: user!.id, contact_type: 'primary', name: pName.trim(), whatsapp: cleanWa });
+                  }
+                  setCoContacts({ ...coContacts, p: { id: existing?.id || 'cp_' + Date.now(), name: pName.trim(), wa: cleanWa } });
                   setCoAlert({ type: 'a-ok', msg: '✅ RH principal salvo!' });
                   setTimeout(() => setCoAlert(null), 4000);
                 }}>Salvar RH principal</button>
