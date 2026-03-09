@@ -51,7 +51,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="nav">
+    <nav className={`nav${open ? ' menu-open' : ''}`}>
       <div className="nav-in">
         <Link to="/" className="logo" onClick={() => setOpen(false)}>
           <img src={logo} alt="Look For Service" style={{ height: 36 }} />

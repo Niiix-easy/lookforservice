@@ -408,6 +408,7 @@ textarea.fi { resize: vertical; }
   .nav-links button:hover { background: hsl(var(--paper2)); }
   .nav-links .nav-btn { margin-top: 8px; }
   .nav-links .nav-adv { margin-bottom: 4px; }
+}
 @media(min-width:961px) {
   .nav-links { display: flex !important; }
 }
