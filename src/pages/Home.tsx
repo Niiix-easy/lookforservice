@@ -48,6 +48,7 @@ const Home = () => {
           </div>
         </div>
         <InstallBanner />
+        <PushPermission />
         <div className="sec">
           <div className="s-lbl">Como funciona</div>
           <h2 className="s-t">Simples, rápido, direto</h2>
