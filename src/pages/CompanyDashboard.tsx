@@ -9,6 +9,7 @@ import MobileTabs from '@/components/MobileTabs';
 import AvatarUpload from '@/components/AvatarUpload';
 import PullToRefresh from '@/components/PullToRefresh';
 import { SkeletonGrid } from '@/components/SkeletonCard';
+import NotificationSettings from '@/components/NotificationSettings';
 
 const CompanyDashboard = () => {
   const { user, profile, signOut } = useAuth();
