@@ -100,7 +100,7 @@ const HomeAds = () => {
         onMouseDown={(e) => { e.preventDefault(); handleDragStart(e.clientX); }}
         onMouseMove={(e) => { if (isDragging) handleDragMove(e.clientX); }}
         onMouseUp={handleDragEnd}
-        onMouseLeaveCapture={() => { if (isDragging) handleDragEnd(); }}
+        onMouseLeave={() => { if (isDragging) handleDragEnd(); else setPaused(false); }}
         style={{ cursor: isDragging ? 'grabbing' : count > 1 ? 'grab' : 'default', userSelect: 'none' }}
       >
         {count > 1 && (
