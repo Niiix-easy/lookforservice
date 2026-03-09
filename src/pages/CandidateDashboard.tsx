@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useUnreadNotifications } from '@/hooks/useUnreadNotifications';
 import NotificationSettings from '@/components/NotificationSettings';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
@@ -28,6 +29,7 @@ const CandidateDashboard = () => {
   const [pv, setPv] = useState(cProfile?.pv?.toString() || '');
   const [selectedJob, setSelectedJob] = useState<string | null>(null);
   const [avatarUrl, setAvatarUrl] = useState((profile as any)?.avatar_url || '');
+  const unreadCount = useUnreadNotifications(user?.id);
 
   // Interest form state
   const [intOpen, setIntOpen] = useState(false);
@@ -121,7 +123,7 @@ const CandidateDashboard = () => {
               { id: 'jobs', icon: '🔍', label: 'Vagas' },
               { id: 'interests', icon: '⭐', label: 'Interesses' },
               { id: 'referrals', icon: '📨', label: 'Encaminhamentos' },
-              { id: 'notifications', icon: '🔔', label: 'Notificações' },
+              { id: 'notifications', icon: '🔔', label: 'Notificações', badge: unreadCount || undefined },
             ]}
             active={tab}
             onChange={setTab}

@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
-import { supabase } from '@/integrations/supabase/client';
+import { useUnreadNotifications } from '@/hooks/useUnreadNotifications';
 import logo from '@/assets/logo.png';
 
 const Navbar = () => {
@@ -10,39 +10,13 @@ const Navbar = () => {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const { canInstall, install, isStandalone } = usePWAInstall();
-  const [unreadCount, setUnreadCount] = useState(0);
+  const unreadCount = useUnreadNotifications(user?.id);
 
   const isAdmin = userRole === 'admin';
   const profileType = profile?.profile_type || 'candidate';
   const panelPath = isAdmin ? '/admin' : profileType === 'company' ? '/empresa' : '/candidato';
   const roleLabel = isAdmin ? '⚙ Admin' : profileType === 'company' ? 'Empresa' : 'Candidato';
   const avatarUrl = (profile as any)?.avatar_url || '';
-
-  useEffect(() => {
-    if (!user) { setUnreadCount(0); return; }
-
-    const fetchCount = async () => {
-      const { count } = await supabase
-        .from('notifications')
-        .select('*', { count: 'exact', head: true })
-        .eq('user_id', user.id)
-        .eq('read', false);
-      setUnreadCount(count || 0);
-    };
-    fetchCount();
-
-    const channel = supabase
-      .channel('navbar-notif-count')
-      .on('postgres_changes', {
-        event: '*',
-        schema: 'public',
-        table: 'notifications',
-        filter: `user_id=eq.${user.id}`,
-      }, () => { fetchCount(); })
-      .subscribe();
-
-    return () => { supabase.removeChannel(channel); };
-  }, [user]);
 
   const handleLogout = async () => {
     await signOut();

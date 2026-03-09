@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useUnreadNotifications } from '@/hooks/useUnreadNotifications';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useApp } from '@/contexts/AppContext';
@@ -40,6 +41,7 @@ const CompanyDashboard = () => {
   const [sWa, setSWa] = useState(coContacts.s?.wa || '');
   const [coAlert, setCoAlert] = useState<{ type: string; msg: string } | null>(null);
   const [avatarUrl, setAvatarUrl] = useState((profile as any)?.avatar_url || '');
+  const unreadCount = useUnreadNotifications(user?.id);
 
   if (!user) { navigate('/login'); return null; }
   if (profile?.blocked) {
@@ -165,7 +167,7 @@ const CompanyDashboard = () => {
               { id: 'candidates', icon: '⭐', label: 'Candidatos' },
               { id: 'referrals', icon: '📨', label: 'Encam.' },
               { id: 'audit', icon: '🔍', label: 'Auditoria' },
-              { id: 'notifs', icon: '🔔', label: 'Notificações' },
+              { id: 'notifs', icon: '🔔', label: 'Notificações', badge: unreadCount || undefined },
             ]}
             active={tab}
             onChange={setTab}
