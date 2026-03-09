@@ -366,12 +366,18 @@ textarea.fi { resize: vertical; }
 .ham-line.open:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
 
 /* MOBILE TABS for dashboards */
-.mob-tabs { display: none; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 4px; padding: 6px 0 14px; flex-wrap: nowrap; }
-.mob-tab { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid hsl(var(--paper2)); background: hsl(var(--white)); font-family: var(--fb); font-size: 10px; font-weight: 600; color: hsl(var(--ink3)); cursor: pointer; white-space: nowrap; flex-shrink: 0; position: relative; min-width: 64px; }
-.mob-tab.on { background: hsl(var(--blue)); color: #fff; border-color: hsl(var(--blue)); }
-.mob-tab-ico { font-size: 16px; }
+.mob-tabs { display: none; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 6px; padding: 8px 0 16px; flex-wrap: nowrap; scroll-snap-type: x mandatory; }
+.mob-tab { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid hsl(var(--paper2)); background: hsl(var(--white)); font-family: var(--fb); font-size: 10px; font-weight: 600; color: hsl(var(--ink3)); cursor: pointer; white-space: nowrap; flex-shrink: 0; position: relative; min-width: 68px; transition: all .25s cubic-bezier(.4,0,.2,1); scroll-snap-align: center; -webkit-tap-highlight-color: transparent; }
+.mob-tab:active { transform: scale(0.93); }
+.mob-tab.on { background: hsl(var(--blue)); color: #fff; border-color: hsl(var(--blue)); box-shadow: 0 4px 14px rgba(26,92,255,.3); transform: scale(1.03); }
+.mob-tab-ico { font-size: 17px; transition: transform .2s; }
+.mob-tab.on .mob-tab-ico { transform: scale(1.1); }
 .mob-tab-lbl { font-size: 10px; }
 .mob-tab-badge { position: absolute; top: -4px; right: -4px; width: 16px; height: 16px; border-radius: 50%; background: hsl(var(--amber)); color: #fff; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+/* MOBILE CONTENT TRANSITION */
+@keyframes tabContentIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.mob-content-enter { animation: tabContentIn .3s ease-out both; }
 
 /* RESPONSIVE */
 @media(max-width:960px) {
