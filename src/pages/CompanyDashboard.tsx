@@ -14,6 +14,7 @@ const CompanyDashboard = () => {
     coProfile, setCoProfile, coContacts, setCoContacts,
     coJobs, setCoJobs, coRefs, setCoRefs, coAudit, setCoAudit,
     saveProfileToDB, saveJobToDB, deleteJobFromDB,
+    candidateInterests, cfg,
   } = useApp();
   const [tab, setTab] = useState('dash');
   const [alert, setAlert] = useState<{ type: string; msg: string } | null>(null);
