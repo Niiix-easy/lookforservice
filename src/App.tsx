@@ -22,6 +22,11 @@ const Advertise = lazy(() => import("./pages/Advertise"));
 const AdWizard = lazy(() => import("./pages/AdWizard"));
 const AdminPanel = lazy(() => import("./pages/AdminPanel"));
 const Install = lazy(() => import("./pages/Install"));
+const HelpNotifications = lazy(() => import("./pages/HelpNotifications"));
+const About = lazy(() => import("./pages/About"));
+const Terms = lazy(() => import("./pages/Terms"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -56,6 +61,11 @@ const App = () => (
                 <Route path="/criar-anuncio" element={<AdWizard />} />
                 <Route path="/admin" element={<AdminPanel />} />
                 <Route path="/instalar" element={<Install />} />
+                <Route path="/ajuda-notificacoes" element={<HelpNotifications />} />
+                <Route path="/sobre" element={<About />} />
+                <Route path="/termos" element={<Terms />} />
+                <Route path="/privacidade" element={<Privacy />} />
+                <Route path="/contato" element={<Contact />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
