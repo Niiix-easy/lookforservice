@@ -87,7 +87,7 @@ Deno.serve(async (req) => {
     }
 
     // Create in-app notifications + send push for each user
-    const notifications = Array.from(targetUsers).map((userId) => ({
+    const notifications = filteredUsers.map((userId) => ({
       user_id: userId,
       title: '🆕 Nova vaga na sua área!',
       message: `${job.title} em ${job.city} — ${job.category}`,
@@ -98,7 +98,7 @@ Deno.serve(async (req) => {
 
     // Send push notifications via send-push function
     let pushSent = 0;
-    for (const userId of targetUsers) {
+    for (const userId of filteredUsers) {
       try {
         const { data } = await supabase.functions.invoke('send-push', {
           body: {
