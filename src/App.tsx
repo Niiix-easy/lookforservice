@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { AppProvider } from "@/contexts/AppContext";
 import Navbar from "@/components/Navbar";
+import NotificationBanner from "@/components/NotificationBanner";
 import Home from "./pages/Home";
 import Jobs from "./pages/Jobs";
 import Login from "./pages/Login";
@@ -30,6 +31,7 @@ const App = () => (
         <AuthProvider>
           <AppProvider>
             <Navbar />
+            <NotificationBanner />
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/vagas" element={<Jobs />} />

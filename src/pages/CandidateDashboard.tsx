@@ -8,8 +8,9 @@ import SidebarAd from '@/components/SidebarAd';
 import MobileTabs from '@/components/MobileTabs';
 
 const CandidateDashboard = () => {
-  const { user, signOut } = useAuth();
+  const { user, profile, signOut } = useAuth();
   const { cProfile, setCProfile, cCats, setCCats, cRefs, allJobs, cfg, saveProfileToDB } = useApp();
+  const navigate = useNavigate();
   const [tab, setTab] = useState('profile');
   const [alert, setAlert] = useState<{ type: string; msg: string } | null>(null);
   const [name, setName] = useState(cProfile?.name || '');
@@ -18,9 +19,20 @@ const CandidateDashboard = () => {
   const [pt, setPt] = useState(cProfile?.pt || 'monthly');
   const [pv, setPv] = useState(cProfile?.pv?.toString() || '');
   const [selectedJob, setSelectedJob] = useState<string | null>(null);
-  const navigate = useNavigate();
 
   if (!user) { navigate('/login'); return null; }
+  if (profile?.blocked) {
+    return (
+      <div className="wrap" style={{ textAlign: 'center', padding: '80px 20px' }}>
+        <div style={{ fontSize: 64, marginBottom: 16 }}>🚫</div>
+        <h2 style={{ fontFamily: 'var(--fd)', fontSize: 22, marginBottom: 8 }}>Conta Bloqueada</h2>
+        <p style={{ color: 'hsl(var(--ink3))', maxWidth: 400, margin: '0 auto' }}>
+          Sua conta foi bloqueada por falta de pagamento. Entre em contato com o suporte para regularizar sua situação.
+        </p>
+        <button className="btn-p" style={{ marginTop: 20 }} onClick={async () => { await signOut(); navigate('/'); }}>Sair</button>
+      </div>
+    );
+  }
 
   const toggleCat = (id: string) => {
     if (cCats.includes(id)) { setCCats(cCats.filter(x => x !== id)); }

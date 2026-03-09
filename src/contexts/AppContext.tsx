@@ -232,6 +232,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (profiles) {
           setAllUsers(profiles.map(p => ({
             id: p.id, email: p.user_id, role: p.profile_type, created: p.created_at.slice(0, 10), name: p.name,
+            blocked: (p as any).blocked || false,
           })));
         }
       }
