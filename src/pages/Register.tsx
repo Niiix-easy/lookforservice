@@ -23,7 +23,10 @@ const Register = () => {
     const { error: err } = await signUp(email.trim(), pass, role);
     setLoading(false);
     if (err) { setError(err.message || 'Erro ao criar conta.'); return; }
-    navigate(role === 'candidate' ? '/candidato' : '/empresa');
+    // Wait briefly for auth state to propagate, then redirect
+    setTimeout(() => {
+      navigate(role === 'candidate' ? '/candidato' : '/empresa');
+    }, 500);
   };
 
   const doGoogle = async () => {
