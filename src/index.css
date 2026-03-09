@@ -432,6 +432,8 @@ textarea.fi { resize: vertical; }
 @media(max-width:620px) { .fgrid3 { grid-template-columns: 1fr; } .jgrid { grid-template-columns: 1fr; } .cta-band { flex-direction: column; text-align: center; } .dur-grid { grid-template-columns: repeat(3,1fr); } .inpage { width: 280px; bottom: 10px; right: 10px; } .stats { grid-template-columns: 1fr 1fr; } }
 
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes menuFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes menuItemSlide { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 .page-enter .eyebrow { animation: fadeUp .35s ease both; }
 .page-enter .h1 { animation: fadeUp .35s .05s ease both; }
 .page-enter .h-desc { animation: fadeUp .35s .09s ease both; }
