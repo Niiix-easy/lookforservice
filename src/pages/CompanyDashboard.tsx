@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useUnreadNotifications } from '@/hooks/useUnreadNotifications';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useApp } from '@/contexts/AppContext';
