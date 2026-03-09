@@ -7,7 +7,7 @@ import SidebarAd from '@/components/SidebarAd';
 import MobileTabs from '@/components/MobileTabs';
 
 const CompanyDashboard = () => {
-  const { user, signOut } = useAuth();
+  const { user, profile, signOut } = useAuth();
   const {
     coProfile, setCoProfile, coContacts, setCoContacts,
     coJobs, setCoJobs, coRefs, setCoRefs, coAudit, setCoAudit,
@@ -18,6 +18,20 @@ const CompanyDashboard = () => {
   const [jfOpen, setJfOpen] = useState(false);
   const [editJobId, setEditJobId] = useState<string | null>(null);
   const navigate = useNavigate();
+
+  if (!user) { navigate('/login'); return null; }
+  if (profile?.blocked) {
+    return (
+      <div className="wrap" style={{ textAlign: 'center', padding: '80px 20px' }}>
+        <div style={{ fontSize: 64, marginBottom: 16 }}>🚫</div>
+        <h2 style={{ fontFamily: 'var(--fd)', fontSize: 22, marginBottom: 8 }}>Conta Bloqueada</h2>
+        <p style={{ color: 'hsl(var(--ink3))', maxWidth: 400, margin: '0 auto' }}>
+          Sua conta foi bloqueada por falta de pagamento. Entre em contato com o suporte para regularizar sua situação.
+        </p>
+        <button className="btn-p" style={{ marginTop: 20 }} onClick={async () => { await signOut(); navigate('/'); }}>Sair</button>
+      </div>
+    );
+  }
 
   const [jfTitle, setJfTitle] = useState('');
   const [jfCat, setJfCat] = useState(CATS[0].id);
