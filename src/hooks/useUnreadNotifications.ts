@@ -14,9 +14,21 @@ const playNotifSound = () => {
     gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
     osc.start(ctx.currentTime);
     osc.stop(ctx.currentTime + 0.3);
-    // Vibrate if supported
     if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
   } catch { /* silent fallback */ }
+};
+
+const checkSoundEnabled = async (userId: string): Promise<boolean> => {
+  try {
+    const { data } = await (supabase as any)
+      .from('notification_preferences')
+      .select('sound_enabled')
+      .eq('user_id', userId)
+      .maybeSingle();
+    return data?.sound_enabled !== false; // default true
+  } catch {
+    return true;
+  }
 };
 
 export const useUnreadNotifications = (userId: string | undefined) => {
@@ -34,7 +46,8 @@ export const useUnreadNotifications = (userId: string | undefined) => {
         .eq('read', false);
       const newCount = c || 0;
       if (newCount > prevCount.current && prevCount.current >= 0) {
-        playNotifSound();
+        const soundOn = await checkSoundEnabled(userId);
+        if (soundOn) playNotifSound();
       }
       prevCount.current = newCount;
       setCount(newCount);
