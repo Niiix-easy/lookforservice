@@ -129,9 +129,9 @@ const CompanyDashboard = () => {
         <aside className="sidebar">
           <div className="sb-lbl">Empresa</div>
           <div className="sb-nav">
-            {['dash', 'profile', 'contacts', 'jobs', 'candidates', 'referrals', 'audit'].map(t => {
-              const icons: Record<string, string> = { dash: '📊', profile: '🏢', contacts: '👥', jobs: '📋', candidates: '⭐', referrals: '📨', audit: '🔍' };
-              const labels: Record<string, string> = { dash: 'Dashboard', profile: 'Perfil', contacts: 'Contatos RH', jobs: 'Minhas Vagas', candidates: 'Candidatos', referrals: 'Encaminhamentos', audit: 'Auditoria' };
+            {['dash', 'profile', 'contacts', 'jobs', 'candidates', 'referrals', 'audit', 'notifs'].map(t => {
+              const icons: Record<string, string> = { dash: '📊', profile: '🏢', contacts: '👥', jobs: '📋', candidates: '⭐', referrals: '📨', audit: '🔍', notifs: '🔔' };
+              const labels: Record<string, string> = { dash: 'Dashboard', profile: 'Perfil', contacts: 'Contatos RH', jobs: 'Minhas Vagas', candidates: 'Candidatos', referrals: 'Encaminhamentos', audit: 'Auditoria', notifs: 'Notificações' };
               return <button key={t} className={`sb-item ${tab === t ? 'on' : ''}`} onClick={() => setTab(t)}><span className="sb-icon">{icons[t]}</span>{labels[t]}</button>;
             })}
             <div className="sb-div" />
