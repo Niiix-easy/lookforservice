@@ -6,6 +6,7 @@ import { MT_CITIES, CATS, catN, payL, brl, sBadgeData } from '@/lib/constants';
 import JobModal from '@/components/JobModal';
 import SidebarAd from '@/components/SidebarAd';
 import MobileTabs from '@/components/MobileTabs';
+import AvatarUpload from '@/components/AvatarUpload';
 
 const CandidateDashboard = () => {
   const { user, profile, signOut } = useAuth();
@@ -19,6 +20,7 @@ const CandidateDashboard = () => {
   const [pt, setPt] = useState(cProfile?.pt || 'monthly');
   const [pv, setPv] = useState(cProfile?.pv?.toString() || '');
   const [selectedJob, setSelectedJob] = useState<string | null>(null);
+  const [avatarUrl, setAvatarUrl] = useState((profile as any)?.avatar_url || '');
 
   if (!user) { navigate('/login'); return null; }
   if (profile?.blocked) {
@@ -87,6 +89,7 @@ const CandidateDashboard = () => {
               <div className="card-h"><div className="card-t" style={{ margin: 0 }}>Meu perfil</div></div>
               {alert && <div className={`alert ${alert.type}`}>{alert.msg}</div>}
               <div className="card">
+                <AvatarUpload userId={user.id} currentUrl={avatarUrl} onUploaded={setAvatarUrl} />
                 <div className="fgrid">
                   <div className="fg"><label className="fl">Nome completo *</label><input className="fi" value={name} onChange={e => setName(e.target.value)} placeholder="João da Silva" /></div>
                   <div className="fg"><label className="fl">WhatsApp (DDD+número) *</label><input className="fi" value={wa} onChange={e => setWa(e.target.value)} placeholder="66999999999" /></div>

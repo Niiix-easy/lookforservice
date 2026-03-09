@@ -6,6 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { MT_CITIES, CATS, catN, payL, brl, sBadgeData } from '@/lib/constants';
 import SidebarAd from '@/components/SidebarAd';
 import MobileTabs from '@/components/MobileTabs';
+import AvatarUpload from '@/components/AvatarUpload';
 
 const CompanyDashboard = () => {
   const { user, profile, signOut } = useAuth();
@@ -34,6 +35,7 @@ const CompanyDashboard = () => {
   const [sName, setSName] = useState(coContacts.s?.name || '');
   const [sWa, setSWa] = useState(coContacts.s?.wa || '');
   const [coAlert, setCoAlert] = useState<{ type: string; msg: string } | null>(null);
+  const [avatarUrl, setAvatarUrl] = useState((profile as any)?.avatar_url || '');
 
   if (!user) { navigate('/login'); return null; }
   if (profile?.blocked) {
@@ -168,6 +170,7 @@ const CompanyDashboard = () => {
             <div className="card">
               <div className="card-t">Perfil da empresa</div>
               {alert && <div className={`alert ${alert.type}`}>{alert.msg}</div>}
+              <AvatarUpload userId={user!.id} currentUrl={avatarUrl} onUploaded={setAvatarUrl} />
               <div className="fgrid">
                 <div className="fg fc"><label className="fl">Nome da empresa *</label><input className="fi" value={coName} onChange={e => setCoName(e.target.value)} placeholder="Empresa Ltda." /></div>
                 <div className="fg"><label className="fl">WhatsApp</label><input className="fi" value={coWa} onChange={e => setCoWa(e.target.value)} placeholder="66999999999" /></div>
