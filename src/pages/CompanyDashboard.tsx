@@ -35,6 +35,7 @@ const CompanyDashboard = () => {
   const [sName, setSName] = useState(coContacts.s?.name || '');
   const [sWa, setSWa] = useState(coContacts.s?.wa || '');
   const [coAlert, setCoAlert] = useState<{ type: string; msg: string } | null>(null);
+  const [avatarUrl, setAvatarUrl] = useState((profile as any)?.avatar_url || '');
 
   if (!user) { navigate('/login'); return null; }
   if (profile?.blocked) {
