@@ -8,10 +8,11 @@ import MobileTabs from '@/components/MobileTabs';
 
 const AdminPanel = () => {
   const { user, userRole, signOut } = useAuth();
-  const { ads, setAds, allUsers, coJobs, coRefs, cfg, setCfg } = useApp();
+  const { ads, setAds, allUsers, coJobs, coRefs, cfg, setCfg, refreshData } = useApp();
   const [tab, setTab] = useState('overview');
   const [adFilter, setAdFilter] = useState('');
   const [cfgAlert, setCfgAlert] = useState<{ type: string; msg: string } | null>(null);
+  const [billingLoading, setBillingLoading] = useState(false);
   const navigate = useNavigate();
 
   if (!user || userRole !== 'admin') { navigate('/login'); return null; }
@@ -25,20 +26,101 @@ const AdminPanel = () => {
     return acc + (fmt ? fmt.prices[a.dur] || 0 : 0);
   }, 0);
 
-  const approve = (id: string) => {
-    setAds(ads.map(a => {
-      if (a.id !== id) return a;
-      const dur = DURATIONS.find(d => d.id === a.dur);
-      return { ...a, status: 'active', expires: new Date(Date.now() + (dur?.days || 1) * 864e5).toISOString() };
-    }));
+  const approve = async (id: string) => {
+    const ad = ads.find(a => a.id === id);
+    if (!ad) return;
+    const dur = DURATIONS.find(d => d.id === ad.dur);
+    const expires = new Date(Date.now() + (dur?.days || 1) * 864e5).toISOString();
+    await supabase.from('ads').update({ status: 'active', expires_at: expires }).eq('id', id);
+    setAds(ads.map(a => a.id === id ? { ...a, status: 'active', expires } : a));
   };
 
-  const reject = (id: string) => setAds(ads.map(a => a.id === id ? { ...a, status: 'rejected' } : a));
-  const deact = (id: string) => setAds(ads.map(a => a.id === id ? { ...a, status: 'expired' } : a));
-  const delAd = (id: string) => { if (confirm('Excluir este anúncio?')) setAds(ads.filter(a => a.id !== id)); };
+  const reject = async (id: string) => {
+    await supabase.from('ads').update({ status: 'rejected' }).eq('id', id);
+    setAds(ads.map(a => a.id === id ? { ...a, status: 'rejected' } : a));
+  };
+
+  const deact = async (id: string) => {
+    await supabase.from('ads').update({ status: 'expired' }).eq('id', id);
+    setAds(ads.map(a => a.id === id ? { ...a, status: 'expired' } : a));
+  };
+
+  const delAd = async (id: string) => {
+    if (!confirm('Excluir este anúncio?')) return;
+    await supabase.from('ads').delete().eq('id', id);
+    setAds(ads.filter(a => a.id !== id));
+  };
+
+  const toggleBlock = async (userId: string, currentlyBlocked: boolean) => {
+    const action = currentlyBlocked ? 'desbloquear' : 'bloquear';
+    if (!confirm(`Tem certeza que deseja ${action} este usuário?`)) return;
+    await supabase.from('profiles').update({ blocked: !currentlyBlocked }).eq('user_id', userId);
+    // Send notification to user
+    if (!currentlyBlocked) {
+      await supabase.from('notifications').insert({
+        user_id: userId,
+        title: '🚫 Conta bloqueada',
+        message: 'Sua conta foi bloqueada por falta de pagamento. Entre em contato com o suporte.',
+        type: 'warning',
+      });
+    } else {
+      await supabase.from('notifications').insert({
+        user_id: userId,
+        title: '✅ Conta desbloqueada',
+        message: 'Sua conta foi desbloqueada. Você pode usar a plataforma normalmente.',
+        type: 'success',
+      });
+    }
+    await refreshData();
+    setCfgAlert({ type: 'a-ok', msg: currentlyBlocked ? '✅ Usuário desbloqueado!' : '🚫 Usuário bloqueado!' });
+    setTimeout(() => setCfgAlert(null), 3000);
+  };
+
+  const sendBillingToAll = async () => {
+    if (!cfg.pixKey) {
+      setCfgAlert({ type: 'a-err', msg: '❌ Configure a chave PIX antes de enviar cobranças.' });
+      setTimeout(() => setCfgAlert(null), 4000);
+      return;
+    }
+    if (!confirm('Enviar notificação de cobrança PIX para TODOS os usuários?')) return;
+    setBillingLoading(true);
+    try {
+      // Get all non-admin users
+      const { data: profiles } = await supabase.from('profiles').select('user_id, name');
+      if (profiles) {
+        const notifications = profiles.map(p => ({
+          user_id: p.user_id,
+          title: '💳 Cobrança de Assinatura',
+          message: `Olá ${p.name || 'usuário'}! Sua assinatura da plataforma Look For Service está pendente. Realize o pagamento via PIX: ${cfg.pixKey}. Em caso de dúvidas, entre em contato: ${cfg.support}`,
+          type: 'billing',
+        }));
+        await supabase.from('notifications').insert(notifications);
+      }
+      setCfgAlert({ type: 'a-ok', msg: '✅ Cobrança enviada para todos os usuários!' });
+    } catch {
+      setCfgAlert({ type: 'a-err', msg: '❌ Erro ao enviar cobranças.' });
+    }
+    setBillingLoading(false);
+    setTimeout(() => setCfgAlert(null), 4000);
+  };
+
+  const sendBillingToUser = async (userId: string, userName: string) => {
+    if (!cfg.pixKey) {
+      setCfgAlert({ type: 'a-err', msg: '❌ Configure a chave PIX primeiro.' });
+      setTimeout(() => setCfgAlert(null), 3000);
+      return;
+    }
+    await supabase.from('notifications').insert({
+      user_id: userId,
+      title: '💳 Cobrança de Assinatura',
+      message: `Olá ${userName || 'usuário'}! Sua assinatura está pendente. Realize o pagamento via PIX: ${cfg.pixKey}. Contato: ${cfg.support}`,
+      type: 'billing',
+    });
+    setCfgAlert({ type: 'a-ok', msg: `✅ Cobrança enviada para ${userName}!` });
+    setTimeout(() => setCfgAlert(null), 3000);
+  };
 
   const saveConfig = async () => {
-    // Save all config to platform_config table
     const configs = [
       { key: 'support_email', value: cfg.support },
       { key: 'daily_limit', value: String(cfg.dailyLimit) },
@@ -90,6 +172,7 @@ const AdminPanel = () => {
     { id: 'users', icon: '👥', label: 'Usuários' },
     { id: 'jobs', icon: '📋', label: 'Vagas' },
     { id: 'refs', icon: '📨', label: 'Encaminhamentos' },
+    { id: 'billing', icon: '💳', label: 'Cobrança' },
     { id: 'config', icon: '⚙️', label: 'Configurações' },
   ];
 
@@ -111,6 +194,8 @@ const AdminPanel = () => {
         </aside>
         <main className="main">
           <MobileTabs tabs={tabs.map(t => ({ id: t.id, icon: t.icon, label: t.label, badge: t.badge }))} active={tab} onChange={setTab} />
+          {cfgAlert && <div className={`alert ${cfgAlert.type}`} style={{ margin: '0 0 12px' }}>{cfgAlert.msg}</div>}
+
           {tab === 'overview' && (
             <>
               <div className="stats">
@@ -134,6 +219,7 @@ const AdminPanel = () => {
               </div>
             </>
           )}
+
           {tab === 'ads' && (
             <>
               <div className="card-h">
@@ -147,24 +233,47 @@ const AdminPanel = () => {
                 filteredAds.map(a => <AdRow key={a.id} ad={a} />)}
             </>
           )}
+
           {tab === 'users' && (
             <div className="card">
               <div className="card-t">Todos os usuários</div>
               <table className="tbl">
-                <thead><tr><th>Nome</th><th>Tipo</th><th>Desde</th><th>Status</th></tr></thead>
+                <thead><tr><th>Nome</th><th>Tipo</th><th>Desde</th><th>Status</th><th>Ações</th></tr></thead>
                 <tbody>
                   {allUsers.map(u => (
                     <tr key={u.id}>
                       <td>{u.name || u.email}</td>
                       <td><span className={`badge ${u.role === 'admin' ? 'b-red' : u.role === 'company' ? 'b-blue' : 'b-green'}`}>{u.role}</span></td>
                       <td>{u.created || '—'}</td>
-                      <td><span className="badge b-green">Ativo</span></td>
+                      <td>
+                        {u.blocked
+                          ? <span className="badge b-red">🚫 Bloqueado</span>
+                          : <span className="badge b-green">✅ Ativo</span>}
+                      </td>
+                      <td style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+                        {u.role !== 'admin' && (
+                          <>
+                            <button
+                              className={`btn-sm ${u.blocked ? 'ok' : 'del'}`}
+                              onClick={() => toggleBlock(u.email, u.blocked)}
+                            >
+                              {u.blocked ? '✅ Desbloquear' : '🚫 Bloquear'}
+                            </button>
+                            {cfg.subscriptionMode === 'manual' && (
+                              <button className="btn-sm" onClick={() => sendBillingToUser(u.email, u.name)}>
+                                💳 Cobrar
+                              </button>
+                            )}
+                          </>
+                        )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           )}
+
           {tab === 'jobs' && (
             <div className="card">
               <div className="card-t">Todas as vagas</div>
@@ -176,6 +285,7 @@ const AdminPanel = () => {
               ))}
             </div>
           )}
+
           {tab === 'refs' && (
             <div className="card">
               <div className="card-t">Todos os encaminhamentos</div>
@@ -191,23 +301,9 @@ const AdminPanel = () => {
                 })}
             </div>
           )}
-          {tab === 'config' && (
+
+          {tab === 'billing' && (
             <>
-              <div className="card">
-                <div className="card-t">⚙️ Configurações da plataforma</div>
-                {cfgAlert && <div className={`alert ${cfgAlert.type}`}>{cfgAlert.msg}</div>}
-                <div className="fgrid">
-                  <div className="fg"><label className="fl">E-mail de suporte</label><input className="fi" value={cfg.support} onChange={e => setCfg({ ...cfg, support: e.target.value })} /></div>
-                  <div className="fg"><label className="fl">Limite diário de encaminhamentos</label><input className="fi" type="number" value={cfg.dailyLimit} onChange={e => setCfg({ ...cfg, dailyLimit: parseInt(e.target.value) || 3 })} min={1} /></div>
-                  <div className="fg"><label className="fl">Aprovação automática de anúncios</label>
-                    <select className="fi" value={cfg.autoApprove ? '1' : '0'} onChange={e => setCfg({ ...cfg, autoApprove: e.target.value === '1' })}>
-                      <option value="0">Não (aprovação manual)</option><option value="1">Sim</option>
-                    </select>
-                  </div>
-                  <div className="fg"><label className="fl">Máx. categorias por candidato</label><input className="fi" type="number" value={cfg.maxCats} onChange={e => setCfg({ ...cfg, maxCats: parseInt(e.target.value) || 3 })} min={1} max={11} /></div>
-                </div>
-                <button className="btn-p" onClick={saveConfig}>Salvar configurações</button>
-              </div>
               <div className="card">
                 <div className="card-t">💳 Cobrança de Assinatura (PIX)</div>
                 <div className="fgrid">
@@ -216,7 +312,7 @@ const AdminPanel = () => {
                     <select className="fi" value={cfg.subscriptionMode} onChange={e => setCfg({ ...cfg, subscriptionMode: e.target.value })}>
                       <option value="free">🆓 Grátis (sem cobrança)</option>
                       <option value="manual">✋ Manual (cobrar individualmente)</option>
-                      <option value="automatic">⚡ Automático (enviar cobrança por e-mail a todos)</option>
+                      <option value="automatic">⚡ Automático (notificar todos)</option>
                     </select>
                   </div>
                   {cfg.subscriptionMode !== 'free' && (
@@ -227,14 +323,54 @@ const AdminPanel = () => {
                   )}
                 </div>
                 {cfg.subscriptionMode === 'free' && (
-                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>A plataforma está funcionando no modo gratuito. Nenhuma cobrança será feita.</p>
+                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>A plataforma está no modo gratuito. Nenhuma cobrança será feita.</p>
                 )}
                 {cfg.subscriptionMode === 'manual' && (
-                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>No modo manual, você envia a cobrança PIX individualmente para cada usuário pela aba de Usuários.</p>
+                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>No modo manual, use o botão "💳 Cobrar" na aba Usuários para enviar cobrança individual.</p>
                 )}
                 {cfg.subscriptionMode === 'automatic' && (
-                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>No modo automático, todos os usuários receberão um e-mail com a cobrança PIX automaticamente.</p>
+                  <div>
+                    <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>No modo automático, envie notificação de cobrança para todos os usuários de uma vez.</p>
+                    <button className="btn-p" onClick={sendBillingToAll} disabled={billingLoading} style={{ marginTop: 8 }}>
+                      {billingLoading ? '⏳ Enviando...' : '📨 Enviar cobrança para todos os usuários'}
+                    </button>
+                  </div>
                 )}
+                <button className="btn-p" onClick={saveConfig} style={{ marginTop: 12 }}>Salvar configurações</button>
+              </div>
+              <div className="card">
+                <div className="card-t">🚫 Bloqueio por inadimplência</div>
+                <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', margin: '8px 0' }}>
+                  Usuários bloqueados não conseguem acessar os painéis da plataforma. Use a aba "Usuários" para bloquear/desbloquear individualmente.
+                </p>
+                <div className="stats" style={{ gridTemplateColumns: 'repeat(2,1fr)' }}>
+                  <div className="stat green">
+                    <div className="stat-n">{allUsers.filter(u => !u.blocked).length}</div>
+                    <div className="stat-l">Ativos</div>
+                  </div>
+                  <div className="stat" style={{ background: 'hsl(var(--reds))' }}>
+                    <div className="stat-n">{allUsers.filter(u => u.blocked).length}</div>
+                    <div className="stat-l">Bloqueados</div>
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+
+          {tab === 'config' && (
+            <>
+              <div className="card">
+                <div className="card-t">⚙️ Configurações da plataforma</div>
+                <div className="fgrid">
+                  <div className="fg"><label className="fl">E-mail de suporte</label><input className="fi" value={cfg.support} onChange={e => setCfg({ ...cfg, support: e.target.value })} /></div>
+                  <div className="fg"><label className="fl">Limite diário de encaminhamentos</label><input className="fi" type="number" value={cfg.dailyLimit} onChange={e => setCfg({ ...cfg, dailyLimit: parseInt(e.target.value) || 3 })} min={1} /></div>
+                  <div className="fg"><label className="fl">Aprovação automática de anúncios</label>
+                    <select className="fi" value={cfg.autoApprove ? '1' : '0'} onChange={e => setCfg({ ...cfg, autoApprove: e.target.value === '1' })}>
+                      <option value="0">Não (aprovação manual)</option><option value="1">Sim</option>
+                    </select>
+                  </div>
+                  <div className="fg"><label className="fl">Máx. categorias por candidato</label><input className="fi" type="number" value={cfg.maxCats} onChange={e => setCfg({ ...cfg, maxCats: parseInt(e.target.value) || 3 })} min={1} max={11} /></div>
+                </div>
                 <button className="btn-p" onClick={saveConfig}>Salvar configurações</button>
               </div>
               <div className="card">
