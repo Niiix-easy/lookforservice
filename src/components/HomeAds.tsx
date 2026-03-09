@@ -91,7 +91,7 @@ const HomeAds = () => {
       <div
         className="ads-carousel"
         onMouseEnter={() => !isDragging && setPaused(true)}
-        onMouseLeave={() => { if (!isDragging) setPaused(false); }}
+        onMouseLeave={() => { if (isDragging) handleDragEnd(); else setPaused(false); }}
         // Touch events
         onTouchStart={(e) => handleDragStart(e.touches[0].clientX)}
         onTouchMove={(e) => handleDragMove(e.touches[0].clientX)}
@@ -100,7 +100,6 @@ const HomeAds = () => {
         onMouseDown={(e) => { e.preventDefault(); handleDragStart(e.clientX); }}
         onMouseMove={(e) => { if (isDragging) handleDragMove(e.clientX); }}
         onMouseUp={handleDragEnd}
-        onMouseLeave={() => { if (isDragging) handleDragEnd(); else setPaused(false); }}
         style={{ cursor: isDragging ? 'grabbing' : count > 1 ? 'grab' : 'default', userSelect: 'none' }}
       >
         {count > 1 && (
