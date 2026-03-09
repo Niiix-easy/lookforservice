@@ -238,11 +238,14 @@ const AdminPanel = () => {
             <div className="card">
               <div className="card-t">Todos os usuários</div>
               <table className="tbl">
-                <thead><tr><th>Nome</th><th>Tipo</th><th>Desde</th><th>Status</th><th>Ações</th></tr></thead>
+                <thead><tr><th>Nome / E-mail</th><th>Tipo</th><th>Desde</th><th>Status</th><th>Ações</th></tr></thead>
                 <tbody>
                   {allUsers.map(u => (
                     <tr key={u.id}>
-                      <td>{u.name || u.email}</td>
+                      <td>
+                        <div style={{ fontWeight: 500 }}>{u.name || '(sem nome)'}</div>
+                        <div style={{ fontSize: 12, color: 'hsl(var(--ink4))' }}>{u.email}</div>
+                      </td>
                       <td><span className={`badge ${u.role === 'admin' ? 'b-red' : u.role === 'company' ? 'b-blue' : 'b-green'}`}>{u.role}</span></td>
                       <td>{u.created || '—'}</td>
                       <td>
@@ -255,12 +258,12 @@ const AdminPanel = () => {
                           <>
                             <button
                               className={`btn-sm ${u.blocked ? 'ok' : 'del'}`}
-                              onClick={() => toggleBlock(u.email, u.blocked)}
+                              onClick={() => toggleBlock(u.uid, u.blocked)}
                             >
                               {u.blocked ? '✅ Desbloquear' : '🚫 Bloquear'}
                             </button>
                             {cfg.subscriptionMode === 'manual' && (
-                              <button className="btn-sm" onClick={() => sendBillingToUser(u.email, u.name)}>
+                              <button className="btn-sm" onClick={() => sendBillingToUser(u.uid, u.name)}>
                                 💳 Cobrar
                               </button>
                             )}

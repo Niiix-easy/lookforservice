@@ -231,7 +231,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const { data: profiles } = await supabase.from('profiles').select('*');
         if (profiles) {
           setAllUsers(profiles.map(p => ({
-            id: p.id, email: p.user_id, role: p.profile_type, created: p.created_at.slice(0, 10), name: p.name,
+            id: p.id, uid: p.user_id, email: (p as any).email || p.user_id, role: p.profile_type, created: p.created_at.slice(0, 10), name: p.name,
             blocked: (p as any).blocked || false,
           })));
         }
@@ -295,13 +295,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [user]);
 
   const refreshData = useCallback(async () => {
-    // Reload jobs and ads
+    // Reload jobs
     const { data: jobs } = await supabase.from('jobs').select('*').eq('status', 'active');
     if (jobs) setAllJobs(jobs.map(j => ({
       id: j.id, uid: j.user_id, title: j.title, cat: j.category,
       city: j.city, pt: j.pay_type, pv: Number(j.pay_value),
       desc: j.description || '', status: j.status, co: j.company_name || 'Empresa',
     })));
+    // Reload profiles for admin
+    const { data: profiles } = await supabase.from('profiles').select('*');
+    if (profiles) {
+      setAllUsers(profiles.map(p => ({
+        id: p.id, uid: p.user_id, email: (p as any).email || p.user_id, role: p.profile_type, created: p.created_at.slice(0, 10), name: p.name,
+        blocked: (p as any).blocked || false,
+      })));
+    }
   }, []);
 
   return (
