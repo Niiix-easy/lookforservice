@@ -80,6 +80,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [allUsers, setAllUsers] = useState<any[]>([]);
   const [allJobs, setAllJobs] = useState<Job[]>([]);
   const [allRefs, setAllRefs] = useState<Ref[]>([]);
+  const [candidateInterests, setCandidateInterests] = useState<CandidateInterest[]>([]);
   const [cfg, setCfg] = useState<AppConfig>({ support: 'neersoftwarebr@gmail.com', dailyLimit: 3, autoApprove: false, maxCats: 3, subscriptionMode: 'free', pixKey: '', profileVisibility: 'free' });
   const [selFmt, setSelFmt] = useState<string | null>(null);
   const [selDur, setSelDur] = useState<string | null>(null);
