@@ -56,6 +56,19 @@ Deno.serve(async (req) => {
       title = job?.title || 'Vaga';
     }
 
+    // Check if candidate has referral_status preference disabled
+    const { data: pref } = await supabase
+      .from('notification_preferences')
+      .select('referral_status')
+      .eq('user_id', referral.candidate_id)
+      .maybeSingle();
+
+    if (pref && pref.referral_status === false) {
+      return new Response(JSON.stringify({ notified: false, reason: 'opted out' }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     const statusLabel = statusLabels[new_status] || new_status;
     const oldLabel = statusLabels[old_status] || old_status || '—';
 
