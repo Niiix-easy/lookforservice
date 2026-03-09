@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { lovable } from '@/integrations/lovable/index';
+import logo from '@/assets/logo.png';
 
 const Register = () => {
   const [email, setEmail] = useState('');
@@ -36,6 +37,7 @@ const Register = () => {
   return (
     <div className="auth">
       <div className="auth-c">
+        <img src={logo} alt="Look For Service" style={{ height: 70, margin: '0 auto 16px', display: 'block' }} />
         <h2 className="auth-t">Criar conta</h2>
         <p className="auth-s">Escolha seu tipo de acesso</p>
 

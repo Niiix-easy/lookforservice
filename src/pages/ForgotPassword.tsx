@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
+import logo from '@/assets/logo.png';
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState('');
@@ -23,6 +24,7 @@ const ForgotPassword = () => {
   return (
     <div className="auth">
       <div className="auth-c">
+        <img src={logo} alt="Look For Service" style={{ height: 70, margin: '0 auto 16px', display: 'block' }} />
         <h2 className="auth-t">Recuperar senha</h2>
         {sent ? (
           <div>
