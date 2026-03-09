@@ -40,6 +40,25 @@ const HomeAds = () => {
         className="ads-carousel"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
+        onTouchStart={(e) => {
+          touchStart.current = e.touches[0].clientX;
+          touchDelta.current = 0;
+          setPaused(true);
+        }}
+        onTouchMove={(e) => {
+          if (touchStart.current !== null) {
+            touchDelta.current = e.touches[0].clientX - touchStart.current;
+          }
+        }}
+        onTouchEnd={() => {
+          if (Math.abs(touchDelta.current) > 50) {
+            if (touchDelta.current < 0) next();
+            else prev();
+          }
+          touchStart.current = null;
+          touchDelta.current = 0;
+          setPaused(false);
+        }}
       >
         {count > 1 && (
           <button className="ads-arrow ads-arrow-l" onClick={prev} aria-label="Anterior">
