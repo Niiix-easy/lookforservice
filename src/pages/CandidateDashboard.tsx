@@ -15,7 +15,7 @@ const CandidateDashboard = () => {
   const {
     cProfile, setCProfile, cCats, setCCats, cRefs, allJobs, cfg, saveProfileToDB,
     candidateInterests, setCandidateInterests, saveInterestToDB, deleteInterestFromDB,
-    refreshData,
+    refreshData, dataLoading,
   } = useApp();
   const navigate = useNavigate();
   const [tab, setTab] = useState('profile');
