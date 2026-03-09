@@ -46,6 +46,7 @@ const Home = () => {
             </div>
           </div>
         </div>
+        <InstallBanner />
         <div className="sec">
           <div className="s-lbl">Como funciona</div>
           <h2 className="s-t">Simples, rápido, direto</h2>
