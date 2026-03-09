@@ -24,7 +24,7 @@ export const useUnreadNotifications = (userId: string | undefined) => {
   const prevCount = useRef(-1);
 
   useEffect(() => {
-    if (!userId) { setCount(0); prevCount.current = 0; return; }
+    if (!userId) { setCount(0); prevCount.current = -1; return; }
 
     const fetchCount = async () => {
       const { count: c } = await supabase
