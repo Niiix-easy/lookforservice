@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import HomeAds from '@/components/HomeAds';
+import InstallBanner from '@/components/InstallBanner';
 import logo from '@/assets/logo.png';
 
 const Home = () => {
