@@ -106,6 +106,42 @@ export type Database = {
           },
         ]
       }
+      candidate_interests: {
+        Row: {
+          category: string
+          city: string
+          created_at: string
+          description: string | null
+          id: string
+          pay_type: string | null
+          pay_value: number | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          category: string
+          city: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          pay_type?: string | null
+          pay_value?: number | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          city?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          pay_type?: string | null
+          pay_value?: number | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       company_contacts: {
         Row: {
           contact_type: string
