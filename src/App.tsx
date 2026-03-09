@@ -21,6 +21,7 @@ const CompanyDashboard = lazy(() => import("./pages/CompanyDashboard"));
 const Advertise = lazy(() => import("./pages/Advertise"));
 const AdWizard = lazy(() => import("./pages/AdWizard"));
 const AdminPanel = lazy(() => import("./pages/AdminPanel"));
+const Install = lazy(() => import("./pages/Install"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
