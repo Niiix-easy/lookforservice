@@ -9,7 +9,7 @@ const Navbar = () => {
   const { user, profile, userRole, signOut } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-  const { canInstall, install } = usePWAInstall();
+  const { canInstall, install, isStandalone } = usePWAInstall();
   const [unreadCount, setUnreadCount] = useState(0);
 
   const isAdmin = userRole === 'admin';
