@@ -36,7 +36,24 @@ const AdminPanel = () => {
   const deact = (id: string) => setAds(ads.map(a => a.id === id ? { ...a, status: 'expired' } : a));
   const delAd = (id: string) => { if (confirm('Excluir este anúncio?')) setAds(ads.filter(a => a.id !== id)); };
 
-  const saveConfig = () => {
+  const saveConfig = async () => {
+    // Save all config to platform_config table
+    const configs = [
+      { key: 'support_email', value: cfg.support },
+      { key: 'daily_limit', value: String(cfg.dailyLimit) },
+      { key: 'auto_approve', value: String(cfg.autoApprove) },
+      { key: 'max_categories', value: String(cfg.maxCats) },
+      { key: 'subscription_mode', value: cfg.subscriptionMode },
+      { key: 'pix_key', value: cfg.pixKey },
+    ];
+    for (const c of configs) {
+      const { data } = await supabase.from('platform_config').select('id').eq('key', c.key).maybeSingle();
+      if (data) {
+        await supabase.from('platform_config').update({ value: c.value }).eq('key', c.key);
+      } else {
+        await supabase.from('platform_config').insert({ key: c.key, value: c.value });
+      }
+    }
     setCfgAlert({ type: 'a-ok', msg: '✅ Configurações salvas com sucesso!' });
     setTimeout(() => setCfgAlert(null), 4000);
   };
