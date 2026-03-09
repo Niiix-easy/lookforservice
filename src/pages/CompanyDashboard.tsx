@@ -333,6 +333,7 @@ const CompanyDashboard = () => {
                 })}
             </div>
           )}
+          </div>
         </main>
       </div>
       {jfOpen && (
