@@ -49,7 +49,7 @@ self.addEventListener('push', (event) => {
       data: { url: data.url || '/' },
       vibrate: [200, 100, 200],
       silent: false,
-    })
+    } as any)
   );
 });
 
