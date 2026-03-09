@@ -47,7 +47,7 @@ const Home = () => {
         <div className="sec">
           <div className="cta-band">
             <div>
-              <div className="cta-t">Pronto para o próximo emprego?</div>
+              <div className="cta-t">Pronto para o próximo trabalho?</div>
               <div className="cta-d">11 categorias · 15 cidades do MT · encaminhamento em 1 clique</div>
             </div>
             <Link to="/cadastro" className="btn-cta">Criar conta gratuita →</Link>
