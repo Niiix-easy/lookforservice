@@ -53,7 +53,20 @@ const Navbar = () => {
             </>
           ) : (
             <>
-              <span className="nav-role">{roleLabel}</span>
+              <Link to={panelPath} onClick={() => setOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: 6, textDecoration: 'none' }}>
+                <div style={{
+                  width: 30, height: 30, borderRadius: '50%', overflow: 'hidden',
+                  background: 'hsl(var(--paper2))', border: '2px solid hsl(var(--paper3))',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+                }}>
+                  {avatarUrl ? (
+                    <img src={avatarUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  ) : (
+                    <span style={{ fontSize: 14 }}>👤</span>
+                  )}
+                </div>
+                <span className="nav-role">{roleLabel}</span>
+              </Link>
               {isAdmin && (
                 <Link to="/admin" className="nav-link" style={{ fontWeight: 700, color: 'hsl(var(--red))' }} onClick={() => setOpen(false)}>
                   ⚙ Admin
