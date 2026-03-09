@@ -32,5 +32,5 @@ export const usePWAInstall = () => {
     setCanInstall(false);
   };
 
-  return { canInstall, install };
+  return { canInstall, install, isStandalone };
 };
