@@ -9,7 +9,7 @@ const Navbar = () => {
   const { user, profile, userRole, signOut } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-  const { canInstall, install } = usePWAInstall();
+  const { canInstall, install, isStandalone } = usePWAInstall();
   const [unreadCount, setUnreadCount] = useState(0);
 
   const isAdmin = userRole === 'admin';
@@ -66,7 +66,7 @@ const Navbar = () => {
         <div className={`nav-links ${open ? 'open' : ''}`}>
           <Link to="/vagas" className="nav-link" onClick={() => setOpen(false)}>Vagas</Link>
           <Link to="/anunciar" className="nav-adv" onClick={() => setOpen(false)}>📣 Anunciar</Link>
-          {canInstall ? (
+          {!isStandalone && (canInstall ? (
             <button className="nav-link" onClick={() => { install(); setOpen(false); }} style={{ fontWeight: 600, color: 'hsl(var(--green))' }}>
               📲 Instalar App
             </button>
@@ -74,7 +74,7 @@ const Navbar = () => {
             <Link to="/instalar" className="nav-link" onClick={() => setOpen(false)} style={{ fontWeight: 600, color: 'hsl(var(--green))' }}>
               📲 Instalar App
             </Link>
-          )}
+          ))}
           {user && (
             <Link to={panelPath} className="nav-link" onClick={() => setOpen(false)}>Painel</Link>
           )}
