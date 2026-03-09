@@ -21,7 +21,7 @@ const playNotifSound = () => {
 
 export const useUnreadNotifications = (userId: string | undefined) => {
   const [count, setCount] = useState(0);
-  const prevCount = useRef(0);
+  const prevCount = useRef(-1);
 
   useEffect(() => {
     if (!userId) { setCount(0); prevCount.current = 0; return; }
