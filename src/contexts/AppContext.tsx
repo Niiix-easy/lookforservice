@@ -23,9 +23,13 @@ export interface CProfile {
 export interface CoProfile { name: string; city: string; wa: string; }
 export interface Contact { id: string; name: string; wa: string; }
 export interface AuditEntry { id: string; rid: string; old: string; nw: string; at: string; }
+export interface CandidateInterest {
+  id: string; uid: string; cat: string; city: string; desc: string;
+  pt: string; pv: number; status: string; created: string; userName?: string;
+}
 export interface AppConfig {
   support: string; dailyLimit: number; autoApprove: boolean; maxCats: number;
-  subscriptionMode: string; pixKey: string;
+  subscriptionMode: string; pixKey: string; profileVisibility: string;
 }
 
 interface AppState {
@@ -41,6 +45,7 @@ interface AppState {
   coAudit: AuditEntry[]; setCoAudit: (a: AuditEntry[]) => void;
   ads: Ad[]; setAds: (a: Ad[]) => void;
   allUsers: any[]; allJobs: Job[]; allRefs: Ref[];
+  candidateInterests: CandidateInterest[]; setCandidateInterests: (i: CandidateInterest[]) => void;
   cfg: AppConfig; setCfg: (c: AppConfig) => void;
   selFmt: string | null; setSelFmt: (f: string | null) => void;
   selDur: string | null; setSelDur: (d: string | null) => void;
@@ -51,6 +56,8 @@ interface AppState {
   deleteJobFromDB: (id: string) => Promise<void>;
   createReferralInDB: (ref: any) => Promise<void>;
   submitAdToDB: (ad: any) => Promise<void>;
+  saveInterestToDB: (interest: any) => Promise<string | null>;
+  deleteInterestFromDB: (id: string) => Promise<void>;
   refreshData: () => Promise<void>;
 }
 
@@ -73,7 +80,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [allUsers, setAllUsers] = useState<any[]>([]);
   const [allJobs, setAllJobs] = useState<Job[]>([]);
   const [allRefs, setAllRefs] = useState<Ref[]>([]);
-  const [cfg, setCfg] = useState<AppConfig>({ support: 'neersoftwarebr@gmail.com', dailyLimit: 3, autoApprove: false, maxCats: 3, subscriptionMode: 'free', pixKey: '' });
+  const [candidateInterests, setCandidateInterests] = useState<CandidateInterest[]>([]);
+  const [cfg, setCfg] = useState<AppConfig>({ support: 'neersoftwarebr@gmail.com', dailyLimit: 3, autoApprove: false, maxCats: 3, subscriptionMode: 'free', pixKey: '', profileVisibility: 'free' });
   const [selFmt, setSelFmt] = useState<string | null>(null);
   const [selDur, setSelDur] = useState<string | null>(null);
   const [wData, setWData] = useState<any>({});
@@ -93,6 +101,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           maxCats: parseInt(cfgMap['max_categories'] || '3'),
           subscriptionMode: cfgMap['subscription_mode'] || 'free',
           pixKey: cfgMap['pix_key'] || '',
+          profileVisibility: cfgMap['profile_visibility'] || 'free',
         });
       }
     };
@@ -132,6 +141,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
     loadAds();
   }, [user]);
+
+  // Load candidate interests for public listing
+  useEffect(() => {
+    const loadInterests = async () => {
+      const { data } = await supabase.from('candidate_interests').select('*').eq('status', 'active');
+      if (data) {
+        setCandidateInterests((data as any[]).map(i => ({
+          id: i.id, uid: i.user_id, cat: i.category, city: i.city,
+          desc: i.description || '', pt: i.pay_type, pv: Number(i.pay_value),
+          status: i.status, created: i.created_at,
+        })));
+      }
+    };
+    loadInterests();
+  }, []);
 
   // Load user-specific data when authenticated
   useEffect(() => {
@@ -303,15 +327,35 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   }, [user]);
 
+  const saveInterestToDB = useCallback(async (interest: any) => {
+    if (!user) return null;
+    if (interest.id) {
+      await supabase.from('candidate_interests').update({
+        category: interest.cat, city: interest.city, description: interest.desc,
+        pay_type: interest.pt, pay_value: interest.pv, status: interest.status || 'active',
+      }).eq('id', interest.id);
+      return interest.id;
+    } else {
+      const { data } = await supabase.from('candidate_interests').insert({
+        user_id: user.id, category: interest.cat, city: interest.city,
+        description: interest.desc || '', pay_type: interest.pt,
+        pay_value: interest.pv || 0, status: 'active',
+      }).select('id').single();
+      return data?.id || null;
+    }
+  }, [user]);
+
+  const deleteInterestFromDB = useCallback(async (id: string) => {
+    await supabase.from('candidate_interests').delete().eq('id', id);
+  }, []);
+
   const refreshData = useCallback(async () => {
-    // Reload jobs
     const { data: jobs } = await supabase.from('jobs').select('*').eq('status', 'active');
     if (jobs) setAllJobs(jobs.map(j => ({
       id: j.id, uid: j.user_id, title: j.title, cat: j.category,
       city: j.city, pt: j.pay_type, pv: Number(j.pay_value),
       desc: j.description || '', status: j.status, co: j.company_name || 'Empresa',
     })));
-    // Reload profiles for admin
     const { data: profiles } = await supabase.from('profiles').select('*');
     const { data: roles } = await supabase.from('user_roles').select('*');
     if (profiles) {
@@ -325,6 +369,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         blocked: (p as any).blocked || false,
       })));
     }
+    // Reload interests
+    const { data: ints } = await supabase.from('candidate_interests').select('*').eq('status', 'active');
+    if (ints) {
+      setCandidateInterests((ints as any[]).map(i => ({
+        id: i.id, uid: i.user_id, cat: i.category, city: i.city,
+        desc: i.description || '', pt: i.pay_type, pv: Number(i.pay_value),
+        status: i.status, created: i.created_at,
+      })));
+    }
   }, []);
 
   return (
@@ -333,10 +386,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       cRefToday, setCRefToday, coProfile, setCoProfile,
       coContacts, setCoContacts, coJobs, setCoJobs, coRefs, setCoRefs,
       coAudit, setCoAudit, ads, setAds, allUsers, allJobs, allRefs,
+      candidateInterests, setCandidateInterests,
       cfg, setCfg, selFmt, setSelFmt, selDur, setSelDur,
       wData, setWData, wLogo, setWLogo,
       saveProfileToDB, saveJobToDB, deleteJobFromDB,
-      createReferralInDB, submitAdToDB, refreshData,
+      createReferralInDB, submitAdToDB, saveInterestToDB, deleteInterestFromDB,
+      refreshData,
     }}>
       {children}
     </AppContext.Provider>

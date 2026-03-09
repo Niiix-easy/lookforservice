@@ -10,7 +10,10 @@ import AvatarUpload from '@/components/AvatarUpload';
 
 const CandidateDashboard = () => {
   const { user, profile, signOut } = useAuth();
-  const { cProfile, setCProfile, cCats, setCCats, cRefs, allJobs, cfg, saveProfileToDB } = useApp();
+  const {
+    cProfile, setCProfile, cCats, setCCats, cRefs, allJobs, cfg, saveProfileToDB,
+    candidateInterests, setCandidateInterests, saveInterestToDB, deleteInterestFromDB,
+  } = useApp();
   const navigate = useNavigate();
   const [tab, setTab] = useState('profile');
   const [alert, setAlert] = useState<{ type: string; msg: string } | null>(null);
@@ -21,6 +24,15 @@ const CandidateDashboard = () => {
   const [pv, setPv] = useState(cProfile?.pv?.toString() || '');
   const [selectedJob, setSelectedJob] = useState<string | null>(null);
   const [avatarUrl, setAvatarUrl] = useState((profile as any)?.avatar_url || '');
+
+  // Interest form state
+  const [intOpen, setIntOpen] = useState(false);
+  const [intCat, setIntCat] = useState(CATS[0].id);
+  const [intCity, setIntCity] = useState(MT_CITIES[0]);
+  const [intDesc, setIntDesc] = useState('');
+  const [intPt, setIntPt] = useState('monthly');
+  const [intPv, setIntPv] = useState('');
+  const [intAlert, setIntAlert] = useState('');
 
   if (!user) { navigate('/login'); return null; }
   if (profile?.blocked) {
@@ -57,6 +69,26 @@ const CandidateDashboard = () => {
     setTimeout(() => setAlert(null), 4000);
   };
 
+  const myInterests = candidateInterests.filter(i => i.uid === user.id);
+
+  const saveInterest = async () => {
+    if (!intCat || !intCity) { setIntAlert('Selecione categoria e cidade.'); return; }
+    const newInt = { cat: intCat, city: intCity, desc: intDesc.trim(), pt: intPt, pv: parseFloat(intPv) || 0 };
+    const newId = await saveInterestToDB(newInt);
+    if (newId) {
+      setCandidateInterests([...candidateInterests, { ...newInt, id: newId, uid: user.id, status: 'active', created: new Date().toISOString() }]);
+    }
+    setIntOpen(false); setIntDesc(''); setIntPv('');
+    setAlert({ type: 'a-ok', msg: '✅ Interesse publicado!' });
+    setTimeout(() => setAlert(null), 3000);
+  };
+
+  const delInterest = async (id: string) => {
+    if (!confirm('Excluir este interesse?')) return;
+    await deleteInterestFromDB(id);
+    setCandidateInterests(candidateInterests.filter(i => i.id !== id));
+  };
+
   const candJobs = allJobs.filter(j => j.status === 'active' && (cCats.length === 0 || cCats.includes(j.cat)));
   const candRefs = cRefs.filter(r => r.cid === user.id);
 
@@ -68,6 +100,7 @@ const CandidateDashboard = () => {
           <div className="sb-nav">
             <button className={`sb-item ${tab === 'profile' ? 'on' : ''}`} onClick={() => setTab('profile')}><span className="sb-icon">👤</span>Meu Perfil</button>
             <button className={`sb-item ${tab === 'jobs' ? 'on' : ''}`} onClick={() => setTab('jobs')}><span className="sb-icon">🔍</span>Buscar Vagas</button>
+            <button className={`sb-item ${tab === 'interests' ? 'on' : ''}`} onClick={() => setTab('interests')}><span className="sb-icon">⭐</span>Meus Interesses</button>
             <button className={`sb-item ${tab === 'referrals' ? 'on' : ''}`} onClick={() => setTab('referrals')}><span className="sb-icon">📨</span>Encaminhamentos</button>
             <div className="sb-div" />
             <Link to="/anunciar" className="sb-item"><span className="sb-icon">📣</span>Anunciar</Link>
@@ -80,6 +113,7 @@ const CandidateDashboard = () => {
             tabs={[
               { id: 'profile', icon: '👤', label: 'Perfil' },
               { id: 'jobs', icon: '🔍', label: 'Vagas' },
+              { id: 'interests', icon: '⭐', label: 'Interesses' },
               { id: 'referrals', icon: '📨', label: 'Encaminhamentos' },
             ]}
             active={tab}
@@ -137,6 +171,62 @@ const CandidateDashboard = () => {
                   </div>
                 ))}
               </div>
+            </div>
+          )}
+          {tab === 'interests' && (
+            <div>
+              <div className="card-h">
+                <div className="card-t" style={{ margin: 0 }}>Meus interesses de vaga</div>
+                <button className="btn-p" style={{ fontSize: 14, padding: '9px 16px' }} onClick={() => { setIntAlert(''); setIntOpen(true); }}>+ Publicar interesse</button>
+              </div>
+              {alert && <div className={`alert ${alert.type}`}>{alert.msg}</div>}
+              <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', marginBottom: 12 }}>
+                Publique seus interesses de vaga para que empresas possam encontrar você.
+              </p>
+              {!myInterests.length ? (
+                <div className="card"><p style={{ fontSize: 13, color: 'hsl(var(--ink3))' }}>Nenhum interesse publicado ainda.</p></div>
+              ) : myInterests.map(i => (
+                <div key={i.id} className="li">
+                  <div>
+                    <div className="li-t">{catN(i.cat)}</div>
+                    <div className="li-s">{i.city} · {payL(i.pt)} {brl(i.pv)}</div>
+                    {i.desc && <div className="li-s">{i.desc}</div>}
+                    <div style={{ marginTop: 4 }}><span className="badge b-green">Ativo</span></div>
+                  </div>
+                  <button className="btn-sm del" onClick={() => delInterest(i.id)}>🗑 Excluir</button>
+                </div>
+              ))}
+
+              {intOpen && (
+                <div className="ov open" onClick={e => { if (e.target === e.currentTarget) setIntOpen(false); }}>
+                  <div className="modal">
+                    <button className="modal-x" onClick={() => setIntOpen(false)}>×</button>
+                    <h3 style={{ fontFamily: 'var(--fd)', fontSize: 20, fontWeight: 800, marginBottom: 14 }}>Publicar interesse</h3>
+                    {intAlert && <div className="alert a-err">{intAlert}</div>}
+                    <div className="fgrid">
+                      <div className="fg"><label className="fl">Categoria *</label>
+                        <select className="fi" value={intCat} onChange={e => setIntCat(e.target.value)}>{CATS.map(c => <option key={c.id} value={c.id}>{c.n}</option>)}</select>
+                      </div>
+                      <div className="fg"><label className="fl">Cidade *</label>
+                        <select className="fi" value={intCity} onChange={e => setIntCity(e.target.value)}>{MT_CITIES.map(c => <option key={c}>{c}</option>)}</select>
+                      </div>
+                    </div>
+                    <div className="fgrid">
+                      <div className="fg"><label className="fl">Tipo pgto</label>
+                        <select className="fi" value={intPt} onChange={e => setIntPt(e.target.value)}>
+                          <option value="monthly">Mensal</option><option value="daily">Diária</option><option value="hourly">Por hora</option>
+                        </select>
+                      </div>
+                      <div className="fg"><label className="fl">Pretensão (R$)</label><input className="fi" type="number" value={intPv} onChange={e => setIntPv(e.target.value)} step="0.01" /></div>
+                    </div>
+                    <div className="fg"><label className="fl">Descrição (opcional)</label><textarea className="fi" rows={3} value={intDesc} onChange={e => setIntDesc(e.target.value)} placeholder="Descreva sua experiência e o que procura…" /></div>
+                    <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+                      <button className="btn-p" onClick={saveInterest}>💾 Publicar</button>
+                      <button className="btn-s" onClick={() => setIntOpen(false)}>Cancelar</button>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           )}
           {tab === 'referrals' && (

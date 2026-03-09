@@ -14,6 +14,7 @@ const CompanyDashboard = () => {
     coProfile, setCoProfile, coContacts, setCoContacts,
     coJobs, setCoJobs, coRefs, setCoRefs, coAudit, setCoAudit,
     saveProfileToDB, saveJobToDB, deleteJobFromDB,
+    candidateInterests, cfg,
   } = useApp();
   const [tab, setTab] = useState('dash');
   const [alert, setAlert] = useState<{ type: string; msg: string } | null>(null);
@@ -125,9 +126,9 @@ const CompanyDashboard = () => {
         <aside className="sidebar">
           <div className="sb-lbl">Empresa</div>
           <div className="sb-nav">
-            {['dash', 'profile', 'contacts', 'jobs', 'referrals', 'audit'].map(t => {
-              const icons: Record<string, string> = { dash: '📊', profile: '🏢', contacts: '👥', jobs: '📋', referrals: '📨', audit: '🔍' };
-              const labels: Record<string, string> = { dash: 'Dashboard', profile: 'Perfil', contacts: 'Contatos RH', jobs: 'Minhas Vagas', referrals: 'Encaminhamentos', audit: 'Auditoria' };
+            {['dash', 'profile', 'contacts', 'jobs', 'candidates', 'referrals', 'audit'].map(t => {
+              const icons: Record<string, string> = { dash: '📊', profile: '🏢', contacts: '👥', jobs: '📋', candidates: '⭐', referrals: '📨', audit: '🔍' };
+              const labels: Record<string, string> = { dash: 'Dashboard', profile: 'Perfil', contacts: 'Contatos RH', jobs: 'Minhas Vagas', candidates: 'Candidatos', referrals: 'Encaminhamentos', audit: 'Auditoria' };
               return <button key={t} className={`sb-item ${tab === t ? 'on' : ''}`} onClick={() => setTab(t)}><span className="sb-icon">{icons[t]}</span>{labels[t]}</button>;
             })}
             <div className="sb-div" />
@@ -143,6 +144,7 @@ const CompanyDashboard = () => {
               { id: 'profile', icon: '🏢', label: 'Perfil' },
               { id: 'contacts', icon: '👥', label: 'RH' },
               { id: 'jobs', icon: '📋', label: 'Vagas' },
+              { id: 'candidates', icon: '⭐', label: 'Candidatos' },
               { id: 'referrals', icon: '📨', label: 'Encam.' },
               { id: 'audit', icon: '🔍', label: 'Auditoria' },
             ]}
@@ -254,6 +256,40 @@ const CompanyDashboard = () => {
                   </div>
                 ))}
             </>
+          )}
+          {tab === 'candidates' && (
+            <div>
+              <div className="card-h"><div className="card-t" style={{ margin: 0 }}>⭐ Candidatos interessados</div></div>
+              {cfg.profileVisibility === 'paid' ? (
+                <div className="card" style={{ textAlign: 'center', padding: '40px 20px' }}>
+                  <div style={{ fontSize: 48, marginBottom: 12 }}>🔒</div>
+                  <h3 style={{ fontFamily: 'var(--fd)', fontSize: 18, fontWeight: 700, marginBottom: 8 }}>Recurso pago</h3>
+                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', maxWidth: 400, margin: '0 auto' }}>
+                    A visualização de perfis de candidatos é um recurso pago. Entre em contato com o suporte para ativar.
+                  </p>
+                  <a href={`mailto:${cfg.support}`} className="btn-p" style={{ marginTop: 16, display: 'inline-block' }}>Entrar em contato</a>
+                </div>
+              ) : (
+                <>
+                  <p style={{ fontSize: 13, color: 'hsl(var(--ink3))', marginBottom: 12 }}>
+                    Veja candidatos que publicaram seus interesses de vaga na plataforma.
+                  </p>
+                  {!candidateInterests.length ? (
+                    <div className="card"><p style={{ fontSize: 13, color: 'hsl(var(--ink3))' }}>Nenhum candidato publicou interesses ainda.</p></div>
+                  ) : candidateInterests.filter(i => i.status === 'active').map(i => (
+                    <div key={i.id} className="li">
+                      <div>
+                        <div className="li-t">{catN(i.cat)}</div>
+                        <div className="li-s">{i.city} · {payL(i.pt)} {brl(i.pv)}</div>
+                        {i.desc && <div className="li-s" style={{ marginTop: 4 }}>{i.desc}</div>}
+                        <div className="li-s" style={{ fontSize: 11, marginTop: 4 }}>Publicado: {new Date(i.created).toLocaleDateString('pt-BR')}</div>
+                      </div>
+                      <span className="badge b-green">Disponível</span>
+                    </div>
+                  ))}
+                </>
+              )}
+            </div>
           )}
           {tab === 'referrals' && (
             <>
