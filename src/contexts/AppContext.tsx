@@ -327,15 +327,35 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   }, [user]);
 
+  const saveInterestToDB = useCallback(async (interest: any) => {
+    if (!user) return null;
+    if (interest.id) {
+      await supabase.from('candidate_interests').update({
+        category: interest.cat, city: interest.city, description: interest.desc,
+        pay_type: interest.pt, pay_value: interest.pv, status: interest.status || 'active',
+      }).eq('id', interest.id);
+      return interest.id;
+    } else {
+      const { data } = await supabase.from('candidate_interests').insert({
+        user_id: user.id, category: interest.cat, city: interest.city,
+        description: interest.desc || '', pay_type: interest.pt,
+        pay_value: interest.pv || 0, status: 'active',
+      }).select('id').single();
+      return data?.id || null;
+    }
+  }, [user]);
+
+  const deleteInterestFromDB = useCallback(async (id: string) => {
+    await supabase.from('candidate_interests').delete().eq('id', id);
+  }, []);
+
   const refreshData = useCallback(async () => {
-    // Reload jobs
     const { data: jobs } = await supabase.from('jobs').select('*').eq('status', 'active');
     if (jobs) setAllJobs(jobs.map(j => ({
       id: j.id, uid: j.user_id, title: j.title, cat: j.category,
       city: j.city, pt: j.pay_type, pv: Number(j.pay_value),
       desc: j.description || '', status: j.status, co: j.company_name || 'Empresa',
     })));
-    // Reload profiles for admin
     const { data: profiles } = await supabase.from('profiles').select('*');
     const { data: roles } = await supabase.from('user_roles').select('*');
     if (profiles) {
@@ -349,6 +369,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         blocked: (p as any).blocked || false,
       })));
     }
+    // Reload interests
+    const { data: ints } = await supabase.from('candidate_interests').select('*').eq('status', 'active');
+    if (ints) {
+      setCandidateInterests((ints as any[]).map(i => ({
+        id: i.id, uid: i.user_id, cat: i.category, city: i.city,
+        desc: i.description || '', pt: i.pay_type, pv: Number(i.pay_value),
+        status: i.status, created: i.created_at,
+      })));
+    }
   }, []);
 
   return (
@@ -357,10 +386,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       cRefToday, setCRefToday, coProfile, setCoProfile,
       coContacts, setCoContacts, coJobs, setCoJobs, coRefs, setCoRefs,
       coAudit, setCoAudit, ads, setAds, allUsers, allJobs, allRefs,
+      candidateInterests, setCandidateInterests,
       cfg, setCfg, selFmt, setSelFmt, selDur, setSelDur,
       wData, setWData, wLogo, setWLogo,
       saveProfileToDB, saveJobToDB, deleteJobFromDB,
-      createReferralInDB, submitAdToDB, refreshData,
+      createReferralInDB, submitAdToDB, saveInterestToDB, deleteInterestFromDB,
+      refreshData,
     }}>
       {children}
     </AppContext.Provider>
