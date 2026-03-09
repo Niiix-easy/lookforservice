@@ -87,7 +87,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [selDur, setSelDur] = useState<string | null>(null);
   const [wData, setWData] = useState<any>({});
   const [wLogo, setWLogo] = useState<string | null>(null);
-
+  const [dataLoading, setDataLoading] = useState(true);
   // Load platform config
   useEffect(() => {
     const loadConfig = async () => {
