@@ -4,6 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import HomeAds from '@/components/HomeAds';
 import InstallBanner from '@/components/InstallBanner';
 import PushPermission from '@/components/PushPermission';
+import { usePWAInstall } from '@/hooks/usePWAInstall';
 import logo from '@/assets/logo.png';
 
 const Home = () => {
