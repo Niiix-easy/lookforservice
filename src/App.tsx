@@ -49,26 +49,28 @@ const App = () => (
             <Navbar />
             <NotificationBanner />
             <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/vagas" element={<Jobs />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/cadastro" element={<Register />} />
-                <Route path="/esqueci-senha" element={<ForgotPassword />} />
-                <Route path="/redefinir-senha" element={<ResetPassword />} />
-                <Route path="/candidato" element={<CandidateDashboard />} />
-                <Route path="/empresa" element={<CompanyDashboard />} />
-                <Route path="/anunciar" element={<Advertise />} />
-                <Route path="/criar-anuncio" element={<AdWizard />} />
-                <Route path="/admin" element={<AdminPanel />} />
-                <Route path="/instalar" element={<Install />} />
-                <Route path="/ajuda-notificacoes" element={<HelpNotifications />} />
-                <Route path="/sobre" element={<About />} />
-                <Route path="/termos" element={<Terms />} />
-                <Route path="/privacidade" element={<Privacy />} />
-                <Route path="/contato" element={<Contact />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
+              <RouteTransition>
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/vagas" element={<Jobs />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/cadastro" element={<Register />} />
+                  <Route path="/esqueci-senha" element={<ForgotPassword />} />
+                  <Route path="/redefinir-senha" element={<ResetPassword />} />
+                  <Route path="/candidato" element={<CandidateDashboard />} />
+                  <Route path="/empresa" element={<CompanyDashboard />} />
+                  <Route path="/anunciar" element={<Advertise />} />
+                  <Route path="/criar-anuncio" element={<AdWizard />} />
+                  <Route path="/admin" element={<AdminPanel />} />
+                  <Route path="/instalar" element={<Install />} />
+                  <Route path="/ajuda-notificacoes" element={<HelpNotifications />} />
+                  <Route path="/sobre" element={<About />} />
+                  <Route path="/termos" element={<Terms />} />
+                  <Route path="/privacidade" element={<Privacy />} />
+                  <Route path="/contato" element={<Contact />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </RouteTransition>
             </Suspense>
           </AppProvider>
         </AuthProvider>
