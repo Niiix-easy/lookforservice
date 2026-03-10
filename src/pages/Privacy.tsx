@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import useSEO from '@/hooks/useSEO';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import SoundToggle from '@/components/SoundToggle';
 
 const sections = [
   { t: '1. Dados que Coletamos', c: 'Coletamos os dados fornecidos por você no cadastro: nome, e-mail, cidade, WhatsApp, categorias de interesse e tipo de perfil (candidato ou empresa). Também coletamos dados de uso como páginas visitadas e interações.' },
