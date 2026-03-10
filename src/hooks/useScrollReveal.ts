@@ -101,8 +101,9 @@ function playRevealSound() {
   }
 }
 
-// Tap sound — slightly different tone for button interactions
+// Tap sound — slightly different tone for button interactions (respects global preference)
 export function playTapSound() {
+  if (!isSoundEnabled()) return;
   try {
     if (!audioCtx) audioCtx = new AudioContext();
     const osc = audioCtx.createOscillator();

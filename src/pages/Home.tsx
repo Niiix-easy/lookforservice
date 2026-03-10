@@ -93,6 +93,8 @@ const Home = () => {
         <Link to="/ajuda-notificacoes">Ajuda — Notificações</Link>
         <span>|</span>
         <Link to="/anunciar">Anunciar</Link>
+        <span>|</span>
+        <SoundToggle />
       </div>
     </div>
   );
