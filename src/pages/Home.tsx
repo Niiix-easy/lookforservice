@@ -4,6 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import HomeAds from '@/components/HomeAds';
 import InstallBanner from '@/components/InstallBanner';
 import PushPermission from '@/components/PushPermission';
+import SoundToggle from '@/components/SoundToggle';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 import { useScrollReveal, useScrollRevealGroup, playTapSound } from '@/hooks/useScrollReveal';
 import logo from '@/assets/logo.png';
@@ -92,6 +93,8 @@ const Home = () => {
         <Link to="/ajuda-notificacoes">Ajuda — Notificações</Link>
         <span>|</span>
         <Link to="/anunciar">Anunciar</Link>
+        <span>|</span>
+        <SoundToggle />
       </div>
     </div>
   );

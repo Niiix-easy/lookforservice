@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
+import { isSoundEnabled } from './useSoundPreference';
 
 /**
  * Intersection Observer-based scroll reveal.
  * Adds `.revealed` class when element enters viewport.
- * Optional sound ping on reveal.
+ * Optional sound ping on reveal (respects global preference).
  */
 export const useScrollReveal = (options?: {
   threshold?: number;
@@ -21,8 +22,8 @@ export const useScrollReveal = (options?: {
           el.classList.add('revealed');
           observer.unobserve(el);
 
-          // Optional subtle sound
-          if (options?.sound) {
+          // Optional subtle sound (respects global preference)
+          if (options?.sound && isSoundEnabled()) {
             playRevealSound();
           }
         }
@@ -64,7 +65,7 @@ export const useScrollRevealGroup = (options?: {
           });
           observer.unobserve(container);
 
-          if (options?.sound) {
+          if (options?.sound && isSoundEnabled()) {
             playRevealSound();
           }
         }
@@ -100,8 +101,9 @@ function playRevealSound() {
   }
 }
 
-// Tap sound — slightly different tone for button interactions
+// Tap sound — slightly different tone for button interactions (respects global preference)
 export function playTapSound() {
+  if (!isSoundEnabled()) return;
   try {
     if (!audioCtx) audioCtx = new AudioContext();
     const osc = audioCtx.createOscillator();
