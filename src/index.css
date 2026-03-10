@@ -570,6 +570,16 @@ textarea.fi { resize: vertical; }
   transform: translateY(0) scale(1);
 }
 
+/* Route transition */
+.route-fade-enter {
+  animation: routeIn .3s cubic-bezier(.22,.68,0,1) both;
+}
+
+@keyframes routeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
 /* Reduce motion for accessibility */
 @media (prefers-reduced-motion: reduce) {
   .reveal-section, .reveal-item,
@@ -578,7 +588,8 @@ textarea.fi { resize: vertical; }
   .page-enter .hcard, .page-enter .sec,
   .page-enter .feat, .page-enter .cta-band,
   .page-enter .card, .page-enter .stat,
-  .page-enter .sup-bar {
+  .page-enter .sup-bar,
+  .route-fade-enter {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
