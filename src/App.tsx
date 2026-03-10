@@ -33,11 +33,6 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
-const PageLoader = () => (
-  <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh' }}>
-    <div className="ptr-spin" style={{ fontSize: 28, color: 'hsl(var(--ink3))' }}>⟳</div>
-  </div>
-);
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
