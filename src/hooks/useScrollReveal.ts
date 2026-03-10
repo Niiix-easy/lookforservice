@@ -22,8 +22,8 @@ export const useScrollReveal = (options?: {
           el.classList.add('revealed');
           observer.unobserve(el);
 
-          // Optional subtle sound
-          if (options?.sound) {
+          // Optional subtle sound (respects global preference)
+          if (options?.sound && isSoundEnabled()) {
             playRevealSound();
           }
         }
