@@ -65,7 +65,7 @@ export const useScrollRevealGroup = (options?: {
           });
           observer.unobserve(container);
 
-          if (options?.sound) {
+          if (options?.sound && isSoundEnabled()) {
             playRevealSound();
           }
         }
