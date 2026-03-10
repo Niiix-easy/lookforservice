@@ -9,6 +9,7 @@ import { AppProvider } from "@/contexts/AppContext";
 import Navbar from "@/components/Navbar";
 import NotificationBanner from "@/components/NotificationBanner";
 import RouteTransition from "@/components/RouteTransition";
+import { SkeletonPage } from "@/components/SkeletonCard";
 import Home from "./pages/Home";
 
 // Lazy load non-critical routes
@@ -32,11 +33,6 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
-const PageLoader = () => (
-  <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh' }}>
-    <div className="ptr-spin" style={{ fontSize: 28, color: 'hsl(var(--ink3))' }}>⟳</div>
-  </div>
-);
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -48,7 +44,7 @@ const App = () => (
           <AppProvider>
             <Navbar />
             <NotificationBanner />
-            <Suspense fallback={<PageLoader />}>
+            <Suspense fallback={<SkeletonPage />}>
               <RouteTransition>
                 <Routes>
                   <Route path="/" element={<Home />} />
