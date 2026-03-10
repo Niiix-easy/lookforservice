@@ -10,6 +10,8 @@ import logo from '@/assets/logo.png';
 const Home = () => {
   const { user, profile, userRole, loading } = useAuth();
   const navigate = useNavigate();
+  // Auto-prompt PWA install on first visit
+  usePWAInstall(true);
 
   // Redirect logged-in users (e.g. after OAuth) to their dashboard
   useEffect(() => {
