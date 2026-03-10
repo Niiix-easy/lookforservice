@@ -112,7 +112,7 @@ const AdWizard = () => {
               <div className="fgrid">
                 <div className="fg"><label className="fl">Empresa / marca *</label><input className="fi" value={co} onChange={e => setCo(e.target.value)} placeholder="Loja Roupas MT" /></div>
                 <div className="fg"><label className="fl">E-mail de contato *</label><input className="fi" type="email" value={em} onChange={e => setEm(e.target.value)} placeholder="contato@empresa.com" /></div>
-                <div className="fg"><label className="fl">WhatsApp (opcional)</label><input className="fi" value={wa} onChange={e => setWa(e.target.value)} placeholder="66999999999" /></div>
+                
                 <div className="fg"><label className="fl">URL do site *</label><input className="fi" value={url} onChange={e => setUrl(e.target.value)} placeholder="https://seusite.com.br" /></div>
               </div>
               <div className="div" />
