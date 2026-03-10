@@ -397,6 +397,7 @@ const AdminPanel = () => {
             </div>
           )}
 
+          {tab === 'billing' && (
             <>
               <div className="card">
                 <div className="card-t">💳 Cobrança de Assinatura (PIX)</div>
