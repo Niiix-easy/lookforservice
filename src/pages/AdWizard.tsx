@@ -37,7 +37,7 @@ const AdWizard = () => {
     if (!co.trim() || !em.trim() || !url.trim()) { setAlert1('Preencha empresa, e-mail e URL do site.'); return; }
     if (!em.includes('@')) { setAlert1('E-mail inválido.'); return; }
     if (!url.startsWith('http')) { setAlert1('URL deve começar com http:// ou https://'); return; }
-    setWData({ co: co.trim(), em: em.trim(), wa: wa.replace(/\D/g, ''), url: url.trim() });
+    setWData({ co: co.trim(), em: em.trim(), wa: '', url: url.trim() });
     setAlert1(''); setStep(2);
   };
 
