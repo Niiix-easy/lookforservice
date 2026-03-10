@@ -65,40 +65,19 @@ const Contact = () => {
           Dúvidas, sugestões, parcerias ou problemas? Fale conosco!
         </p>
 
-        {/* Contact info cards */}
+        {/* Contact info */}
         <div className="card" style={{ marginBottom: 16 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <div style={{
-              display: 'flex', alignItems: 'center', gap: 12,
-              padding: '14px 16px', borderRadius: 10,
-              background: 'hsl(var(--blue) / 0.04)', border: '1px solid hsl(var(--paper3))',
-            }}>
-              <span style={{ fontSize: 24 }}>📧</span>
-              <div>
-                <div style={{ fontWeight: 600, fontSize: 14 }}>E-mail</div>
-                <a href="mailto:neersoftwarebr@gmail.com" style={{ fontSize: 13, color: 'hsl(var(--blue))' }}>
-                  neersoftwarebr@gmail.com
-                </a>
-              </div>
-            </div>
-
-            <div style={{
-              display: 'flex', alignItems: 'center', gap: 12,
-              padding: '14px 16px', borderRadius: 10,
-              background: 'hsl(var(--green) / 0.04)', border: '1px solid hsl(var(--paper3))',
-            }}>
-              <span style={{ fontSize: 24 }}>💬</span>
-              <div>
-                <div style={{ fontWeight: 600, fontSize: 14 }}>WhatsApp Comercial</div>
-                <a
-                  href="https://wa.me/5565999999999"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ fontSize: 13, color: 'hsl(var(--green))' }}
-                >
-                  Enviar mensagem →
-                </a>
-              </div>
+          <div style={{
+            display: 'flex', alignItems: 'center', gap: 12,
+            padding: '14px 16px', borderRadius: 10,
+            background: 'hsl(var(--blue) / 0.04)', border: '1px solid hsl(var(--paper3))',
+          }}>
+            <span style={{ fontSize: 24 }}>📧</span>
+            <div>
+              <div style={{ fontWeight: 600, fontSize: 14 }}>E-mail</div>
+              <a href="mailto:neersoftwarebr@gmail.com" style={{ fontSize: 13, color: 'hsl(var(--blue))' }}>
+                neersoftwarebr@gmail.com
+              </a>
             </div>
           </div>
         </div>
