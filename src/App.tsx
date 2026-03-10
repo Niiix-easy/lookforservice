@@ -44,7 +44,7 @@ const App = () => (
           <AppProvider>
             <Navbar />
             <NotificationBanner />
-            <Suspense fallback={<PageLoader />}>
+            <Suspense fallback={<SkeletonPage />}>
               <RouteTransition>
                 <Routes>
                   <Route path="/" element={<Home />} />
