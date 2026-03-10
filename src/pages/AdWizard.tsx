@@ -9,7 +9,7 @@ const AdWizard = () => {
   const [step, setStep] = useState(1);
   const [co, setCo] = useState('');
   const [em, setEm] = useState('');
-  const [wa, setWa] = useState('');
+  
   const [url, setUrl] = useState('');
   const [adTitle, setAdTitle] = useState('');
   const [adDesc, setAdDesc] = useState('');
@@ -37,7 +37,7 @@ const AdWizard = () => {
     if (!co.trim() || !em.trim() || !url.trim()) { setAlert1('Preencha empresa, e-mail e URL do site.'); return; }
     if (!em.includes('@')) { setAlert1('E-mail inválido.'); return; }
     if (!url.startsWith('http')) { setAlert1('URL deve começar com http:// ou https://'); return; }
-    setWData({ co: co.trim(), em: em.trim(), wa: wa.replace(/\D/g, ''), url: url.trim() });
+    setWData({ co: co.trim(), em: em.trim(), wa: '', url: url.trim() });
     setAlert1(''); setStep(2);
   };
 
@@ -54,7 +54,7 @@ const AdWizard = () => {
   const submit = async () => {
     const ad = {
       fmt: selFmt!, co: wData.co || co, email: wData.em || em,
-      wa: wData.wa || wa || null, url: wData.url || url, logo: wLogo,
+      wa: null, url: wData.url || url, logo: wLogo,
       title: adTitle || wData.co || co, desc: adDesc || '',
       cta: adCta || 'Saiba mais', status: cfg.autoApprove ? 'active' : 'pending',
       dur: selDur!, created: new Date().toISOString(),
@@ -112,7 +112,7 @@ const AdWizard = () => {
               <div className="fgrid">
                 <div className="fg"><label className="fl">Empresa / marca *</label><input className="fi" value={co} onChange={e => setCo(e.target.value)} placeholder="Loja Roupas MT" /></div>
                 <div className="fg"><label className="fl">E-mail de contato *</label><input className="fi" type="email" value={em} onChange={e => setEm(e.target.value)} placeholder="contato@empresa.com" /></div>
-                <div className="fg"><label className="fl">WhatsApp (opcional)</label><input className="fi" value={wa} onChange={e => setWa(e.target.value)} placeholder="66999999999" /></div>
+                
                 <div className="fg"><label className="fl">URL do site *</label><input className="fi" value={url} onChange={e => setUrl(e.target.value)} placeholder="https://seusite.com.br" /></div>
               </div>
               <div className="div" />
