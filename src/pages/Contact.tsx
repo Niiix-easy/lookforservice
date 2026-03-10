@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import useSEO from '@/hooks/useSEO';
+import { useScrollReveal, playTapSound } from '@/hooks/useScrollReveal';
 
 const Contact = () => {
   useSEO({
@@ -13,6 +14,11 @@ const Contact = () => {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+
+  const emailRef = useScrollReveal({ sound: true });
+  const formRef = useScrollReveal({ sound: true });
+  const hoursRef = useScrollReveal({});
+  const linksRef = useScrollReveal({});
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
@@ -28,6 +34,7 @@ const Contact = () => {
       toast.error('Texto excede o limite permitido');
       return;
     }
+    playTapSound();
     setSending(true);
     const { error } = await supabase.from('contact_messages').insert({
       name: form.name.trim(),
@@ -65,8 +72,7 @@ const Contact = () => {
           Dúvidas, sugestões, parcerias ou problemas? Fale conosco!
         </p>
 
-        {/* Contact info */}
-        <div className="card" style={{ marginBottom: 16 }}>
+        <div ref={emailRef} className="card reveal-section" style={{ marginBottom: 16 }}>
           <div style={{
             display: 'flex', alignItems: 'center', gap: 12,
             padding: '14px 16px', borderRadius: 10,
@@ -82,8 +88,7 @@ const Contact = () => {
           </div>
         </div>
 
-        {/* Contact Form */}
-        <div className="card" style={{ marginBottom: 16 }}>
+        <div ref={formRef} className="card reveal-section" style={{ marginBottom: 16 }}>
           <div style={{ fontFamily: 'var(--fd)', fontWeight: 700, fontSize: 16, marginBottom: 14 }}>
             ✉️ Enviar mensagem
           </div>
@@ -110,50 +115,15 @@ const Contact = () => {
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div>
                 <label style={{ fontSize: 13, fontWeight: 600, display: 'block', marginBottom: 4 }}>Nome *</label>
-                <input
-                  name="name"
-                  value={form.name}
-                  onChange={handleChange}
-                  maxLength={100}
-                  placeholder="Seu nome completo"
-                  required
-                  style={{
-                    width: '100%', padding: '10px 14px', borderRadius: 8, fontSize: 14,
-                    border: '1px solid hsl(var(--paper3))', background: 'hsl(var(--paper))',
-                    outline: 'none',
-                  }}
-                />
+                <input name="name" value={form.name} onChange={handleChange} maxLength={100} placeholder="Seu nome completo" required className="fi" />
               </div>
               <div>
                 <label style={{ fontSize: 13, fontWeight: 600, display: 'block', marginBottom: 4 }}>E-mail *</label>
-                <input
-                  name="email"
-                  type="email"
-                  value={form.email}
-                  onChange={handleChange}
-                  maxLength={255}
-                  placeholder="seu@email.com"
-                  required
-                  style={{
-                    width: '100%', padding: '10px 14px', borderRadius: 8, fontSize: 14,
-                    border: '1px solid hsl(var(--paper3))', background: 'hsl(var(--paper))',
-                    outline: 'none',
-                  }}
-                />
+                <input name="email" type="email" value={form.email} onChange={handleChange} maxLength={255} placeholder="seu@email.com" required className="fi" />
               </div>
               <div>
                 <label style={{ fontSize: 13, fontWeight: 600, display: 'block', marginBottom: 4 }}>Assunto *</label>
-                <select
-                  name="subject"
-                  value={form.subject}
-                  onChange={handleChange}
-                  required
-                  style={{
-                    width: '100%', padding: '10px 14px', borderRadius: 8, fontSize: 14,
-                    border: '1px solid hsl(var(--paper3))', background: 'hsl(var(--paper))',
-                    outline: 'none',
-                  }}
-                >
+                <select name="subject" value={form.subject} onChange={handleChange} required className="fi">
                   <option value="">Selecione o assunto</option>
                   {subjects.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
@@ -162,35 +132,16 @@ const Contact = () => {
                 <label style={{ fontSize: 13, fontWeight: 600, display: 'block', marginBottom: 4 }}>
                   Mensagem * <span style={{ fontWeight: 400, color: 'hsl(var(--ink3))' }}>({form.message.length}/2000)</span>
                 </label>
-                <textarea
-                  name="message"
-                  value={form.message}
-                  onChange={handleChange}
-                  maxLength={2000}
-                  rows={5}
-                  placeholder="Descreva sua dúvida, sugestão ou problema..."
-                  required
-                  style={{
-                    width: '100%', padding: '10px 14px', borderRadius: 8, fontSize: 14,
-                    border: '1px solid hsl(var(--paper3))', background: 'hsl(var(--paper))',
-                    outline: 'none', resize: 'vertical', fontFamily: 'inherit',
-                  }}
-                />
+                <textarea name="message" value={form.message} onChange={handleChange} maxLength={2000} rows={5} placeholder="Descreva sua dúvida, sugestão ou problema..." required className="fi" style={{ resize: 'vertical' }} />
               </div>
-              <button
-                type="submit"
-                disabled={sending}
-                className="btn-p"
-                style={{ fontSize: 14, padding: '12px 28px', opacity: sending ? 0.6 : 1 }}
-              >
+              <button type="submit" disabled={sending} className="btn-p" style={{ fontSize: 14, padding: '12px 28px', opacity: sending ? 0.6 : 1 }}>
                 {sending ? '⏳ Enviando...' : '📨 Enviar mensagem'}
               </button>
             </form>
           )}
         </div>
 
-        {/* Hours */}
-        <div className="card" style={{ marginBottom: 16 }}>
+        <div ref={hoursRef} className="card reveal-section" style={{ marginBottom: 16 }}>
           <div style={{ fontFamily: 'var(--fd)', fontWeight: 700, fontSize: 16, marginBottom: 12 }}>
             ⏱ Horário de Atendimento
           </div>
@@ -201,8 +152,7 @@ const Contact = () => {
           </p>
         </div>
 
-        {/* Links */}
-        <div className="card">
+        <div ref={linksRef} className="card reveal-section">
           <div style={{ fontFamily: 'var(--fd)', fontWeight: 700, fontSize: 16, marginBottom: 12 }}>
             🔗 Links Úteis
           </div>

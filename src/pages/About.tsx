@@ -1,12 +1,18 @@
 import { Link } from 'react-router-dom';
 import logo from '@/assets/logo.png';
 import useSEO from '@/hooks/useSEO';
+import { useScrollReveal, useScrollRevealGroup } from '@/hooks/useScrollReveal';
 
 const About = () => {
   useSEO({
     title: 'Sobre o Look For Service',
     description: 'Conheça a plataforma de vagas de emprego do Mato Grosso. Conectamos candidatos e empresas via WhatsApp de forma rápida e gratuita.',
   });
+
+  const missionRef = useScrollReveal({ sound: true });
+  const howRef = useScrollReveal({ sound: true });
+  const numbersRef = useScrollRevealGroup({ sound: true });
+  const contactRef = useScrollReveal({});
 
   return (
     <div className="page-enter">
@@ -20,7 +26,7 @@ const About = () => {
           <h1 className="h1" style={{ fontSize: 24 }}>Sobre o Look For Service</h1>
         </div>
 
-        <div className="card" style={{ marginBottom: 16 }}>
+        <div ref={missionRef} className="card reveal-section" style={{ marginBottom: 16 }}>
           <div style={{ fontFamily: 'var(--fd)', fontWeight: 700, fontSize: 16, marginBottom: 10 }}>
             🎯 Nossa Missão
           </div>
@@ -30,7 +36,7 @@ const About = () => {
           </p>
         </div>
 
-        <div className="card" style={{ marginBottom: 16 }}>
+        <div ref={howRef} className="card reveal-section" style={{ marginBottom: 16 }}>
           <div style={{ fontFamily: 'var(--fd)', fontWeight: 700, fontSize: 16, marginBottom: 10 }}>
             🚀 Como funciona
           </div>
@@ -52,7 +58,7 @@ const About = () => {
           </div>
         </div>
 
-        <div className="card" style={{ marginBottom: 16 }}>
+        <div ref={numbersRef} className="card reveal-section" style={{ marginBottom: 16 }}>
           <div style={{ fontFamily: 'var(--fd)', fontWeight: 700, fontSize: 16, marginBottom: 10 }}>
             📊 Números
           </div>
@@ -63,7 +69,7 @@ const About = () => {
               { n: '100%', l: 'Gratuito' },
               { n: '📱', l: 'App instalável' },
             ].map((s, i) => (
-              <div key={i} style={{
+              <div key={i} className="reveal-item" style={{
                 textAlign: 'center', padding: '16px 8px', borderRadius: 10,
                 background: 'hsl(var(--blue) / 0.04)', border: '1px solid hsl(var(--paper3))',
               }}>
@@ -74,7 +80,7 @@ const About = () => {
           </div>
         </div>
 
-        <div className="card">
+        <div ref={contactRef} className="card reveal-section">
           <div style={{ fontFamily: 'var(--fd)', fontWeight: 700, fontSize: 16, marginBottom: 10 }}>
             📧 Contato
           </div>
