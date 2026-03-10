@@ -9,7 +9,7 @@ const AdWizard = () => {
   const [step, setStep] = useState(1);
   const [co, setCo] = useState('');
   const [em, setEm] = useState('');
-  const [wa, setWa] = useState('');
+  
   const [url, setUrl] = useState('');
   const [adTitle, setAdTitle] = useState('');
   const [adDesc, setAdDesc] = useState('');
