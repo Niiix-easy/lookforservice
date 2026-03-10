@@ -13,6 +13,8 @@ const AdminPanel = () => {
   const [adFilter, setAdFilter] = useState('');
   const [cfgAlert, setCfgAlert] = useState<{ type: string; msg: string } | null>(null);
   const [billingLoading, setBillingLoading] = useState(false);
+  const [contactMsgs, setContactMsgs] = useState<{ id: string; name: string; email: string; subject: string; message: string; created_at: string }[]>([]);
+  const [msgsLoaded, setMsgsLoaded] = useState(false);
   const navigate = useNavigate();
 
   // Job form state
