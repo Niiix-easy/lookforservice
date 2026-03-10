@@ -212,12 +212,21 @@ const AdminPanel = () => {
     );
   };
 
+  // Load contact messages when tab changes
+  const loadContactMsgs = async () => {
+    if (msgsLoaded) return;
+    const { data } = await supabase.from('contact_messages').select('*').order('created_at', { ascending: false });
+    if (data) setContactMsgs(data);
+    setMsgsLoaded(true);
+  };
+
   const tabs = [
     { id: 'overview', icon: '📊', label: 'Visão Geral' },
     { id: 'ads', icon: '📣', label: 'Anúncios', badge: pending.length || undefined },
     { id: 'users', icon: '👥', label: 'Usuários' },
     { id: 'jobs', icon: '📋', label: 'Vagas' },
     { id: 'refs', icon: '📨', label: 'Encaminhamentos' },
+    { id: 'messages', icon: '✉️', label: 'Mensagens', badge: contactMsgs.length || undefined },
     { id: 'billing', icon: '💳', label: 'Cobrança' },
     { id: 'config', icon: '⚙️', label: 'Configurações' },
   ];
