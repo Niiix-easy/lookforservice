@@ -9,6 +9,7 @@ import { AppProvider } from "@/contexts/AppContext";
 import Navbar from "@/components/Navbar";
 import NotificationBanner from "@/components/NotificationBanner";
 import RouteTransition from "@/components/RouteTransition";
+import { SkeletonPage } from "@/components/SkeletonCard";
 import Home from "./pages/Home";
 
 // Lazy load non-critical routes
