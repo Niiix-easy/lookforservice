@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import logo from '@/assets/logo.png';
 import useSEO from '@/hooks/useSEO';
 import { useScrollReveal, useScrollRevealGroup } from '@/hooks/useScrollReveal';
+import SoundToggle from '@/components/SoundToggle';
 
 const About = () => {
   useSEO({

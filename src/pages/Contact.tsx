@@ -165,10 +165,11 @@ const Contact = () => {
           </div>
         </div>
 
-        <div style={{ textAlign: 'center', marginTop: 24 }}>
+        <div style={{ textAlign: 'center', marginTop: 24, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
           <Link to="/" className="btn-p" style={{ fontSize: 14, padding: '12px 28px' }}>
             ← Voltar ao início
           </Link>
+          <SoundToggle />
         </div>
       </div>
     </div>
