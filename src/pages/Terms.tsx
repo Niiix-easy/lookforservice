@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { useEffect, useRef } from 'react';
+import SoundToggle from '@/components/SoundToggle';
 
 const sections = [
   { t: '1. Aceitação dos Termos', c: 'Ao acessar e usar o Look For Service, você concorda com estes termos de uso. Se não concordar, por favor não utilize a plataforma.' },
