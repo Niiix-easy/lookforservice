@@ -371,7 +371,32 @@ const AdminPanel = () => {
             </div>
           )}
 
-          {tab === 'billing' && (
+          {tab === 'messages' && (
+            <div className="card">
+              <div className="card-t">✉️ Mensagens de contato</div>
+              {!msgsLoaded ? (
+                <div style={{ textAlign: 'center', padding: 20 }}>
+                  <button className="btn-p" onClick={loadContactMsgs}>📥 Carregar mensagens</button>
+                </div>
+              ) : !contactMsgs.length ? (
+                <p style={{ fontSize: 13, color: 'hsl(var(--ink3))' }}>Nenhuma mensagem recebida.</p>
+              ) : (
+                contactMsgs.map(m => (
+                  <div key={m.id} className="li" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
+                      <div className="li-t" style={{ fontSize: 14 }}>{m.subject}</div>
+                      <span style={{ fontSize: 11, color: 'hsl(var(--ink4))' }}>{new Date(m.created_at).toLocaleString('pt-BR')}</span>
+                    </div>
+                    <div style={{ fontSize: 13, color: 'hsl(var(--ink2))' }}>
+                      <strong>{m.name}</strong> · <a href={`mailto:${m.email}`} style={{ color: 'hsl(var(--blue))' }}>{m.email}</a>
+                    </div>
+                    <div style={{ fontSize: 13, color: 'hsl(var(--ink3))', lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{m.message}</div>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+
             <>
               <div className="card">
                 <div className="card-t">💳 Cobrança de Assinatura (PIX)</div>
