@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
+import { isSoundEnabled } from './useSoundPreference';
 
 /**
  * Intersection Observer-based scroll reveal.
  * Adds `.revealed` class when element enters viewport.
- * Optional sound ping on reveal.
+ * Optional sound ping on reveal (respects global preference).
  */
 export const useScrollReveal = (options?: {
   threshold?: number;
