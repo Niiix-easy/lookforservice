@@ -8,6 +8,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { AppProvider } from "@/contexts/AppContext";
 import Navbar from "@/components/Navbar";
 import NotificationBanner from "@/components/NotificationBanner";
+import RouteTransition from "@/components/RouteTransition";
 import Home from "./pages/Home";
 
 // Lazy load non-critical routes
