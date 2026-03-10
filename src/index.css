@@ -468,12 +468,60 @@ textarea.fi { resize: vertical; }
 @media(max-width:620px) { .fgrid3 { grid-template-columns: 1fr; } .jgrid { grid-template-columns: 1fr; } .cta-band { flex-direction: column; text-align: center; } .dur-grid { grid-template-columns: repeat(3,1fr); } .inpage { width: 280px; bottom: 10px; right: 10px; } .stats { grid-template-columns: 1fr 1fr; } }
 
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeScale { from { opacity: 0; transform: translateY(18px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes menuFadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes menuItemSlide { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-.page-enter .eyebrow { animation: fadeUp .35s ease both; }
-.page-enter .h1 { animation: fadeUp .35s .05s ease both; }
-.page-enter .h-desc { animation: fadeUp .35s .09s ease both; }
-.page-enter .h-acts { animation: fadeUp .35s .13s ease both; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes popIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+/* Hero staggered entrance */
+.page-enter .eyebrow { animation: fadeUp .4s cubic-bezier(.22,.68,0,1) both; }
+.page-enter .h1 { animation: fadeUp .45s .06s cubic-bezier(.22,.68,0,1) both; }
+.page-enter .h-desc { animation: fadeUp .45s .12s cubic-bezier(.22,.68,0,1) both; }
+.page-enter .h-acts { animation: fadeUp .45s .18s cubic-bezier(.22,.68,0,1) both; }
+.page-enter .hcard { animation: fadeScale .5s .22s cubic-bezier(.22,.68,0,1) both; }
+
+/* Section scroll-reveal animations */
+.page-enter .sec { animation: slideUp .5s .1s cubic-bezier(.22,.68,0,1) both; }
+.page-enter .sec:nth-child(2) { animation-delay: .15s; }
+.page-enter .sec:nth-child(3) { animation-delay: .2s; }
+
+/* Feature cards staggered entrance */
+.page-enter .feat { animation: fadeScale .4s cubic-bezier(.22,.68,0,1) both; }
+.page-enter .feat:nth-child(1) { animation-delay: .08s; }
+.page-enter .feat:nth-child(2) { animation-delay: .14s; }
+.page-enter .feat:nth-child(3) { animation-delay: .20s; }
+.page-enter .feat:nth-child(4) { animation-delay: .26s; }
+.page-enter .feat:nth-child(5) { animation-delay: .32s; }
+.page-enter .feat:nth-child(6) { animation-delay: .38s; }
+
+/* CTA band entrance */
+.page-enter .cta-band { animation: fadeScale .5s .25s cubic-bezier(.22,.68,0,1) both; }
+
+/* Install banner pop-in */
+.page-enter .animate-fade-in { animation: popIn .4s .3s cubic-bezier(.22,.68,0,1) both; }
+
+/* Card entrance on contact/about pages */
+.page-enter .card { animation: fadeScale .4s cubic-bezier(.22,.68,0,1) both; }
+.page-enter .card:nth-child(1) { animation-delay: .05s; }
+.page-enter .card:nth-child(2) { animation-delay: .1s; }
+.page-enter .card:nth-child(3) { animation-delay: .15s; }
+.page-enter .card:nth-child(4) { animation-delay: .2s; }
+
+/* Button touch feedback */
+.btn-p:active, .btn-s:active, .btn-cta:active, .btn-block:active, .btn-sm:active { transform: scale(0.96); transition: transform .1s; }
+.feat:active { transform: scale(0.97); }
+.jcard:active { transform: scale(0.98); }
+
+/* Smooth stat counters */
+.page-enter .stat { animation: popIn .35s cubic-bezier(.22,.68,0,1) both; }
+.page-enter .stat:nth-child(1) { animation-delay: .05s; }
+.page-enter .stat:nth-child(2) { animation-delay: .1s; }
+.page-enter .stat:nth-child(3) { animation-delay: .15s; }
+.page-enter .stat:nth-child(4) { animation-delay: .2s; }
+
+/* Footer bar slide-up */
+.page-enter .sup-bar { animation: slideUp .4s .3s cubic-bezier(.22,.68,0,1) both; }
 
 /* SOCIAL LOGIN */
 .btn-social { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 12px 16px; border-radius: 12px; border: 1.5px solid hsl(var(--paper3)); background: hsl(var(--white)); font-family: var(--fb); font-size: 14px; font-weight: 600; color: hsl(var(--ink)); cursor: pointer; transition: all .15s; }
