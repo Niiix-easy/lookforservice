@@ -244,7 +244,8 @@ const CandidateDashboard = () => {
           {tab === 'referrals' && (
             <div>
               <div className="card-h"><div className="card-t" style={{ margin: 0 }}>Meus encaminhamentos</div></div>
-              {!candRefs.length ? (
+              {dataLoading ? <SkeletonGrid count={3} type="list" /> : (
+              !candRefs.length ? (
                 <div className="card"><p style={{ color: 'hsl(var(--ink3))', fontSize: 13 }}>Nenhum encaminhamento ainda.</p></div>
               ) : [...candRefs].reverse().map(r => {
                 const job = allJobs.find(j => j.id === r.jid);
@@ -261,7 +262,8 @@ const CandidateDashboard = () => {
                     <a className="btn-sm pri" href={`https://wa.me/55${r.wa}?text=${msg}`} target="_blank" rel="noreferrer">💬 WhatsApp</a>
                   </div>
                 );
-              })}
+              })
+              )}
             </div>
           )}
           {tab === 'notifications' && <NotificationSettings />}
