@@ -1,10 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 let deferredPrompt: any = null;
 
-export const usePWAInstall = () => {
+export const usePWAInstall = (autoPrompt = false) => {
   const [canInstall, setCanInstall] = useState(false);
   const isStandalone = typeof window !== 'undefined' && window.matchMedia('(display-mode: standalone)').matches;
+
+  const install = useCallback(async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    setCanInstall(false);
+  }, []);
 
   useEffect(() => {
     if (isStandalone) return;
@@ -22,15 +30,16 @@ export const usePWAInstall = () => {
       window.removeEventListener('beforeinstallprompt', handler);
       window.removeEventListener('appinstalled', installed);
     };
-  }, []);
+  }, [isStandalone]);
 
-  const install = async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
-    setCanInstall(false);
-  };
+  // Auto-prompt: show native install dialog automatically
+  useEffect(() => {
+    if (!autoPrompt || !canInstall || isStandalone) return;
+    const alreadyPrompted = sessionStorage.getItem('pwa-auto-prompted');
+    if (alreadyPrompted) return;
+    sessionStorage.setItem('pwa-auto-prompted', '1');
+    install();
+  }, [autoPrompt, canInstall, isStandalone, install]);
 
   return { canInstall, install, isStandalone };
 };
