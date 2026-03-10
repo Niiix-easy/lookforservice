@@ -408,6 +408,12 @@ textarea.fi { resize: vertical; }
 .skel-tag { width: 60px; height: 22px; border-radius: 6px; background: hsl(var(--paper2)); animation: skelPulse 1.4s ease-in-out infinite; }
 .skel-tag-w { width: 80px; }
 .skel-foot { display: flex; justify-content: space-between; margin-top: 14px; }
+.skel-profile { display: flex; gap: 14px; align-items: center; border: 1px solid hsl(var(--paper2)); }
+.skel-avatar { width: 56px; height: 56px; border-radius: 50%; background: hsl(var(--paper2)); animation: skelPulse 1.4s ease-in-out infinite; flex-shrink: 0; }
+.skel-form { border: 1px solid hsl(var(--paper2)); }
+.skel-w100 { width: 100%; }
+.skel-h38 { height: 38px; border-radius: 8px; }
+.skel-page-header { margin-bottom: 20px; }
 
 /* RESPONSIVE */
 @media(max-width:960px) {
