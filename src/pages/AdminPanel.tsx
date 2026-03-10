@@ -29,7 +29,7 @@ const AdminPanel = () => {
   const [jfCo, setJfCo] = useState('');
   const [jfAlert, setJfAlert] = useState('');
 
-  if (loading || (user && userRole === null)) return <div style={{ padding: 40, textAlign: 'center' }}>Carregando…</div>;
+  if (loading || (user && userRole === null)) return <div className="wrap" style={{ paddingTop: 40 }}><div className="skel skel-form" style={{ maxWidth: 400, margin: '0 auto' }}><div className="skel-line skel-w60 skel-h24" /><div className="skel-line skel-w80 skel-mt" /><div className="skel-line skel-w40 skel-mt" /></div></div>;
   if (!user || userRole !== 'admin') { navigate('/login'); return null; }
 
   const pending = ads.filter(a => a.status === 'pending');

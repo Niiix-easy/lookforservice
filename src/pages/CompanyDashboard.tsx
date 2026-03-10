@@ -175,12 +175,14 @@ const CompanyDashboard = () => {
           <div key={tab} className="mob-content-enter">
           {tab === 'dash' && (
             <>
+              {dataLoading ? <SkeletonGrid count={4} type="stat" /> : (
               <div className="stats">
                 <div className="stat blue"><div className="stat-n">{activeJobs}</div><div className="stat-l">Vagas ativas</div></div>
                 <div className="stat"><div className="stat-n">{pausedJobs}</div><div className="stat-l">Pausadas</div></div>
                 <div className="stat"><div className="stat-n">{coRefs.length}</div><div className="stat-l">Encaminhamentos</div></div>
                 <div className="stat green"><div className="stat-n">{todayRefs}</div><div className="stat-l">Hoje</div></div>
               </div>
+              )}
               <div style={{ marginBottom: 16 }}>
                 <button className="btn-p" style={{ fontSize: 15, padding: '12px 24px' }} onClick={() => { setTab('jobs'); setTimeout(() => openJobForm(null), 100); }}>
                   + Publicar nova vaga
@@ -188,11 +190,13 @@ const CompanyDashboard = () => {
               </div>
               <div className="card">
                 <div className="card-t">Top vagas por encaminhamentos</div>
-                {!Object.keys(cnt).length ? <p style={{ fontSize: 13, color: 'hsl(var(--ink3))' }}>Sem dados ainda.</p> :
+                {dataLoading ? <SkeletonGrid count={3} type="list" /> : (
+                !Object.keys(cnt).length ? <p style={{ fontSize: 13, color: 'hsl(var(--ink3))' }}>Sem dados ainda.</p> :
                   Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([jid, n]) => {
                     const j = coJobs.find(x => x.id === jid);
                     return <div key={jid} className="li"><div className="li-t">{j ? j.title : jid}</div><span className="badge b-blue">{n} enc.</span></div>;
-                  })}
+                  })
+                )}
               </div>
             </>
           )}
