@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import useSEO from '@/hooks/useSEO';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import SoundToggle from '@/components/SoundToggle';
 
 const sections = [
   { t: '1. Dados que Coletamos', c: 'Coletamos os dados fornecidos por você no cadastro: nome, e-mail, cidade, WhatsApp, categorias de interesse e tipo de perfil (candidato ou empresa). Também coletamos dados de uso como páginas visitadas e interações.' },
@@ -45,10 +46,11 @@ const Privacy = () => {
           <RevealCard key={i} t={s.t} c={s.c} />
         ))}
 
-        <div style={{ textAlign: 'center', marginTop: 24 }}>
+        <div style={{ textAlign: 'center', marginTop: 24, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
           <Link to="/" className="btn-p" style={{ fontSize: 14, padding: '12px 28px' }}>
             ← Voltar ao início
           </Link>
+          <SoundToggle />
         </div>
       </div>
     </div>

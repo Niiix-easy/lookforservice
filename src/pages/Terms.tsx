@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { useEffect, useRef } from 'react';
+import SoundToggle from '@/components/SoundToggle';
 
 const sections = [
   { t: '1. Aceitação dos Termos', c: 'Ao acessar e usar o Look For Service, você concorda com estes termos de uso. Se não concordar, por favor não utilize a plataforma.' },
@@ -39,10 +40,11 @@ const Terms = () => (
         <RevealCard key={i} t={s.t} c={s.c} />
       ))}
 
-      <div style={{ textAlign: 'center', marginTop: 24 }}>
+      <div style={{ textAlign: 'center', marginTop: 24, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
         <Link to="/" className="btn-p" style={{ fontSize: 14, padding: '12px 28px' }}>
           ← Voltar ao início
         </Link>
+        <SoundToggle />
       </div>
     </div>
   </div>
