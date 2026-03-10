@@ -557,3 +557,31 @@ textarea.fi { resize: vertical; }
   .ads-arrow-r { right: 6px; }
   .ads-arrow { width: 32px; height: 32px; opacity: .85; }
 }
+
+/* SCROLL REVEAL */
+.reveal-section, .reveal-item {
+  opacity: 0;
+  transform: translateY(28px) scale(0.97);
+  transition: opacity .5s cubic-bezier(.22,.68,0,1), transform .5s cubic-bezier(.22,.68,0,1);
+  will-change: opacity, transform;
+}
+.reveal-section.revealed, .reveal-item.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section, .reveal-item,
+  .page-enter .eyebrow, .page-enter .h1,
+  .page-enter .h-desc, .page-enter .h-acts,
+  .page-enter .hcard, .page-enter .sec,
+  .page-enter .feat, .page-enter .cta-band,
+  .page-enter .card, .page-enter .stat,
+  .page-enter .sup-bar {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

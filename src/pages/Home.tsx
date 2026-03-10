@@ -5,15 +5,19 @@ import HomeAds from '@/components/HomeAds';
 import InstallBanner from '@/components/InstallBanner';
 import PushPermission from '@/components/PushPermission';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
+import { useScrollReveal, useScrollRevealGroup, playTapSound } from '@/hooks/useScrollReveal';
 import logo from '@/assets/logo.png';
 
 const Home = () => {
   const { user, profile, userRole, loading } = useAuth();
   const navigate = useNavigate();
-  // Auto-prompt PWA install on first visit
   usePWAInstall(true);
 
-  // Redirect logged-in users (e.g. after OAuth) to their dashboard
+  const secRef = useScrollReveal({ sound: true });
+  const featRef = useScrollRevealGroup({ sound: true });
+  const ctaRef = useScrollReveal({ sound: true });
+  const footerRef = useScrollReveal({});
+
   useEffect(() => {
     if (loading || !user) return;
     if (userRole === 'admin') { navigate('/admin'); return; }
@@ -35,8 +39,8 @@ const Home = () => {
                 Empresas publicam vagas em minutos.
               </p>
               <div className="h-acts">
-                <Link to="/cadastro" className="btn-p">Começar grátis →</Link>
-                <Link to="/vagas" className="btn-s">Ver vagas abertas</Link>
+                <Link to="/cadastro" className="btn-p" onClick={playTapSound}>Começar grátis →</Link>
+                <Link to="/vagas" className="btn-s" onClick={playTapSound}>Ver vagas abertas</Link>
               </div>
             </div>
             <div className="hcard">
@@ -52,31 +56,31 @@ const Home = () => {
         </div>
         <InstallBanner />
         <PushPermission />
-        <div className="sec">
+        <div ref={secRef} className="sec reveal-section">
           <div className="s-lbl">Como funciona</div>
           <h2 className="s-t">Simples, rápido, direto</h2>
           <p className="s-d">Sem burocracia. Cadastre-se, escolha categorias e encaminhe em 1 clique.</p>
-          <div className="fgrid3">
-            <div className="feat"><div className="feat-ico">🧑‍💼</div><div className="feat-t">Candidato</div><div className="feat-d">Crie perfil, selecione até 3 categorias e veja vagas filtradas por cidade.</div></div>
-            <div className="feat"><div className="feat-ico">💬</div><div className="feat-t">Encaminhamento</div><div className="feat-d">1 clique gera protocolo único e abre WhatsApp direto com o RH.</div></div>
-            <div className="feat"><div className="feat-ico">🏢</div><div className="feat-t">Empresa</div><div className="feat-d">Publique vagas, gerencie RH e acompanhe encaminhamentos recebidos.</div></div>
-            <div className="feat"><div className="feat-ico">🔒</div><div className="feat-t">Segurança</div><div className="feat-d">Fotos privadas, RLS no banco e dados protegidos por política de acesso.</div></div>
-            <div className="feat"><div className="feat-ico">📊</div><div className="feat-t">Dashboard</div><div className="feat-d">Métricas de encaminhamentos, vagas ativas e histórico com auditoria.</div></div>
-            <div className="feat"><div className="feat-ico">⚡</div><div className="feat-t">Limite inteligente</div><div className="feat-d">3 encaminhamentos por dia para evitar spam às empresas.</div></div>
+          <div ref={featRef} className="fgrid3">
+            <div className="feat reveal-item"><div className="feat-ico">🧑‍💼</div><div className="feat-t">Candidato</div><div className="feat-d">Crie perfil, selecione até 3 categorias e veja vagas filtradas por cidade.</div></div>
+            <div className="feat reveal-item"><div className="feat-ico">💬</div><div className="feat-t">Encaminhamento</div><div className="feat-d">1 clique gera protocolo único e abre WhatsApp direto com o RH.</div></div>
+            <div className="feat reveal-item"><div className="feat-ico">🏢</div><div className="feat-t">Empresa</div><div className="feat-d">Publique vagas, gerencie RH e acompanhe encaminhamentos recebidos.</div></div>
+            <div className="feat reveal-item"><div className="feat-ico">🔒</div><div className="feat-t">Segurança</div><div className="feat-d">Fotos privadas, RLS no banco e dados protegidos por política de acesso.</div></div>
+            <div className="feat reveal-item"><div className="feat-ico">📊</div><div className="feat-t">Dashboard</div><div className="feat-d">Métricas de encaminhamentos, vagas ativas e histórico com auditoria.</div></div>
+            <div className="feat reveal-item"><div className="feat-ico">⚡</div><div className="feat-t">Limite inteligente</div><div className="feat-d">3 encaminhamentos por dia para evitar spam às empresas.</div></div>
           </div>
         </div>
         <HomeAds />
-        <div className="sec">
+        <div ref={ctaRef} className="sec reveal-section">
           <div className="cta-band">
             <div>
               <div className="cta-t">Pronto para o próximo trabalho?</div>
               <div className="cta-d">11 categorias · 15 cidades do MT · encaminhamento em 1 clique</div>
             </div>
-            <Link to="/cadastro" className="btn-cta">Criar conta gratuita →</Link>
+            <Link to="/cadastro" className="btn-cta" onClick={playTapSound}>Criar conta gratuita →</Link>
           </div>
         </div>
       </div>
-      <div className="sup-bar" style={{ flexWrap: 'wrap', justifyContent: 'center', gap: '4px 8px' }}>
+      <div ref={footerRef} className="sup-bar reveal-section" style={{ flexWrap: 'wrap', justifyContent: 'center', gap: '4px 8px' }}>
         <Link to="/sobre">Sobre</Link>
         <span>|</span>
         <Link to="/contato">Contato</Link>
