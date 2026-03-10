@@ -54,7 +54,7 @@ const AdWizard = () => {
   const submit = async () => {
     const ad = {
       fmt: selFmt!, co: wData.co || co, email: wData.em || em,
-      wa: wData.wa || wa || null, url: wData.url || url, logo: wLogo,
+      wa: null, url: wData.url || url, logo: wLogo,
       title: adTitle || wData.co || co, desc: adDesc || '',
       cta: adCta || 'Saiba mais', status: cfg.autoApprove ? 'active' : 'pending',
       dur: selDur!, created: new Date().toISOString(),
