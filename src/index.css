@@ -387,12 +387,24 @@ textarea.fi { resize: vertical; }
 .ptr-spin { animation: ptrSpin .7s linear infinite; }
 
 /* SKELETON LOADING */
-@keyframes skelPulse { 0%,100% { opacity: .45; } 50% { opacity: .8; } }
-.skel { border-radius: var(--radius); background: hsl(var(--white)); padding: 16px; }
+@keyframes skelShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes skelFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.skel { border-radius: var(--radius); background: hsl(var(--white)); padding: 16px; animation: skelFadeIn .4s ease-out both; }
 .skel-job { border: 1px solid hsl(var(--paper2)); }
 .skel-list { border-bottom: 1px solid hsl(var(--paper2)); display: flex; justify-content: space-between; align-items: center; border-radius: 0; }
 .skel-stat { border: 1px solid hsl(var(--paper2)); text-align: center; padding: 20px 16px; }
-.skel-line { height: 14px; border-radius: 6px; background: hsl(var(--paper2)); animation: skelPulse 1.4s ease-in-out infinite; }
+.skel-line {
+  height: 14px; border-radius: 6px;
+  background: linear-gradient(90deg, hsl(var(--paper2)) 25%, hsl(var(--paper3, var(--paper2)) / .5) 50%, hsl(var(--paper2)) 75%);
+  background-size: 200% 100%;
+  animation: skelShimmer 1.6s ease-in-out infinite;
+}
 .skel-w20 { width: 20%; }
 .skel-w30 { width: 30%; }
 .skel-w40 { width: 40%; }
@@ -405,15 +417,32 @@ textarea.fi { resize: vertical; }
 .skel-mt { margin-top: 10px; }
 .skel-mt-sm { margin-top: 6px; }
 .skel-tags { display: flex; gap: 6px; margin-top: 10px; }
-.skel-tag { width: 60px; height: 22px; border-radius: 6px; background: hsl(var(--paper2)); animation: skelPulse 1.4s ease-in-out infinite; }
+.skel-tag {
+  width: 60px; height: 22px; border-radius: 6px;
+  background: linear-gradient(90deg, hsl(var(--paper2)) 25%, hsl(var(--paper3, var(--paper2)) / .5) 50%, hsl(var(--paper2)) 75%);
+  background-size: 200% 100%;
+  animation: skelShimmer 1.6s ease-in-out infinite;
+}
 .skel-tag-w { width: 80px; }
 .skel-foot { display: flex; justify-content: space-between; margin-top: 14px; }
 .skel-profile { display: flex; gap: 14px; align-items: center; border: 1px solid hsl(var(--paper2)); }
-.skel-avatar { width: 56px; height: 56px; border-radius: 50%; background: hsl(var(--paper2)); animation: skelPulse 1.4s ease-in-out infinite; flex-shrink: 0; }
+.skel-avatar {
+  width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(90deg, hsl(var(--paper2)) 25%, hsl(var(--paper3, var(--paper2)) / .5) 50%, hsl(var(--paper2)) 75%);
+  background-size: 200% 100%;
+  animation: skelShimmer 1.6s ease-in-out infinite;
+}
 .skel-form { border: 1px solid hsl(var(--paper2)); }
 .skel-w100 { width: 100%; }
 .skel-h38 { height: 38px; border-radius: 8px; }
 .skel-page-header { margin-bottom: 20px; }
+/* Staggered fade-in for skeleton grids */
+.jgrid > .skel:nth-child(1), .stats > .skel:nth-child(1) { animation-delay: 0s; }
+.jgrid > .skel:nth-child(2), .stats > .skel:nth-child(2) { animation-delay: .06s; }
+.jgrid > .skel:nth-child(3), .stats > .skel:nth-child(3) { animation-delay: .12s; }
+.jgrid > .skel:nth-child(4), .stats > .skel:nth-child(4) { animation-delay: .18s; }
+.jgrid > .skel:nth-child(5) { animation-delay: .24s; }
+.jgrid > .skel:nth-child(6) { animation-delay: .3s; }
 
 /* RESPONSIVE */
 @media(max-width:960px) {
