@@ -13,6 +13,8 @@ const AdminPanel = () => {
   const [adFilter, setAdFilter] = useState('');
   const [cfgAlert, setCfgAlert] = useState<{ type: string; msg: string } | null>(null);
   const [billingLoading, setBillingLoading] = useState(false);
+  const [contactMsgs, setContactMsgs] = useState<{ id: string; name: string; email: string; subject: string; message: string; created_at: string }[]>([]);
+  const [msgsLoaded, setMsgsLoaded] = useState(false);
   const navigate = useNavigate();
 
   // Job form state
@@ -210,12 +212,21 @@ const AdminPanel = () => {
     );
   };
 
+  // Load contact messages when tab changes
+  const loadContactMsgs = async () => {
+    if (msgsLoaded) return;
+    const { data } = await supabase.from('contact_messages').select('*').order('created_at', { ascending: false });
+    if (data) setContactMsgs(data);
+    setMsgsLoaded(true);
+  };
+
   const tabs = [
     { id: 'overview', icon: '📊', label: 'Visão Geral' },
     { id: 'ads', icon: '📣', label: 'Anúncios', badge: pending.length || undefined },
     { id: 'users', icon: '👥', label: 'Usuários' },
     { id: 'jobs', icon: '📋', label: 'Vagas' },
     { id: 'refs', icon: '📨', label: 'Encaminhamentos' },
+    { id: 'messages', icon: '✉️', label: 'Mensagens', badge: contactMsgs.length || undefined },
     { id: 'billing', icon: '💳', label: 'Cobrança' },
     { id: 'config', icon: '⚙️', label: 'Configurações' },
   ];
@@ -357,6 +368,32 @@ const AdminPanel = () => {
                     </div>
                   );
                 })}
+            </div>
+          )}
+
+          {tab === 'messages' && (
+            <div className="card">
+              <div className="card-t">✉️ Mensagens de contato</div>
+              {!msgsLoaded ? (
+                <div style={{ textAlign: 'center', padding: 20 }}>
+                  <button className="btn-p" onClick={loadContactMsgs}>📥 Carregar mensagens</button>
+                </div>
+              ) : !contactMsgs.length ? (
+                <p style={{ fontSize: 13, color: 'hsl(var(--ink3))' }}>Nenhuma mensagem recebida.</p>
+              ) : (
+                contactMsgs.map(m => (
+                  <div key={m.id} className="li" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
+                      <div className="li-t" style={{ fontSize: 14 }}>{m.subject}</div>
+                      <span style={{ fontSize: 11, color: 'hsl(var(--ink4))' }}>{new Date(m.created_at).toLocaleString('pt-BR')}</span>
+                    </div>
+                    <div style={{ fontSize: 13, color: 'hsl(var(--ink2))' }}>
+                      <strong>{m.name}</strong> · <a href={`mailto:${m.email}`} style={{ color: 'hsl(var(--blue))' }}>{m.email}</a>
+                    </div>
+                    <div style={{ fontSize: 13, color: 'hsl(var(--ink3))', lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{m.message}</div>
+                  </div>
+                ))
+              )}
             </div>
           )}
 
