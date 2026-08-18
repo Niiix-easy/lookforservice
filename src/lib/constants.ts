@@ -67,13 +67,13 @@ export const DURATIONS = [
 ];
 
 export const DEMO_JOBS = [
-  {id:'j1',uid:'u2',title:'Auxiliar de Produção',cat:'c1',city:'Sinop',pt:'monthly',pv:1800,desc:'Linha de produção turno diurno. Experiência não obrigatória.',status:'active',co:'Frigorífico Marfrig'},
-  {id:'j2',uid:'u2',title:'Atendente de Loja',cat:'c6',city:'Cuiabá',pt:'monthly',pv:1600,desc:'Atendimento, caixa e organização de estoque.',status:'active',co:'SuperBomPreço'},
-  {id:'j3',uid:'u2',title:'Operador de Máquinas',cat:'c3',city:'Rondonópolis',pt:'monthly',pv:2400,desc:'Experiência em máquinas agroindustriais.',status:'active',co:'Cargill MT'},
-  {id:'j4',uid:'u2',title:'Motorista Truck',cat:'c9',city:'Sorriso',pt:'monthly',pv:3200,desc:'CNH E necessária. Rota regional MT.',status:'active',co:'Transportes Rondônia'},
-  {id:'j5',uid:'u2',title:'Auxiliar Administrativo',cat:'c7',city:'Lucas do Rio Verde',pt:'monthly',pv:1700,desc:'Suporte administrativo, Excel e arquivo.',status:'active',co:'Agro Lucas'},
-  {id:'j6',uid:'u2',title:'Jovem Aprendiz',cat:'c2',city:'Cuiabá',pt:'monthly',pv:900,desc:'14 a 22 anos. Programa de aprendizagem.',status:'active',co:'Banco do Brasil'},
-  {id:'j7',uid:'u2',title:'Auxiliar de Manutenção',cat:'c11',city:'Tangará da Serra',pt:'monthly',pv:1950,desc:'Manutenção preventiva e corretiva industrial.',status:'paused',co:'Empresa Demo MT'},
+  {id:'j1',uid:'u2',title:'Trabalhador Agrícola (H-2A)',cat:'c1',city:'Estados Unidos (H-2A/H-2B)',pt:'monthly',pv:12000,desc:'Colheita sazonal em fazendas da Geórgia. Visto incluso.',status:'active',co:'Global Farm Recrutamento'},
+  {id:'j2',uid:'u2',title:'Auxiliar de Construção (H-2B)',cat:'c2',city:'Estados Unidos (H-2A/H-2B)',pt:'monthly',pv:15500,desc:'Projetos residenciais em Massachusetts. Moradia compartilhada disponível.',status:'active',co:'BuildUSA Services'},
+  {id:'j3',uid:'u2',title:'Jardineiro / Paisagista',cat:'c4',city:'Estados Unidos (H-2A/H-2B)',pt:'monthly',pv:14000,desc:'Manutenção de resorts e áreas verdes na Flórida.',status:'active',co:'GreenScape International'},
+  {id:'j4',uid:'u2',title:'Operador de Empilhadeira',cat:'c5',city:'Canadá',pt:'monthly',pv:18000,desc:'Logística internacional em Vancouver. Exige inglês básico.',status:'active',co:'Maple Logistics'},
+  {id:'j5',uid:'u2',title:'Auxiliar de Cozinha',cat:'c3',city:'Portugal',pt:'monthly',pv:6500,desc:'Restaurantes em Lisboa e Algarve. Alojamento negociável.',status:'active',co:'Lusitana Empregos'},
+  {id:'j6',uid:'u2',title:'Mecânico de Máquinas Pesadas',cat:'c6',city:'Brasil',pt:'monthly',pv:8500,desc:'Manutenção de frota agrícola no Mato Grosso.',status:'active',co:'AgroTech MT'},
+  {id:'j7',uid:'u2',title:'Motorista Truck (CDL)',cat:'c8',city:'Estados Unidos (H-2A/H-2B)',pt:'monthly',pv:25000,desc:'Rotas interestaduais nos EUA. Necessário visto H-2B.',status:'paused',co:'USA Trucking Corp'},
 ];
 
 export const DEMO_REFS = [
