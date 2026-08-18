@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
-import pwaIcon from '@/assets/pwa_icon_192-2.png.asset.json';
+import pwaIcon from '@/assets/ner_service_logo.png.asset.json';
 
 const InstallBanner = () => {
   const { canInstall, install, isStandalone } = usePWAInstall();
