@@ -33,11 +33,11 @@ const Home = () => {
           <div className="hgrid">
             <div>
               <img src={logo} alt="Look For Service" style={{ height: 72, marginBottom: 16 }} />
-              <div className="eyebrow">Mato Grosso — MT</div>
-              <h1 className="h1">Vagas que chegam<br />via <em>WhatsApp</em></h1>
+              <div className="eyebrow">Recrutamento Internacional & Vistos H-2</div>
+              <h1 className="h1">Sua carreira global<br />começa <em>aqui</em></h1>
               <p className="h-desc">
-                Candidatos escolhem até 3 categorias e recebem encaminhamento direto ao RH.
-                Empresas publicam vagas em minutos.
+                Conectamos talentos brasileiros a oportunidades sazonais nos EUA (H-2A/H-2B), 
+                Europa e Canadá. Simule sua elegibilidade e candidate-se hoje.
               </p>
               <div className="h-acts">
                 <Link to="/cadastro" className="btn-p" onClick={playTapSound}>Começar grátis →</Link>
@@ -45,12 +45,12 @@ const Home = () => {
               </div>
             </div>
             <div className="hcard">
-              <div className="hcard-l">Plataforma em números</div>
+              <div className="hcard-l">Conexão Global</div>
               <div className="hsg">
-                <div className="hs blue"><div className="hs-n">11</div><div className="hs-l">Categorias</div></div>
-                <div className="hs"><div className="hs-n">15</div><div className="hs-l">Cidades MT</div></div>
-                <div className="hs"><div className="hs-n">3×</div><div className="hs-l">Encam./dia</div></div>
-                <div className="hs"><div className="hs-n">1 clique</div><div className="hs-l">Direto ao RH</div></div>
+                <div className="hs blue"><div className="hs-n">100%</div><div className="hs-l">Legalizado</div></div>
+                <div className="hs"><div className="hs-n">H-2</div><div className="hs-l">Vistos Sazonais</div></div>
+                <div className="hs"><div className="hs-n">AI</div><div className="hs-l">Matching</div></div>
+                <div className="hs"><div className="hs-n">1 clique</div><div className="hs-l">Candidatura</div></div>
               </div>
             </div>
           </div>

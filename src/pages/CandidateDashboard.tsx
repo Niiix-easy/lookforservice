@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useUnreadNotifications } from '@/hooks/useUnreadNotifications';
 import NotificationSettings from '@/components/NotificationSettings';
+import EligibilitySim from '@/components/EligibilitySim';
+import CourseModules from '@/components/CourseModules';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useApp } from '@/contexts/AppContext';
@@ -106,6 +108,8 @@ const CandidateDashboard = () => {
           <div className="sb-nav">
             <button className={`sb-item ${tab === 'profile' ? 'on' : ''}`} onClick={() => setTab('profile')}><span className="sb-icon">👤</span>Meu Perfil</button>
             <button className={`sb-item ${tab === 'jobs' ? 'on' : ''}`} onClick={() => setTab('jobs')}><span className="sb-icon">🔍</span>Buscar Vagas</button>
+            <button className={`sb-item ${tab === 'eligibility' ? 'on' : ''}`} onClick={() => setTab('eligibility')}><span className="sb-icon">⚖️</span>Simulador H-2</button>
+            <button className={`sb-item ${tab === 'courses' ? 'on' : ''}`} onClick={() => setTab('courses')}><span className="sb-icon">🎓</span>Cursos e Treinos</button>
             <button className={`sb-item ${tab === 'interests' ? 'on' : ''}`} onClick={() => setTab('interests')}><span className="sb-icon">⭐</span>Meus Interesses</button>
             <button className={`sb-item ${tab === 'referrals' ? 'on' : ''}`} onClick={() => setTab('referrals')}><span className="sb-icon">📨</span>Encaminhamentos</button>
             <button className={`sb-item ${tab === 'notifications' ? 'on' : ''}`} onClick={() => setTab('notifications')}><span className="sb-icon">🔔</span>Notificações</button>
@@ -121,15 +125,33 @@ const CandidateDashboard = () => {
             tabs={[
               { id: 'profile', icon: '👤', label: 'Perfil' },
               { id: 'jobs', icon: '🔍', label: 'Vagas' },
+              { id: 'eligibility', icon: '⚖️', label: 'Simulador' },
+              { id: 'courses', icon: '🎓', label: 'Treinos' },
               { id: 'interests', icon: '⭐', label: 'Interesses' },
-              { id: 'referrals', icon: '📨', label: 'Encaminhamentos' },
-              { id: 'notifications', icon: '🔔', label: 'Notificações', badge: unreadCount || undefined },
+              { id: 'referrals', icon: '📨', label: 'Encam.' },
+              { id: 'notifications', icon: '🔔', label: 'Avisos', badge: unreadCount || undefined },
             ]}
             active={tab}
             onChange={setTab}
           />
           <div key={tab} className="mob-content-enter">
-          {tab === 'profile' && (
+            {tab === 'eligibility' && (
+              <div className="animate-in fade-in slide-in-from-bottom-4">
+                <div className="card-h"><div className="card-t" style={{ margin: 0 }}>Simulador de Elegibilidade</div></div>
+                <div style={{ marginTop: 12 }}>
+                  <EligibilitySim />
+                </div>
+              </div>
+            )}
+            {tab === 'courses' && (
+              <div className="animate-in fade-in slide-in-from-bottom-4">
+                <div className="card-h"><div className="card-t" style={{ margin: 0 }}>Área de Treinamento</div></div>
+                <div style={{ marginTop: 12 }}>
+                  <CourseModules />
+                </div>
+              </div>
+            )}
+            {tab === 'profile' && (
             <div>
               <div className="card-h"><div className="card-t" style={{ margin: 0 }}>Meu perfil</div></div>
               {alert && <div className={`alert ${alert.type}`}>{alert.msg}</div>}

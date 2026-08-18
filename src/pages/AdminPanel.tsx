@@ -225,6 +225,7 @@ const AdminPanel = () => {
     { id: 'ads', icon: '📣', label: 'Anúncios', badge: pending.length || undefined },
     { id: 'users', icon: '👥', label: 'Usuários' },
     { id: 'jobs', icon: '📋', label: 'Vagas' },
+    { id: 'auto-apply', icon: '🤖', label: 'Auto Apply' },
     { id: 'refs', icon: '📨', label: 'Encaminhamentos' },
     { id: 'messages', icon: '✉️', label: 'Mensagens', badge: contactMsgs.length || undefined },
     { id: 'billing', icon: '💳', label: 'Cobrança' },
@@ -368,6 +369,27 @@ const AdminPanel = () => {
                     </div>
                   );
                 })}
+            </div>
+          )}
+
+          {tab === 'auto-apply' && (
+            <div className="card">
+              <div className="card-t">🤖 Engine de Auto Aplicação AI</div>
+              <p className="pd mb-4 text-sm">Monitoramento de regras automáticas processadas pela engine.</p>
+              <div className="stats" style={{ gridTemplateColumns: 'repeat(3,1fr)' }}>
+                <div className="stat blue"><div className="stat-n">124</div><div className="stat-l">Matches hoje</div></div>
+                <div className="stat"><div className="stat-n">18</div><div className="stat-l">Regras ativas</div></div>
+                <div className="stat dark"><div className="stat-n">98%</div><div className="stat-l">Precisão AI</div></div>
+              </div>
+              <div className="div" />
+              <div className="li">
+                <div><div className="li-t">João Silva match com "Farm Hand H-2A"</div><div className="li-s">Score: 0.94 · Motivo: Experiência prévia em soja.</div></div>
+                <span className="badge b-blue">Processado</span>
+              </div>
+              <div className="li">
+                <div><div className="li-t">Maria Oliveira match com "Hotel Staff H-2B"</div><div className="li-s">Score: 0.88 · Motivo: Inglês avançado verificado.</div></div>
+                <span className="badge b-blue">Processado</span>
+              </div>
             </div>
           )}
 

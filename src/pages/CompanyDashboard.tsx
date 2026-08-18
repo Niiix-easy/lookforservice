@@ -145,9 +145,9 @@ const CompanyDashboard = () => {
         <aside className="sidebar">
           <div className="sb-lbl">Empresa</div>
           <div className="sb-nav">
-            {['dash', 'profile', 'contacts', 'jobs', 'candidates', 'referrals', 'audit', 'notifs'].map(t => {
-              const icons: Record<string, string> = { dash: '📊', profile: '🏢', contacts: '👥', jobs: '📋', candidates: '⭐', referrals: '📨', audit: '🔍', notifs: '🔔' };
-              const labels: Record<string, string> = { dash: 'Dashboard', profile: 'Perfil', contacts: 'Contatos RH', jobs: 'Minhas Vagas', candidates: 'Candidatos', referrals: 'Encaminhamentos', audit: 'Auditoria', notifs: 'Notificações' };
+            {['dash', 'profile', 'contacts', 'jobs', 'auto-apply', 'candidates', 'referrals', 'audit', 'notifs'].map(t => {
+              const icons: Record<string, string> = { dash: '📊', profile: '🏢', contacts: '👥', jobs: '📋', 'auto-apply': '🤖', candidates: '⭐', referrals: '📨', audit: '🔍', notifs: '🔔' };
+              const labels: Record<string, string> = { dash: 'Dashboard', profile: 'Perfil', contacts: 'Contatos RH', jobs: 'Minhas Vagas', 'auto-apply': 'Auto Apply', candidates: 'Candidatos', referrals: 'Encaminhamentos', audit: 'Auditoria', notifs: 'Notificações' };
               return <button key={t} className={`sb-item ${tab === t ? 'on' : ''}`} onClick={() => setTab(t)}><span className="sb-icon">{icons[t]}</span>{labels[t]}</button>;
             })}
             <div className="sb-div" />
@@ -164,10 +164,11 @@ const CompanyDashboard = () => {
               { id: 'profile', icon: '🏢', label: 'Perfil' },
               { id: 'contacts', icon: '👥', label: 'RH' },
               { id: 'jobs', icon: '📋', label: 'Vagas' },
+              { id: 'auto-apply', icon: '🤖', label: 'Auto' },
               { id: 'candidates', icon: '⭐', label: 'Candidatos' },
               { id: 'referrals', icon: '📨', label: 'Encam.' },
-              { id: 'audit', icon: '🔍', label: 'Auditoria' },
-              { id: 'notifs', icon: '🔔', label: 'Notificações', badge: unreadCount || undefined },
+              { id: 'audit', icon: '🔍', label: 'Audit' },
+              { id: 'notifs', icon: '🔔', label: 'Avisos', badge: unreadCount || undefined },
             ]}
             active={tab}
             onChange={setTab}
@@ -282,6 +283,33 @@ const CompanyDashboard = () => {
                   </div>
                 ))}
             </>
+          )}
+          {tab === 'auto-apply' && (
+            <div className="card">
+              <div className="card-t">🤖 Engine de Auto Aplicação (Matching)</div>
+              <p className="pd mb-4 text-sm">Candidatos pré-qualificados pela AI para suas vagas ativas.</p>
+              <div className="stats" style={{ gridTemplateColumns: 'repeat(2,1fr)' }}>
+                <div className="stat blue"><div className="stat-n">12</div><div className="stat-l">Matches novos</div></div>
+                <div className="stat green"><div className="stat-n">92%</div><div className="stat-l">Score médio</div></div>
+              </div>
+              <div className="div" />
+              <div className="li">
+                <div>
+                  <div className="li-t">Carlos Mendes</div>
+                  <div className="li-s">Score: 0.96 · Inglês Avançado · Visto H-2A prévio.</div>
+                  <div className="li-s">Vaga: Trabalhador Agrícola (H-2A)</div>
+                </div>
+                <button className="btn-sm ok">Ver Perfil</button>
+              </div>
+              <div className="li">
+                <div>
+                  <div className="li-t">Ana Beatriz</div>
+                  <div className="li-s">Score: 0.89 · Experiência em Housekeeping · Disponibilidade imediata.</div>
+                  <div className="li-s">Vaga: Auxiliar de Limpeza (H-2B)</div>
+                </div>
+                <button className="btn-sm ok">Ver Perfil</button>
+              </div>
+            </div>
           )}
           {tab === 'candidates' && (
             <div>
