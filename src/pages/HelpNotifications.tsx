@@ -4,7 +4,7 @@ import useSEO from '@/hooks/useSEO';
 const HelpNotifications = () => {
   useSEO({
     title: 'Ajuda — Notificações Push',
-    description: 'Aprenda a ativar e configurar notificações push no Look For Service. Guia para Android, iPhone e Desktop.',
+    description: 'Aprenda a ativar e configurar notificações push na NER Service. Guia para Android, iPhone e Desktop.',
   });
 
   return (
@@ -16,7 +16,7 @@ const HelpNotifications = () => {
 
         <h1 className="h1" style={{ fontSize: 26, marginBottom: 8 }}>📲 Central de Ajuda — Notificações</h1>
         <p style={{ color: 'hsl(var(--ink3))', fontSize: 15, marginBottom: 32 }}>
-          Tudo que você precisa saber sobre as notificações do Look For Service.
+          Tudo que você precisa saber sobre as notificações da NER Service.
         </p>
 
         <div className="card" style={{ marginBottom: 16 }}>
@@ -72,7 +72,7 @@ const HelpNotifications = () => {
           </div>
           <div style={{ fontSize: 14, color: 'hsl(var(--ink2))', lineHeight: 1.8 }}>
             <ol style={{ paddingLeft: 20 }}>
-              <li>Acesse <strong>lookforservice.lovable.app</strong></li>
+              <li>Acesse <strong>nerservice.lovable.app</strong></li>
               <li>Faça login na sua conta</li>
               <li>Vá até seu Painel → aba <strong>Notificações</strong></li>
               <li>Clique em <strong>"🔔 Ativar notificações"</strong></li>

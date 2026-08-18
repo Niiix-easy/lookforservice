@@ -9,7 +9,7 @@ import SoundToggle from '@/components/SoundToggle';
 const Contact = () => {
   useSEO({
     title: 'Contato',
-    description: 'Entre em contato com a equipe Look For Service. Dúvidas, sugestões, parcerias ou suporte técnico.',
+    description: 'Entre em contato com a equipe NER Service. Suporte para recrutamento internacional e vistos H-2.',
   });
 
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });

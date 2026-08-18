@@ -56,7 +56,7 @@ const Home = () => {
               <div style={{ maxWidth: 600 }}>
                 <img src={logo} alt="NER Service" style={{ height: 60, marginBottom: 16, filter: 'brightness(0) invert(1)' }} />
                 <div className="eyebrow" style={{ color: 'hsl(var(--teal))' }}>Recrutamento Internacional & Vistos H-2</div>
-                <h1 className="h1" style={{ color: '#fff' }}>A oportunidade certa<br />pode mudar <em>tudo</em></h1>
+                <h1 className="h1" style={{ color: '#fff' }}>NER Service: A oportunidade certa<br />pode mudar <em>tudo</em></h1>
                 <p className="h-desc" style={{ color: 'rgba(255,255,255,0.8)' }}>
                   Conectamos empresas aos melhores talentos e pessoas às melhores oportunidades sazonais nos EUA, Europa e Canadá.
                 </p>
@@ -92,7 +92,7 @@ const Home = () => {
           <div className="cta-band">
             <div>
               <div className="cta-t">Pronto para o próximo trabalho?</div>
-              <div className="cta-d">11 categorias · 15 cidades do MT · encaminhamento em 1 clique</div>
+              <div className="cta-d">Oportunidades sazonais · Vistos H-2A/H-2B · Recrutamento Internacional</div>
             </div>
             <Link to="/cadastro" className="btn-cta" onClick={playTapSound}>Criar conta gratuita →</Link>
           </div>

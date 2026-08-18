@@ -8,7 +8,7 @@ interface SEOProps {
 const useSEO = ({ title, description }: SEOProps) => {
   useEffect(() => {
     const prev = document.title;
-    document.title = `${title} | Look For Service`;
+    document.title = `${title} | NER Service`;
 
     let meta = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
     const prevDesc = meta?.content || '';

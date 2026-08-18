@@ -6,8 +6,8 @@ import SoundToggle from '@/components/SoundToggle';
 
 const About = () => {
   useSEO({
-    title: 'Sobre o Look For Service',
-    description: 'Conheça a plataforma de vagas de emprego do Mato Grosso. Conectamos candidatos e empresas via WhatsApp de forma rápida e gratuita.',
+    title: 'Sobre a NER Service',
+    description: 'Conheça a NER Service, plataforma líder em recrutamento internacional e vistos H-2. Conectamos talentos brasileiros a oportunidades sazonais globais.',
   });
 
   const missionRef = useScrollReveal({ sound: true });
@@ -23,8 +23,8 @@ const About = () => {
         </Link>
 
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
-          <img src={logo} alt="Look For Service" style={{ height: 64, marginBottom: 12 }} />
-          <h1 className="h1" style={{ fontSize: 24 }}>Sobre o Look For Service</h1>
+          <img src={logo} alt="NER Service" style={{ height: 64, marginBottom: 12 }} />
+          <h1 className="h1" style={{ fontSize: 24 }}>Sobre a NER Service</h1>
         </div>
 
         <div ref={missionRef} className="card reveal-section" style={{ marginBottom: 16 }}>
@@ -32,7 +32,7 @@ const About = () => {
             🎯 Nossa Missão
           </div>
           <p style={{ fontSize: 14, color: 'hsl(var(--ink2))', lineHeight: 1.8 }}>
-            Conectar candidatos e empresas no Mato Grosso de forma rápida, simples e direta.
+            Conectar talentos brasileiros a oportunidades internacionais de forma rápida, simples e segura.
             Sem currículos complicados — vagas chegam pelo WhatsApp com um único toque.
           </p>
         </div>
@@ -45,7 +45,7 @@ const About = () => {
             <p><strong>Para candidatos:</strong></p>
             <ul style={{ paddingLeft: 20, marginBottom: 12 }}>
               <li>Crie seu perfil escolhendo até 3 categorias de interesse</li>
-              <li>Navegue pelas vagas disponíveis em 15 cidades do MT</li>
+              <li>Navegue pelas vagas disponíveis nos EUA, Canadá, Europa e Brasil</li>
               <li>Encaminhe-se diretamente para o RH via WhatsApp</li>
               <li>Receba notificações de novas vagas compatíveis</li>
             </ul>
@@ -65,7 +65,7 @@ const About = () => {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             {[
-              { n: '15', l: 'Cidades do MT' },
+              { n: 'Global', l: 'Recrutamento' },
               { n: '11', l: 'Categorias' },
               { n: '100%', l: 'Gratuito' },
               { n: '📱', l: 'App instalável' },
