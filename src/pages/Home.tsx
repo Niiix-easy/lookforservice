@@ -7,7 +7,8 @@ import PushPermission from '@/components/PushPermission';
 import SoundToggle from '@/components/SoundToggle';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 import { useScrollReveal, useScrollRevealGroup, playTapSound } from '@/hooks/useScrollReveal';
-import logo from '@/assets/logo.png';
+import logoAsset from '@/assets/ner_service_logo.png.asset.json';
+const logo = logoAsset.url;
 
 const Home = () => {
   const { user, profile, userRole, loading } = useAuth();
@@ -32,7 +33,7 @@ const Home = () => {
         <div className="hero">
           <div className="hgrid">
             <div>
-              <img src={logo} alt="Look For Service" style={{ height: 72, marginBottom: 16 }} />
+              <img src={logo} alt="NER Service" style={{ height: 72, marginBottom: 16 }} />
               <div className="eyebrow">Recrutamento Internacional & Vistos H-2</div>
               <h1 className="h1">Sua carreira global<br />começa <em>aqui</em></h1>
               <p className="h-desc">

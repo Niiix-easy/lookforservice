@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 import { useUnreadNotifications } from '@/hooks/useUnreadNotifications';
-import logo from '@/assets/logo.png';
+import logoAsset from '@/assets/ner_service_logo.png.asset.json';
+const logo = logoAsset.url;
 
 const Navbar = () => {
   const { user, profile, userRole, signOut } = useAuth();
@@ -28,7 +29,7 @@ const Navbar = () => {
     <nav className={`nav${open ? ' menu-open' : ''}`}>
       <div className="nav-in">
         <Link to="/" className="logo" onClick={() => setOpen(false)}>
-          <img src={logo} alt="Look For Service" style={{ height: 36 }} />
+          <img src={logo} alt="NER Service" style={{ height: 36 }} />
         </Link>
 
         <button className="nav-ham" onClick={() => setOpen(!open)} aria-label="Menu">
