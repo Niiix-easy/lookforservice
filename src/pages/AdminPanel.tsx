@@ -231,6 +231,7 @@ const AdminPanel = () => {
     { id: 'messages', icon: '✉️', label: 'Mensagens', badge: contactMsgs.length || undefined },
     { id: 'billing', icon: '💳', label: 'Cobrança' },
     { id: 'external-jobs', icon: '🇺🇸', label: 'EUA Sync' },
+    { id: 'pwa-settings', icon: '📲', label: 'PWA' },
     { id: 'config', icon: '⚙️', label: 'Configurações' },
   ];
 
@@ -514,6 +515,31 @@ const AdminPanel = () => {
                 </div>
               </div>
             </>
+          )}
+
+          {tab === 'pwa-settings' && (
+            <div className="card">
+              <div className="card-t">📲 Configurações PWA</div>
+              <p className="text-sm text-muted-foreground mb-4">
+                Gerencie o comportamento do Progressive Web App (PWA).
+              </p>
+              <div className="space-y-4">
+                <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg border border-border">
+                  <div>
+                    <div className="font-bold">Banner de Instalação</div>
+                    <div className="text-xs text-muted-foreground">Exibir banner para usuários mobile não-instalados</div>
+                  </div>
+                  <button className="btn-sm ok">Ativo</button>
+                </div>
+                <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg border border-border">
+                  <div>
+                    <div className="font-bold">Notificações Push</div>
+                    <div className="text-xs text-muted-foreground">Permitir envio de avisos diretamente para o dispositivo</div>
+                  </div>
+                  <button className="btn-sm ok">Ativo</button>
+                </div>
+              </div>
+            </div>
           )}
         </main>
       </div>

@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer utilities {
+  .install-banner-mobile-opt {
+    @apply sticky bottom-4 z-[50] shadow-2xl mx-4 lg:relative lg:bottom-0 lg:mx-auto;
+  }
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
 
 @layer base {

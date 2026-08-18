@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
@@ -6,6 +6,10 @@ import { supabase } from '@/integrations/supabase/client';
 const AIModule = () => {
   const { user } = useAuth();
   const { toast } = useToast();
+  const [isActive, setIsActive] = useState(() => {
+    const saved = localStorage.getItem('ai-module-active');
+    return saved === null ? true : saved === 'true';
+  });
   const [selectedAI, setSelectedAI] = useState('openai');
   const [apiKey, setApiKey] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
@@ -18,6 +22,22 @@ const AIModule = () => {
     education: ''
   });
   const [generatedResume, setGeneratedResume] = useState<string | null>(null);
+
+  useEffect(() => {
+    localStorage.setItem('ai-module-active', String(isActive));
+  }, [isActive]);
+
+  const useDefaultTemplate = () => {
+    setResumeData({
+      fullName: 'JOHN DOE',
+      email: 'john.doe@email.com',
+      phone: '+1 (555) 000-0000',
+      experience: 'FARM WORKER | Green Valley Farms | 2022 - Present\n- Assisted in seasonal harvest of fruits and vegetables.\n- Operated heavy machinery and irrigation systems.\n- Maintained farm equipment and storage facilities.',
+      skills: 'Manual Labor, Machinery Operation, Teamwork, Basic English',
+      education: 'High School Diploma | Sinop State College | 2020'
+    });
+    toast({ description: "Template padrão EUA carregado!" });
+  };
 
   const aiOptions = [
     { id: 'openai', name: 'OpenAI (GPT-4o)', endpoint: 'https://api.openai.com/v1/chat/completions' },
@@ -89,13 +109,36 @@ const AIModule = () => {
 
   return (
     <div className="card animate-in fade-in slide-in-from-bottom-4">
-      <div className="mb-6">
-        <h3 className="text-xl font-bold mb-2">Módulo de IA - Currículo EUA</h3>
-        <p className="text-sm text-muted-foreground">
-          Crie seu currículo no padrão americano (Resume) utilizando as principais IAs do mercado.
-        </p>
+      <div className="mb-6 flex justify-between items-start">
+        <div>
+          <h3 className="text-xl font-bold mb-2">Módulo de IA - Currículo EUA</h3>
+          <p className="text-sm text-muted-foreground">
+            Crie seu currículo no padrão americano (Resume) utilizando as principais IAs do mercado.
+          </p>
+        </div>
+        <div className="flex flex-col items-end gap-2">
+          <button 
+            className={`btn-sm ${isActive ? 'del' : 'ok'}`} 
+            onClick={() => setIsActive(!isActive)}
+            title={isActive ? "Desativar Módulo" : "Ativar Módulo"}
+          >
+            {isActive ? '🔴 Desativar' : '🟢 Ativar'}
+          </button>
+          <button 
+            className="btn-sm" 
+            style={{ fontSize: 11, padding: '4px 8px' }}
+            onClick={useDefaultTemplate}
+          >
+            📋 Carregar Template EUA
+          </button>
+        </div>
       </div>
 
+      {!isActive ? (
+        <div className="p-8 text-center bg-muted/30 rounded-lg border border-dashed border-border">
+          <p className="text-muted-foreground italic text-sm">O módulo de inteligência artificial está desativado no momento.</p>
+        </div>
+      ) : (
       <div className="space-y-4">
         <div className="fgrid">
           <div className="fg">
@@ -204,6 +247,7 @@ const AIModule = () => {
           </div>
         )}
       </div>
+      )}
     </div>
   );
 };

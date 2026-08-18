@@ -19,7 +19,7 @@ const InstallBanner = () => {
   };
 
   return (
-    <div className="animate-fade-in" style={{
+    <div className="animate-fade-in install-banner-mobile-opt" style={{
       margin: '16px auto',
       maxWidth: 600,
       background: 'linear-gradient(135deg, hsl(var(--blue)), hsl(var(--blue)) 60%, hsl(var(--green)))',
