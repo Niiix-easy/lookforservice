@@ -106,6 +106,7 @@ const CandidateDashboard = () => {
           <div className="sb-nav">
             <button className={`sb-item ${tab === 'profile' ? 'on' : ''}`} onClick={() => setTab('profile')}><span className="sb-icon">👤</span>Meu Perfil</button>
             <button className={`sb-item ${tab === 'jobs' ? 'on' : ''}`} onClick={() => setTab('jobs')}><span className="sb-icon">🔍</span>Buscar Vagas</button>
+            <button className={`sb-item ${tab === 'eligibility' ? 'on' : ''}`} onClick={() => setTab('eligibility')}><span className="sb-icon">⚖️</span>Simulador H-2</button>
             <button className={`sb-item ${tab === 'interests' ? 'on' : ''}`} onClick={() => setTab('interests')}><span className="sb-icon">⭐</span>Meus Interesses</button>
             <button className={`sb-item ${tab === 'referrals' ? 'on' : ''}`} onClick={() => setTab('referrals')}><span className="sb-icon">📨</span>Encaminhamentos</button>
             <button className={`sb-item ${tab === 'notifications' ? 'on' : ''}`} onClick={() => setTab('notifications')}><span className="sb-icon">🔔</span>Notificações</button>
