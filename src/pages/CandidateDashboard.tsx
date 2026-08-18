@@ -161,6 +161,7 @@ const CandidateDashboard = () => {
                   <AIModule />
                 </div>
               </div>
+            )}
             {tab === 'profile' && (
             <div>
               <div className="card-h"><div className="card-t" style={{ margin: 0 }}>Meu perfil</div></div>
