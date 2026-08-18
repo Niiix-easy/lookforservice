@@ -1,22 +1,20 @@
 export const MT_CITIES = [
-  'Cuiabá','Várzea Grande','Rondonópolis','Sinop','Sorriso',
-  'Lucas do Rio Verde','Tangará da Serra','Primavera do Leste',
-  'Cáceres','Barra do Garças','Alta Floresta','Juína',
-  'Campo Novo do Parecis','Nova Mutum','Pontes e Lacerda'
+  'Estados Unidos (H-2A/H-2B)', 'Brasil', 'Canadá', 'Portugal', 'Alemanha',
+  'Cuiabá','Várzea Grande','Rondonópolis','Sinop','Sorriso'
 ];
 
 export const CATS = [
-  {id:'c1',n:'Produção / Operacional'},
-  {id:'c2',n:'Jovem Aprendiz'},
-  {id:'c3',n:'Agroindústria / Frigorífico'},
-  {id:'c4',n:'Construção Civil'},
-  {id:'c5',n:'Vendas / Comercial'},
-  {id:'c6',n:'Atendimento / Recepção / Caixa'},
-  {id:'c7',n:'Administrativo'},
-  {id:'c8',n:'Logística / Estoque'},
-  {id:'c9',n:'Transporte / Motorista'},
-  {id:'c10',n:'Serviços Gerais'},
-  {id:'c11',n:'Manutenção'},
+  {id:'c1',n:'Agricultura / H-2A'},
+  {id:'c2',n:'Construção / H-2B'},
+  {id:'c3',n:'Hotelaria / Eventos'},
+  {id:'c4',n:'Paisagismo / Jardinagem'},
+  {id:'c5',n:'Processamento de Alimentos'},
+  {id:'c6',n:'Manutenção / Mecânica'},
+  {id:'c7',n:'Limpeza / Housekeeping'},
+  {id:'c8',n:'Motorista Profissional'},
+  {id:'c9',n:'Administrativo / TI'},
+  {id:'c10',n:'Saúde / Cuidados'},
+  {id:'c11',n:'Outros Setores Internacionais'},
 ];
 
 // 4 formatos de anúncio com preços diferenciados por formato e duração
