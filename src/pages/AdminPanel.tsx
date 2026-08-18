@@ -563,7 +563,12 @@ const AdminPanel = () => {
             <div className="fgrid">
               <div className="fg"><label className="fl">Tipo pgto</label>
                 <select className="fi" value={jfType} onChange={e => setJfType(e.target.value)}>
-                  <option value="monthly">Mensal</option><option value="daily">Diária</option><option value="hourly">Por hora</option>
+                  <option value="hourly">Por hora</option>
+                  <option value="daily">Diária</option>
+                  <option value="weekly">Semanal</option>
+                  <option value="biweekly">Quinzena</option>
+                  <option value="monthly">Mensal</option>
+                  <option value="project">Empreitada</option>
                 </select>
               </div>
               <div className="fg"><label className="fl">Valor (R$) *</label><input className="fi" type="number" value={jfVal} onChange={e => setJfVal(e.target.value)} step="0.01" /></div>

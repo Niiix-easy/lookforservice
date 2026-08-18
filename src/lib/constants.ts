@@ -95,7 +95,17 @@ export const DEMO_USERS = [
 
 // Helpers
 export function catN(id: string) { return CATS.find(c => c.id === id)?.n || id; }
-export function payL(t: string) { return t === 'monthly' ? 'Mensal' : t === 'daily' ? 'Diária' : 'Por hora'; }
+export function payL(t: string) {
+  const m: Record<string, string> = {
+    hourly: 'Por hora',
+    daily: 'Diária',
+    weekly: 'Semanal',
+    biweekly: 'Quinzena',
+    monthly: 'Mensal',
+    project: 'Empreitada'
+  };
+  return m[t] || t;
+}
 export function brl(v: number) { return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v); }
 export function sBadgeData(s: string) {
   const m: Record<string, [string, string]> = {

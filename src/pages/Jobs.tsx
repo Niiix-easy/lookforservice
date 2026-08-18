@@ -63,9 +63,12 @@ const Jobs = () => {
             <div className="fl">Modalidade</div>
             <select className="fi" value={fType} onChange={e => setFType(e.target.value)}>
               <option value="">Todas</option>
-              <option value="monthly">Mensal</option>
-              <option value="daily">Diária</option>
               <option value="hourly">Por hora</option>
+              <option value="daily">Diária</option>
+              <option value="weekly">Semanal</option>
+              <option value="biweekly">Quinzena</option>
+              <option value="monthly">Mensal</option>
+              <option value="project">Empreitada</option>
             </select>
           </div>
           <div>
