@@ -231,6 +231,7 @@ const AdminPanel = () => {
     { id: 'messages', icon: '✉️', label: 'Mensagens', badge: contactMsgs.length || undefined },
     { id: 'billing', icon: '💳', label: 'Cobrança' },
     { id: 'external-jobs', icon: '🇺🇸', label: 'EUA Sync' },
+    { id: 'pwa-settings', icon: '📲', label: 'PWA' },
     { id: 'config', icon: '⚙️', label: 'Configurações' },
   ];
 
