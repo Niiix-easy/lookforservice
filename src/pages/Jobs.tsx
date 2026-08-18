@@ -41,14 +41,14 @@ const Jobs = () => {
           </div>
         )}
         <div className="ph">
-          <h1 className="pt">Vagas abertas — MT</h1>
-          <p className="pd">Filtre por cidade, categoria e faixa salarial</p>
+          <h1 className="pt">Vagas Internacionais & Nacionais</h1>
+          <p className="pd">Filtre por país, categoria e modalidade de visto</p>
         </div>
         <div className="filters">
           <div>
-            <div className="fl">Cidade</div>
+            <div className="fl">Localidade / País</div>
             <select className="fi" value={fCity} onChange={e => setFCity(e.target.value)}>
-              <option value="">Todas as cidades</option>
+              <option value="">Todas as localidades</option>
               {MT_CITIES.map(c => <option key={c}>{c}</option>)}
             </select>
           </div>

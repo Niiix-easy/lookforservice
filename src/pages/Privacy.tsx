@@ -29,7 +29,7 @@ const RevealCard = ({ t, c }: { t: string; c: string }) => {
 const Privacy = () => {
   useSEO({
     title: 'Política de Privacidade',
-    description: 'Política de privacidade da plataforma Look For Service. Saiba como coletamos, usamos e protegemos seus dados conforme a LGPD.',
+    description: 'Política de privacidade da NER Service. Saiba como protegemos seus dados de recrutamento conforme a LGPD.',
   });
 
   return (
