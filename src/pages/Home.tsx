@@ -5,10 +5,14 @@ import HomeAds from '@/components/HomeAds';
 import InstallBanner from '@/components/InstallBanner';
 import PushPermission from '@/components/PushPermission';
 import SoundToggle from '@/components/SoundToggle';
+import JobCarousel from '@/components/JobCarousel';
+import CompanyCarousel from '@/components/CompanyCarousel';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 import { useScrollReveal, useScrollRevealGroup, playTapSound } from '@/hooks/useScrollReveal';
 import logoAsset from '@/assets/ner_service_logo.png.asset.json';
 const logo = logoAsset.url;
+import heroBannerAsset from '@/assets/ner_hero_banner.png.asset.json';
+const heroBanner = heroBannerAsset.url;
 
 const Home = () => {
   const { user, profile, userRole, loading } = useAuth();
@@ -30,34 +34,46 @@ const Home = () => {
   return (
     <div className="page-enter">
       <div className="wrap">
-        <div className="hero">
-          <div className="hgrid">
-            <div>
-              <img src={logo} alt="NER Service" style={{ height: 72, marginBottom: 16 }} />
-              <div className="eyebrow">Recrutamento Internacional & Vistos H-2</div>
-              <h1 className="h1">Sua carreira global<br />começa <em>aqui</em></h1>
-              <p className="h-desc">
-                Conectamos talentos brasileiros a oportunidades sazonais nos EUA (H-2A/H-2B), 
-                Europa e Canadá. Simule sua elegibilidade e candidate-se hoje.
-              </p>
-              <div className="h-acts">
-                <Link to="/cadastro" className="btn-p" onClick={playTapSound}>Começar grátis →</Link>
-                <Link to="/vagas" className="btn-s" onClick={playTapSound}>Ver vagas abertas</Link>
-              </div>
-            </div>
-            <div className="hcard">
-              <div className="hcard-l">Conexão Global</div>
-              <div className="hsg">
-                <div className="hs blue"><div className="hs-n">100%</div><div className="hs-l">Legalizado</div></div>
-                <div className="hs"><div className="hs-n">H-2</div><div className="hs-l">Vistos Sazonais</div></div>
-                <div className="hs"><div className="hs-n">AI</div><div className="hs-l">Matching</div></div>
-                <div className="hs"><div className="hs-n">1 clique</div><div className="hs-l">Candidatura</div></div>
+        <div className="hero" style={{ 
+          backgroundImage: `url(${heroBanner})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          borderRadius: 24,
+          overflow: 'hidden',
+          padding: 0,
+          marginBottom: 32,
+          minHeight: 400,
+          display: 'flex',
+          alignItems: 'center'
+        }}>
+          <div style={{ 
+            background: 'linear-gradient(90deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.4) 100%)',
+            width: '100%',
+            height: '100%',
+            padding: '40px'
+          }}>
+            <div className="hgrid" style={{ gridTemplateColumns: '1fr' }}>
+              <div style={{ maxWidth: 600 }}>
+                <img src={logo} alt="NER Service" style={{ height: 60, marginBottom: 16, filter: 'brightness(0) invert(1)' }} />
+                <div className="eyebrow" style={{ color: 'hsl(var(--teal))' }}>Recrutamento Internacional & Vistos H-2</div>
+                <h1 className="h1" style={{ color: '#fff' }}>A oportunidade certa<br />pode mudar <em>tudo</em></h1>
+                <p className="h-desc" style={{ color: 'rgba(255,255,255,0.8)' }}>
+                  Conectamos empresas aos melhores talentos e pessoas às melhores oportunidades sazonais nos EUA, Europa e Canadá.
+                </p>
+                <div className="h-acts">
+                  <Link to="/cadastro" className="btn-p" onClick={playTapSound}>Começar agora →</Link>
+                  <Link to="/vagas" className="btn-s" style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid rgba(255,255,255,0.2)' }} onClick={playTapSound}>Ver vagas</Link>
+                </div>
               </div>
             </div>
           </div>
         </div>
         <InstallBanner />
         <PushPermission />
+        
+        <JobCarousel title="Vagas do Dia" />
+        
+        <CompanyCarousel title="Empresas do Dia" />
         <div ref={secRef} className="sec reveal-section">
           <div className="s-lbl">Como funciona</div>
           <h2 className="s-t">Simples, rápido, direto</h2>
