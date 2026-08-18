@@ -76,7 +76,7 @@ const Install = () => {
         <div className="card animate-fade-in" style={{ maxWidth: 400, margin: '0 auto 24px', textAlign: 'left' }}>
           <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 12, fontFamily: 'var(--fd)' }}>💻 Como instalar no computador</div>
           <p style={{ fontSize: 14, color: 'hsl(var(--ink2))', lineHeight: 1.7 }}>
-            No Chrome ou Edge, clique no ícone de <strong>instalação</strong> na barra de endereço (ícone ⊕ ou 📥), ou acesse o menu do navegador e selecione <strong>"Instalar Look For Service"</strong>.
+            No Chrome ou Edge, clique no ícone de <strong>instalação</strong> na barra de endereço (ícone ⊕ ou 📥), ou acesse o menu do navegador e selecione <strong>"Instalar NER Service"</strong>.
           </p>
         </div>
       )}
