@@ -30,7 +30,8 @@ const EligibilitySim = () => {
 
     const { data: { user } } = await supabase.auth.getUser();
     if (user) {
-      await supabase.from('eligibility_results').insert({
+      // Usamos any para evitar erro de tipo enquanto o Supabase sincroniza os tipos
+      await (supabase.from('eligibility_results' as any) as any).insert({
         user_id: user.id,
         score: finalScore,
         level: finalLevel.toLowerCase(),
