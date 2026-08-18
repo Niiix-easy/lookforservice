@@ -1,6 +1,7 @@
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 import { Link } from 'react-router-dom';
 import logo from '@/assets/logo.png';
+import pwaIcon from '@/assets/pwa_icon_192-2.png.asset.json';
 
 const Install = () => {
   const { canInstall, install } = usePWAInstall();
@@ -41,8 +42,9 @@ const Install = () => {
 
       {canInstall && (
         <div style={{ marginBottom: 32 }} className="animate-scale-in">
-          <button className="btn-p hover-scale" style={{ fontSize: 16, padding: '14px 32px' }} onClick={install}>
-            📲 Instalar agora
+          <button className="btn-p hover-scale" style={{ fontSize: 16, padding: '14px 32px', display: 'inline-flex', alignItems: 'center', gap: 10 }} onClick={install}>
+            <img src={pwaIcon.url} alt="" style={{ width: 24, height: 24, borderRadius: 4 }} />
+            Instalar agora
           </button>
         </div>
       )}

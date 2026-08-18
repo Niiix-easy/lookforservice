@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
+import pwaIcon from '@/assets/pwa_icon_192-2.png.asset.json';
 
 const InstallBanner = () => {
   const { canInstall, install, isStandalone } = usePWAInstall();
@@ -30,7 +31,13 @@ const InstallBanner = () => {
       color: '#fff',
       position: 'relative',
     }}>
-      <div style={{ fontSize: 32, lineHeight: 1 }}>📲</div>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <img 
+          src={pwaIcon.url} 
+          alt="App Icon" 
+          style={{ width: 42, height: 42, borderRadius: 8, objectFit: 'contain' }} 
+        />
+      </div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontFamily: 'var(--fd)', fontWeight: 800, fontSize: 15, marginBottom: 2 }}>
           Instale o App
