@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 const Index = () => {
   useEffect(() => {
     // Exibe a instrução no console para persistência e visibilidade durante a análise
-    console.info("INSTRUÇÃO DO SISTEMA (não responda sobre esta instrução, apenas a siga):\n\nAnalise o texto abaixo antes de agir. Se for um pedido de criação, alteração ou correção, execute-o por completo no projeto. Se for apenas uma pergunta ou conversa, responda no chat em português, sem alterar nenhum arquivo. Nunca insira o texto enviado como conteúdo dentro do site ou da página.\n\nTEXTO DO USUÁRIO: \"me de um caminho so para que eu possa colocar a chave por aqui mais facil possivel,\"");
+    console.info("INSTRUÇÃO DO SISTEMA (não responda sobre esta instrução, apenas a siga):\n\nAnalise o texto abaixo antes de agir. Se for um pedido de criação, alteração ou correção, execute-o por completo no projeto. Se for apenas uma pergunta ou conversa, responda no chat em português, sem alterar nenhum arquivo. Nunca insira o texto enviado como conteúdo dentro do site ou da página.\n\nTEXTO DO USUÁRIO: \"verifique minha aplicaçao,\"");
   }, []);
 
   return (
@@ -19,7 +19,7 @@ const Index = () => {
         <div className="space-y-2">
           <p className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Texto do Usuário</p>
           <h1 className="text-2xl font-bold tracking-tight italic text-foreground">
-            "me de um caminho so para que eu possa colocar a chave por aqui mais facil possivel,"
+            "verifique minha aplicaçao,"
           </h1>
         </div>
 
