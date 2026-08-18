@@ -284,6 +284,33 @@ const CompanyDashboard = () => {
                 ))}
             </>
           )}
+          {tab === 'auto-apply' && (
+            <div className="card">
+              <div className="card-t">🤖 Engine de Auto Aplicação (Matching)</div>
+              <p className="pd mb-4 text-sm">Candidatos pré-qualificados pela AI para suas vagas ativas.</p>
+              <div className="stats" style={{ gridTemplateColumns: 'repeat(2,1fr)' }}>
+                <div className="stat blue"><div className="stat-n">12</div><div className="stat-l">Matches novos</div></div>
+                <div className="stat green"><div className="stat-n">92%</div><div className="stat-l">Score médio</div></div>
+              </div>
+              <div className="div" />
+              <div className="li">
+                <div>
+                  <div className="li-t">Carlos Mendes</div>
+                  <div className="li-s">Score: 0.96 · Inglês Avançado · Visto H-2A prévio.</div>
+                  <div className="li-s">Vaga: Trabalhador Agrícola (H-2A)</div>
+                </div>
+                <button className="btn-sm ok">Ver Perfil</button>
+              </div>
+              <div className="li">
+                <div>
+                  <div className="li-t">Ana Beatriz</div>
+                  <div className="li-s">Score: 0.89 · Experiência em Housekeeping · Disponibilidade imediata.</div>
+                  <div className="li-s">Vaga: Auxiliar de Limpeza (H-2B)</div>
+                </div>
+                <button className="btn-sm ok">Ver Perfil</button>
+              </div>
+            </div>
+          )}
           {tab === 'candidates' && (
             <div>
               <div className="card-h"><div className="card-t" style={{ margin: 0 }}>⭐ Candidatos interessados</div></div>
