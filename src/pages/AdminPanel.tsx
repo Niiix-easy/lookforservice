@@ -5,6 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useApp } from '@/contexts/AppContext';
 import { AD_FORMATS, DURATIONS, MT_CITIES, CATS, catN, payL, brl, sBadgeData } from '@/lib/constants';
 import MobileTabs from '@/components/MobileTabs';
+import USAJobsSync from '@/components/USAJobsSync';
 
 const AdminPanel = () => {
   const { user, userRole, loading, signOut } = useAuth();
@@ -229,6 +230,7 @@ const AdminPanel = () => {
     { id: 'refs', icon: '📨', label: 'Encaminhamentos' },
     { id: 'messages', icon: '✉️', label: 'Mensagens', badge: contactMsgs.length || undefined },
     { id: 'billing', icon: '💳', label: 'Cobrança' },
+    { id: 'external-jobs', icon: '🇺🇸', label: 'EUA Sync' },
     { id: 'config', icon: '⚙️', label: 'Configurações' },
   ];
 
@@ -462,6 +464,10 @@ const AdminPanel = () => {
                 </div>
               </div>
             </>
+          )}
+
+          {tab === 'external-jobs' && (
+            <USAJobsSync />
           )}
 
           {tab === 'config' && (
